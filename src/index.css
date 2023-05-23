@@ -1,0 +1,47 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+body {
+  margin: 0;
+}
+
+h1 {
+
+}
+
+
+
+.dashboard_bg{
+  background-color: rgba(137, 139, 137, 0.11);
+  min-height: 100vh;
+  /* width: 100vw; */
+}
+.dash_b_left_bg{
+  width: 23%;
+  /* border-right: 1px solid black; */
+  /* background-color: tomato; */
+}
+.dash_b_right_bg{
+  width: 77%;
+  /* background-color: olive; */
+}
+
+.left_manu_ul{
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.left_manu_ul li{
+ 
+
+}
+.left_manu_ul li a{
+  font-weight: bold;
+  color: rgb(119, 119, 119);
+
+}

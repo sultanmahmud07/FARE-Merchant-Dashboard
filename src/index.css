@@ -50,3 +50,13 @@ h1 {
   border-top-left-radius: 0.75rem;
   border-top-right-radius: 0.75rem;
 }
+
+.profile_cover_img{
+border-top-left-radius: 0.75rem;
+border-top-right-radius: 0.75rem;
+}
+.profile_pic{
+  position: absolute;
+  bottom:-40% ;
+  left: 2% ;
+}

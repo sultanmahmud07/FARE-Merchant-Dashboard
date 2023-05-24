@@ -9,7 +9,7 @@ const DashboardLayout = ({ children }) => {
     return (
         <div className="dashboard_bg ">
             <Navber></Navber>
-            <div className="flex justify-between  gap-8 w-11/12 mx-auto ">
+            <div className="flex justify-between  gap-2 w-11/12 mx-auto ">
                 <div className="dash_b_left_bg">
                    <LeftManu></LeftManu>
                 </div>

@@ -16,12 +16,12 @@ const Menu = ({ roomTitles }) => {
     }
     return (
         <div className="">
-            <div className="bg-gray-200 text-white py-2 ">
-                <ul className="flex items-center">
+            <div className=" text-white  ">
+                <ul className="flex items-center pt-1">
                     {roomTitles.map((menuItem) => (
                         <li
                             key={menuItem.title}
-                            className={`p-3 cursor-pointer text-black font-bold ${activeMenu === menuItem.title ? 'font-bold bg-blue-500 text-white' : ''
+                            className={`p-3  text-black items  font-semibold ${activeMenu === menuItem.title ? 'items_active' : ''
                                 }`}
                             onClick={() => handleMenuClick(menuItem.title)}
                         >

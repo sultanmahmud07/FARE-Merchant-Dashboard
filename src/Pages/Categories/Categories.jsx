@@ -70,23 +70,25 @@ const Categories = () => {
     return (
         <div>
             <h1 className="my-3 text-black font-bold text-2xl">Create Your Hotel Categories</h1>
-            <div className="flex gap-3 items-center bg-white rounded-md shadow-lg">
-                <div>
-                    <label htmlFor="my-modal-3" className="btn w-16 h-16  text-5xl "><IoIosAddCircleOutline /></label>
-                </div>
-                <div onClick={hendleCategory} className="flex items-center gap-3">
+            <div className="flex gap-3 items-center  rounded-md shadow">
+
+                <div onClick={hendleCategory} className="flex items-center gap-3 mt-2">
                     {
-                        categories.map(category => <div
-                            className={`btn  btn-sm  ${activeMenu === category.name ? "btn btn-info" : "btn-outline btn-info"}`}
-                            key={category.id}
-                            onClick={() => handleMenuClick(category.name)}
-                        >
-                            {category.id} {category.name}</div>)
+                        categories.map((category, i) => {
+                            return (
+                                <div key={category.id}>
+                                    <h3 onClick={() => handleMenuClick(category.name)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>{category.id}. {category.name}</h3>
+
+                                </div>
+                            )
+                        })
                     }
+                    <label htmlFor="my-modal-3" className="p-2 font-semibold text-3xl cursor-pointer text-white h-12 flex items-center w-12 rounded-md shadow-xl bg-blue-500  ml-3"><IoIosAddCircleOutline /></label>
+
                 </div>
             </div>
 
-            <div className="mt-2">
+            <div className="">
                 {
                     addClick ?
                         <div onClick={hendleAddHotel}>

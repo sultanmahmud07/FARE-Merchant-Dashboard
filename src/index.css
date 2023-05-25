@@ -11,10 +11,14 @@ h1 {
 
 }
 
+.navber_main_bg{
+  background-color: #EEF3F9;
+  z-index: 100;
+}
 
 
 .dashboard_bg{
-  background-color: rgba(163, 165, 163, 0);
+  background-color: #EEF3F9;
   min-height: 100vh;
   /* width: 100vw; */
 }
@@ -59,4 +63,37 @@ border-top-right-radius: 0.75rem;
   position: absolute;
   bottom:-40% ;
   left: 2% ;
+}
+.category_items{
+  border-bottom: 2px solid rgba(80, 80, 250, 0);
+  cursor: pointer;
+  color: rgba(0, 0, 0, 0.753);
+}
+.category_items_active{
+  border-bottom: 3px solid rgba(111, 111, 252, 0.932);
+  background-color: white;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.items{
+  border-bottom: 2px solid rgba(80, 80, 250, 0);
+  cursor: pointer;
+}
+.items_active{
+  /* border-bottom: 3px solid rgba(111, 111, 252, 0.932); */
+  background-color: white;
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+.f_input{
+  border: none;
+  outline: none !important;
+  box-shadow: 0 0 2px;
+ 
+
+}
+.f_btn{
+  height: 100%;
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
 }

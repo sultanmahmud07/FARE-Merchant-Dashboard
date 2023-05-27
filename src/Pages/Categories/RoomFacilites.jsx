@@ -1,4 +1,10 @@
+import { useState } from "react";
+import { Toaster, toast } from "react-hot-toast";
+// import { ToastContainer, toast } from 'react-toastify';
+// import 'react-toastify/dist/ReactToastify.css';
+
 const RoomFacilites = () => {
+    const [addFacility, setAddFacility] = useState('')
     const facilities = [
         {
             id: 1,
@@ -28,10 +34,13 @@ const RoomFacilites = () => {
         },
     ]
 
+    const handleAddFacilityState = (event) => {
+        setAddFacility(event.target.value)
+    }
     const handleAddFacility = (event) => {
-        event.preventDefault()
-        // const facility = event.target;
-        // console.log(facility)
+        event.preventDefault();
+       toast.success("Your Facility add request success!")
+        // console.log(addFacility)
     }
     return (
         <div className="bg-white rounded-xl">
@@ -56,10 +65,10 @@ const RoomFacilites = () => {
                                             )
                                         })
                                     }
-                                    <form onSubmit={handleAddFacility} className="relative">
-                                        <input name="facility" type="text" placeholder="request for add" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
-                                        <input type="submit" value="add" className=" bg-blue-400 input-xs absolute top-0 right-0 f_btn rounded-l-none"></input>
-                                    </form>
+                                    <div className="relative">
+                                        <input required onChange={handleAddFacilityState} name="facility" type="text" placeholder="request for add" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
+                                        <button  onClick={handleAddFacility} className=" bg-blue-400 input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Add</button>
+                                    </div>
                                     {/* <div className="form-control">
                                         <div className="input-group">
                                             <input type="text" placeholder="Search…" className="input input-bordered" />

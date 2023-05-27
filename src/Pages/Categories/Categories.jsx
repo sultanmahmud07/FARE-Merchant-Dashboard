@@ -3,11 +3,13 @@ import { IoIosAddCircleOutline } from 'react-icons/io';
 import { BsHouseAdd } from 'react-icons/bs';
 import AddCategory from "./AddCategory";
 import Menu from "./Manu";
+import { toast } from "react-hot-toast";
 
 const Categories = () => {
     const [category, setCategory] = useState("");
     const [activeMenu, setActiveMenu] = useState('');
     const [addClick, setAddClick] = useState(false);
+    const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
     const categories = [
         {
@@ -48,25 +50,38 @@ const Categories = () => {
             content: 'This is the content for the Contact menu item.',
         },
     ];
-    const handleMenuClick = (name) => {
-        setActiveMenu(name);
-    };
+
 
     const handleAddCategories = (event) => {
-        event.preventDefault()
-        const from = event.target;
-        const category = from.category.value;
-        setCategory(category)
+        event.preventDefault();
+        toast.success("Your Categories add success!")
+        setCategiryBtnActive(true)
 
     }
-
+    const handleCategoryBtnActive = () => {
+        setCategiryBtnActive(false)
+    }
     const hendleCategory = () => {
         setAddClick(true)
     }
+
+    const handleAddCategoryState = (event) => {
+        setCategory(event.target.value)
+    }
+    // const handleAddFacility = (event) => {
+    //     event.preventDefault();
+    //     toast.success("Your Categories add success!")
+    //     // console.log(addFacility)
+    // }
+
+
+    // console.log(activeMenu)
     const hendleAddHotel = () => {
         setAddHotel(!addHotel)
     }
-    // console.log(activeMenu)
+    const handleMenuClick = (name) => {
+        setActiveMenu(name);
+    };
     return (
         <div>
             <h1 className="my-3 text-black font-bold text-2xl">Create Your Hotel Categories</h1>
@@ -83,7 +98,17 @@ const Categories = () => {
                             )
                         })
                     }
-                    <label htmlFor="my-modal-3" className="p-2 font-semibold text-3xl cursor-pointer text-white h-12 flex items-center w-12 rounded-md shadow-xl bg-blue-500  ml-3"><IoIosAddCircleOutline /></label>
+
+                    {
+                        CategiryBtnActive ?
+                            <label onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-2 font-semibold text-3xl cursor-pointer text-white h-12 flex items-center w-12 rounded-md shadow-xl bg-blue-500  ml-3"><IoIosAddCircleOutline /></label>
+                            :
+                            <div className="relative">
+                                <input required onChange={handleAddCategoryState} name="facility" type="text" placeholder="create a new category" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
+                                <button onClick={handleAddCategories} className=" bg-blue-400 input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Create</button>
+                            </div>
+                    }
+
 
                 </div>
             </div>
@@ -101,7 +126,7 @@ const Categories = () => {
 
             </div>
             {/* Put this part before </body> tag */}
-            <input type="checkbox" id="my-modal-3" className="modal-toggle" />
+            {/* <input type="checkbox" id="my-modal-3" className="modal-toggle" />
             <div className="modal items-start">
 
                 <div className=" bg-white p-6 mt-16 w-1/2 relative">
@@ -115,7 +140,7 @@ const Categories = () => {
                         <div className="flex justify-end w-full mt-8"><input type="submit" value="Add Now" className="btn btn- w-full" /></div>
                     </form>
                 </div>
-            </div>
+            </div> */}
         </div>
 
     )

@@ -5,12 +5,18 @@ import {
   RouterProvider,
 } from "react-router-dom";
 import DashboardLayout from "../Layouts/DashboardLayout/DashboardLayout";
-import Categories from "../Pages/Categories/categories";
 import MainSetupPage from "../Pages/PageSetup/MainPage";
 import Profile from "../Pages/Profile/profile";
 import DashBoard from "../Pages/DashBoard/DashBoard";
 import Booking from "../Pages/Booking/Booking";
 import Error from "../Pages/Error/Error";
+import AllOrder from "../Pages/Booking/AllOrder/AllOrder";
+import Pending from "../Pages/Booking/Pending/Pending";
+import Cancle from "../Pages/Booking/Cencle/Cancle";
+import BookingLayout from "../Layouts/BookingLayout/BookingLayut";
+import Categories from "../Pages/Categories/Categories";
+import BookingDetails from "../Pages/Booking/BookingDetails/BookingDetails";
+import BookingComplete from "../Pages/Booking/Complete/Complete";
 
   
   
@@ -28,10 +34,11 @@ import Error from "../Pages/Error/Error";
           path: "/profile",
           element: <Profile></Profile>
         },
-        {
-          path: "/booking",
-          element: <Booking></Booking>
-        },
+        // {
+        //   path: "/booking",
+        //   element: <Booking></Booking>
+        // },
+       
         {
           path: "/categories",
           element: <Categories></Categories>
@@ -43,8 +50,34 @@ import Error from "../Pages/Error/Error";
       ],
     },
     {
-      path: "home",
-      element: <h1>Home</h1>
+      path: "/booking",
+          element: <BookingLayout></BookingLayout>,
+          children: [
+            {
+              path: "/booking",
+              element: <Booking></Booking>
+            },
+            {
+              path: "/booking/all",
+              element: <AllOrder></AllOrder>
+            },
+            {
+              path: "/booking/pending",
+              element: <Pending></Pending>
+            },
+            {
+              path: "/booking/cencle",
+              element: <Cancle></Cancle>
+            },
+            {
+              path: "/booking/complete",
+              element: <BookingComplete></BookingComplete>
+            },
+            {
+              path: "/booking/:id",
+              element: <BookingDetails></BookingDetails>
+            },
+          ]
     }
   ]);
   

@@ -4,7 +4,7 @@ import logo from "../../assets/Logo/logo.png"
 
 const Navber = () => {
     return (
-        <div className="border shadow fixed top-0 left-0 right-0 navber_main_bg">
+        <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
                 <div className="">
                     <Link to="/"><img src={logo} className=" w-24" alt="" /></Link>

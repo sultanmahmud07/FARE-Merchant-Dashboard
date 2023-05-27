@@ -2,6 +2,9 @@ import { useState } from 'react'
 import './App.css'
 import { RouterProvider } from 'react-router-dom'
 import router from './Router/Router'
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
+import { Toaster } from 'react-hot-toast';
 // import router from './Router/Router'
 
 function App() {
@@ -9,8 +12,9 @@ function App() {
 
   return (
     <div>
-       <RouterProvider router={router} />
-      {/* <p>hello world</p> */}
+      <RouterProvider router={router} />
+      <ToastContainer></ToastContainer>
+      <Toaster />
     </div>
   )
 }

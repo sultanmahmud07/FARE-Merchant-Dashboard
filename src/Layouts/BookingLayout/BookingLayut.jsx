@@ -1,0 +1,61 @@
+// import { Outlet } from "react-router-dom";
+import { Link, Outlet } from "react-router-dom";
+import Navber from "../../Pages/Navber/Navber";
+import SideNavBar from "../../Pages/NewNavber/SideNavBar";
+import { useState } from "react";
+const BookingLayout = () => {
+    const [activeMenu, setActiveMenu] = useState('');
+    const bookingData = [
+        {
+            title: 'All',
+            route: "/all",
+            content: 'This is the content for the Home menu item.',
+        },
+        {
+            title: 'Pending',
+            route: "/pending",
+            content: 'This is the content for the About menu item.',
+        },
+        {
+            title: 'Cencle',
+            route: "/cencle",
+            content: 'This is the content for the Services menu item.',
+        },
+        {
+            title: 'Complete',
+            route: "/complete",
+            content: 'This is the content for the Contact menu item.',
+        },
+    ];
+    const handleMenuClick = (name) => {
+        setActiveMenu(name);
+    };
+    return (
+        <div className="dashboard_bg ">
+            <Navber></Navber>
+            <div className="flex justify-between  gap-2 w-11/12 mx-auto pt-16">
+                <div className="dash_b_left_bg">
+                    {/* <LeftManu></LeftManu> */}
+                    <SideNavBar></SideNavBar>
+                </div>
+                <div className="dash_b_right_bg" >
+                    <div className="flex items-center justify-between gap-5">
+                        {
+                            bookingData.map((category, i) => {
+                                return (
+                                    <div className="w-full" key={i}>
+                                        <Link to={`/booking${category.route}`}><h2 onClick={() => handleMenuClick(category.title)} className={`h-12 w-full  flex items-center justify-center font-bold category_items ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2></Link>
+                                        {/* <h2 onClick={() => handleMenuClick(category.title)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2> */}
+
+                                    </div>
+                                )
+                            })
+                        }
+                    </div>
+                    <Outlet></Outlet>
+                </div>
+            </div>
+        </div>
+    )
+}
+export default BookingLayout;

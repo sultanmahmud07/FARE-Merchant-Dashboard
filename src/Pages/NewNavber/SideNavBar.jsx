@@ -45,9 +45,9 @@ const SideNavBar = () => {
     }
 
     const handleSubMenuClick = (id) => {
-        console.log('hello')
+        // console.log('hello')
         let elements = $('.submenu-title')
-        console.log(elements)
+        // console.log(elements)
         for (let i = 0; i < elements.length; i++) {
             $('.submenu-title', [i]).removeClass('submenu-active')
         }

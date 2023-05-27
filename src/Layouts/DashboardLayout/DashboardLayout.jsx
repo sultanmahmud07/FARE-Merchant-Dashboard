@@ -12,8 +12,8 @@ const DashboardLayout = ({ children }) => {
             <Navber></Navber>
             <div className="flex justify-between  gap-2 w-11/12 mx-auto pt-16">
                 <div className="dash_b_left_bg">
-                   {/* <LeftManu></LeftManu> */}
-                   <SideNavBar></SideNavBar>
+                    {/* <LeftManu></LeftManu> */}
+                    <SideNavBar></SideNavBar>
                 </div>
                 <div className="dash_b_right_bg" >
                     <Outlet></Outlet>

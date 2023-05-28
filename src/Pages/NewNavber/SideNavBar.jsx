@@ -150,11 +150,6 @@ const SideNavBar = () => {
             ]
         },
         {
-            name: 'Ticket',
-            path: '/',
-            icon: 'faSearch',
-        },
-        {
             name: 'Settings',
             path: '/',
             icon: 'faSearch',
@@ -185,34 +180,11 @@ const SideNavBar = () => {
         },
 
         {
-            name: 'Chat',
-            path: '/live-chat',
-            icon: 'faSearch',
-        },
-
-        {
             name: 'Advertisement',
             path: '/',
             icon: 'faSearch',
         },
 
-        {
-            name: 'Campaigns',
-            path: '/order',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Email',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'SMS',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-            ]
-        },
         {
             name: 'Review',
             path: '/',

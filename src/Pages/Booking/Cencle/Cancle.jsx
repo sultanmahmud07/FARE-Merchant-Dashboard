@@ -74,9 +74,10 @@ const Cancle = () => {
                         <th>Order Id</th>
                         <th>Service</th>
                         <th>Name</th>
-                        <th>Phone No</th>
+                        {/* <th>Phone No</th> */}
                         <th>Order date</th>
                         <th>Status</th>
+                        <th>Amount</th>
                         {/* <th>Location</th> */}
 
                     </tr>
@@ -91,9 +92,10 @@ const Cancle = () => {
                                     <td><Link to={`/booking/${i + 1}`} className="hover:text-blue-600 font-semibold">{allBooking.order_id}</Link></td>
                                     <td>{allBooking.title}</td>
                                     <td>{allBooking.user_name}</td>
-                                    <td>{allBooking.phone_no}</td>
+                                    {/* <td>{allBooking.phone_no}</td> */}
                                     <td >{allBooking.date}</td>
-                                    <td className={`${ allBooking.status === "Cencle" ? "text-red-400 font-bold" : ""} ${ allBooking.status === "Complete" ? "text-green-500 font-bold" : ""} ${ allBooking.status === "Pending" ? "text-orange-400 font-bold" : ""}`}>{allBooking.status}</td>
+                                    <td><span className={`${ allBooking.status === "Cencle" ? "text-red-400 bg-red-100 block text-center mx-2 rounded-3xl font-bold" : ""} ${ allBooking.status === "Complete" ? "text-green-500 bg-green-100 block text-center mx-2 rounded-3xl font-bold" : ""} ${ allBooking.status === "Pending" ? "text-orange-400 bg-orange-100 block text-center mx-2 rounded-3xl font-bold" : ""}`}>{allBooking.status}</span></td>
+                                    <td >$ 120</td>
                                 </tr>
                             )
                         })

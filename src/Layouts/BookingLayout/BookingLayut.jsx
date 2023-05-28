@@ -39,7 +39,7 @@ const BookingLayout = () => {
                     <SideNavBar></SideNavBar>
                 </div>
                 <div className="dash_b_right_bg" >
-                    <div className="flex items-center justify-between gap-5">
+                    <div className="flex items-center justify-between gap-5 shadow-sm">
                         {
                             bookingData.map((category, i) => {
                                 return (

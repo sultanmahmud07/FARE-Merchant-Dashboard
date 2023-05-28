@@ -16,7 +16,7 @@ const Menu = ({ roomTitles }) => {
     }
     return (
         <div className="">
-            <div className=" text-white  ">
+            <div className="bg-green-50">
                 <ul className="flex items-center pt-1">
                     {roomTitles.map((menuItem) => (
                         <li
@@ -39,9 +39,9 @@ const Menu = ({ roomTitles }) => {
             <div className="bg-white">
                 {roomTitles.map((menuItem) =>
                     activeMenu === menuItem.title ? (
-                        <div className={` ${addHotel? "hidden" : "block"}`} key={menuItem.title}>
-                            <h2 className="text-xl font-bold">{menuItem.title} Content</h2>
-                            <p>{menuItem.content}</p>
+                        <div className={` h-screen p-5  ${addHotel? "hidden" : "block"}`} key={menuItem.title}>
+                            <h2 className="text-xl font-bold py-9 text-center ">{menuItem.title} Content</h2>
+                            <p className='text-center'>{menuItem.content}</p>
                         </div>
                     ) : null
                 )}

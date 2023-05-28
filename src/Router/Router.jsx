@@ -47,6 +47,10 @@ import BookingComplete from "../Pages/Booking/Complete/Complete";
           path: "/page-setup",
           element: <MainSetupPage></MainSetupPage>
         },
+        {
+          path: "/booking/:id",
+          element: <BookingDetails></BookingDetails>
+        },
       ],
     },
     {
@@ -73,10 +77,7 @@ import BookingComplete from "../Pages/Booking/Complete/Complete";
               path: "/booking/complete",
               element: <BookingComplete></BookingComplete>
             },
-            {
-              path: "/booking/:id",
-              element: <BookingDetails></BookingDetails>
-            },
+            
           ]
     }
   ]);

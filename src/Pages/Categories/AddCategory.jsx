@@ -29,11 +29,14 @@ const AddCategory = () => {
                 </div>
                 {/* <h2 className="text-black text-xl font-bold my-4">Deluxe Couple AC Category Room Added</h2> */}
                 <form>
-                    <div className=" w-full my-4">
+                    <div className=" w-full bg-white shadow rounded-xl my-4">
+                        <h3 className="px-5 py-2 add_h_d_heater bg-green-50"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
+                        <div className="p-5">
                         <label className="label font-bold justify-start items-center gap-6">
-                            <span className="label-text">Hotel Title</span> <span className="text-xs font-semibold">(This is the name guests will see on the Fare.com website)</span>
+                            <span className="label-text">Hotel Title</span> 
                         </label>
-                        <input name="title" type="text" placeholder="enter your title" className="outline-none p-2 w-full h-full " />
+                        <input name="title" type="text" placeholder="enter your title" className="input input-sm outline-none p-2 w-full h-full " />
+                        </div>
                     </div>
                     <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5">
                         <div className="bg-white rounded-xl relative">

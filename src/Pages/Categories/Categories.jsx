@@ -88,9 +88,9 @@ const Categories = () => {
     };
     return (
         <div>
-            <h1 className="my-3  font-bold text-2xl">Create Your Hotel Categories</h1>
-            <div className="  ">
-                <div className="flex gap-3 items-center   rounded-md ">
+            <h1 className="my-3 text-gray-600 font-bold text-2xl">Create Your Hotel Categories</h1>
+            <div className="rounded-xl shadow-md ">
+                <div className="flex gap-3 items-center bg-white  border_radian ">
 
                     <div onClick={hendleCategory} className="flex items-center gap-3 mt-2">
                         {
@@ -106,11 +106,11 @@ const Categories = () => {
 
                         {
                             CategiryBtnActive ?
-                                <label onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-2 font-semibold text-3xl cursor-pointer text-white h-12 flex items-center w-12 rounded-md shadow-xl bg-blue-500  ml-3"><IoIosAddCircleOutline /></label>
+                                <label onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-1 bg-cyan-200 text-gray-600 font-semibold text-2xl cursor-pointer rounded-md shadow-xl block ml-3 "><IoIosAddCircleOutline /></label>
                                 :
                                 <div className="relative">
                                     <input required onChange={handleAddCategoryState} name="facility" type="text" placeholder="create a new category" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
-                                    <button onClick={handleAddCategories} className=" bg-blue-400 input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Create</button>
+                                    <button onClick={handleAddCategories} className=" bg-cyan-300 text-gray-500 font-bold input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Create</button>
                                 </div>
                         }
 

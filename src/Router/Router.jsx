@@ -17,6 +17,8 @@ import BookingLayout from "../Layouts/BookingLayout/BookingLayut";
 import Categories from "../Pages/Categories/Categories";
 import BookingDetails from "../Pages/Booking/BookingDetails/BookingDetails";
 import BookingComplete from "../Pages/Booking/Complete/Complete";
+import Transaction from "../Pages/Transactions/Transaction";
+import Company from "../Pages/Company/Company";
 
   
   
@@ -34,10 +36,14 @@ import BookingComplete from "../Pages/Booking/Complete/Complete";
           path: "/profile",
           element: <Profile></Profile>
         },
-        // {
-        //   path: "/booking",
-        //   element: <Booking></Booking>
-        // },
+        {
+          path: "/transaction",
+          element: <Transaction></Transaction>
+        },
+        {
+          path: "/company",
+          element: <Company></Company>
+        },
        
         {
           path: "/categories",

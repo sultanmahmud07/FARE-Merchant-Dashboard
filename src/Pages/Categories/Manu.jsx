@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { GoDiffAdded } from 'react-icons/go';
 import { CgRemoveR } from 'react-icons/cg';
 import AddCategory from './AddCategory';
+import ManageRoom from '../ManageRoom/ManageRoom';
 
 const Menu = ({ roomTitles }) => {
     const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
@@ -9,14 +10,18 @@ const Menu = ({ roomTitles }) => {
 
     const handleMenuClick = (title) => {
         setActiveMenu(title);
+        setAddHotel(false)
+       
+        
     };
 
     const hendleAddHotel = () => {
         setAddHotel(!addHotel)
+        setActiveMenu('')
     }
     return (
         <div className="">
-            <div className="bg-green-50">
+            <div className="bg-[#EDF2F9] pt-1">
                 <ul className="flex items-center ">
                     {roomTitles.map((menuItem) => (
                         <li
@@ -31,19 +36,22 @@ const Menu = ({ roomTitles }) => {
                     ))}
                     <li>
                         {
-                            addHotel ? <span onClick={hendleAddHotel} className="p-1 text-gray-500 bg-cyan-200 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"> <CgRemoveR /></span> : <span onClick={hendleAddHotel} className="p-1 text-gray-500 bg-cyan-200 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"> <GoDiffAdded /></span>
+                            addHotel ? <span onClick={hendleAddHotel} className="p-1 text-gray-400 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"> <CgRemoveR /></span> : <span onClick={hendleAddHotel} className="p-1 text-gray-500  font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"> <GoDiffAdded /></span>
                         }
                     </li>
 
                 </ul>
             </div>
             {/* Hotel details containts */}
-            <div className="bg-white">
+            <div className={`p-5 bg-white ${addHotel ? "hidden" : "block"}`} >
                 {roomTitles.map((menuItem) =>
                     activeMenu === menuItem.title ? (
-                        <div className={` h-screen p-5  ${addHotel ? "hidden" : "block"}`} key={menuItem.title}>
-                            <h2 className="text-xl font-bold py-9 text-center ">{menuItem.title} Content</h2>
-                            <p className='text-center'>{menuItem.content}</p>
+                        <div key={menuItem.title}>
+
+                           <div className="ffff">
+                            {/* <p>{menuItem.title}</p> */}
+                           <ManageRoom roomInfo={menuItem}></ManageRoom>
+                           </div>
                         </div>
                     ) : null
                 )}

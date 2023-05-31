@@ -49,8 +49,8 @@ const RoomFacilites = () => {
         // console.log(addFacility)
     }
     return (
-        <div className="bg-white rounded-xl">
-            <h5 className="add_h_d_heater font-bold bg-green-50 py-3 p-5  text-lg">Add Room Facilities</h5>
+        <div className="bg-white shadow-xl rounded-xl">
+            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
             <div className="facilities-container grid grid-cols-1 md:grid-cols-2 gap-8 p-5">
 
                 {

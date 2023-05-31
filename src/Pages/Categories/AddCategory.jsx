@@ -8,20 +8,38 @@ const AddCategory = () => {
     }
 
     return (
-        <div className="mb-16">
+        <div className="mb-16 p-5">
             <form>
-                <div className=" w-full bg-white shadow rounded-xl my-4">
-                    <h3 className="px-5 py-2 add_h_d_heater bg-green-50"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
-                    <div className="px-5 pb-5">
-                        <label className="label font-bold justify-start items-center gap-6">
-                            <span className="label-text">Hotel Title</span>
-                        </label>
-                        <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered  p-2 w-full h-full " />
+                <div className=" w-full bg-white  rounded-xl my-4">
+                    <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
+                    <div className="grid grid-cols-2 px-5 pb-7">
+                        <div className="">
+                            <label className="label font-bold justify-start items-center gap-6">
+                                <span className="label-text">Hotel Title</span>
+                            </label>
+                            <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
+                        </div>
+                        <div className="">
+                            <label className="label font-bold justify-start items-center gap-6">
+                                <span className="label-text">Order By</span>
+                            </label>
+                            <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
+                            {/* 
+                            <select className="select font-normal w-full select-sm input-bordered ">
+                                <option selected>Select room serial number</option>
+                                <option>1</option>
+                                <option>2</option>
+                                <option>3</option>
+                                <option>4</option>
+                                <option>4</option>
+
+                            </select> */}
+                        </div>
                     </div>
                 </div>
-                <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5">
-                    <div className="bg-white rounded-xl relative">
-                        <h5 className="add_h_d_heater font-bold py-3 p-5 bg-green-50 text-xl">Room Details</h5>
+                <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5 ">
+                    <div className="bg-white rounded-xl shadow-xl relative">
+                        <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
                                 <div className="form-control w-full">

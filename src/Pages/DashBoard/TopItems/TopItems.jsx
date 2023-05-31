@@ -6,33 +6,34 @@ const TopItems = () => {
             id: 1,
             title: 'Visits',
             icon: <BsFillBookmarkCheckFill />,
-            color: "white"
+            color: "#ade8f4"
         },
         {
             id: 2,
             title: 'Visits',
             icon: <BsFillBookmarkCheckFill />,
-            color: "white"
+            color: "#4ADF97"
         },
         {
             id: 3,
-            title: 'Visits',
+            title: '#FDBF6C',
             icon: <BsFillBookmarkCheckFill />,
-            color: "white"
+            color: "#FCBE6B"
         },
         {
             id: 4,
             title: 'Visits',
             icon: <BsFillBookmarkCheckFill />,
-            color: "white"
+            color: "#f8edeb"
         },
     ]
+    console.log(items.color)
     return (
         <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
             {
                 items.map(item => {
                     return (
-                        <div key={item.id} className={`flex items-center justify-around gap-3 rounded-2xl p-4 bg-${item.color}`}>
+                        <div key={item.id} className={`flex items-center bg-[${item.color}] shadow justify-around gap-3 rounded-2xl p-4 bg-${item.color}`}>
                             <div className=" text-black font-semibold text-2xl">
                                 {item.icon}
                             </div>

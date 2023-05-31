@@ -61,144 +61,83 @@ const SideNavBar = () => {
         },
         {
             name: 'Booking',
+            path: '/booking/all',
+            icon: 'faSearch',
+        },
+        {
+            name: 'Transaction',
+            path: '/transaction',
+            icon: 'faSearch',
+        },
+        {
+            name: 'Room Listing',
+            path: '/categories',
+            icon: 'faSearch',
+        },
+        {
+            name: 'Company',
+            path: '/company',
+            icon: 'faSearch',
+            subMenu: [
+                {
+                    name: 'Informations',
+                    path: '/company',
+                    icon: 'faSearch',
+                },
+                {
+                    name: 'Facilites',
+                    path: '/company',
+                    icon: 'faSearch',
+                },
+                {
+                    name: 'Banner SetUp',
+                    path: '/company',
+                    icon: 'faSearch',
+                },
+                {
+                    name: 'Policy',
+                    path: '/company',
+                    icon: 'faSearch',
+                }
+            ]
+        },
+        
+        {
+            name: 'Promosion',
+            path: '/promotion',
+            icon: 'faSearch',
+        },
+        {
+            name: 'User',
+            path: '/',
+            icon: 'faSearch',
+        },
+        {
+            name: 'Pertnership',
+            path: '/',
+            icon: 'faSearch',
+        },
+        {
+            name: 'My Account',
             path: '',
             icon: 'faSearch',
             subMenu: [
                 {
-                    name: 'My order',
-                    path: '/booking',
+                    name: 'My Profile',
+                    path: '/profile',
                     icon: 'faSearch',
                 },
                 {
-                    name: 'All order list',
-                    path: '/booking',
+                    name: 'Set Profile',
+                    path: '/set-profile',
                     icon: 'faSearch',
                 },
             ]
-        },
-        {
-            name: 'Categories',
-            path: '',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Category List',
-                    path: '/categories',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Add Category',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-            ]
-        },
-        {
-            name: 'Profile',
-            path: '/profile',
-            icon: 'faSearch',
         },
          {
-            name: 'Page setup',
+            name: 'Suport Ticket',
             path: '/',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Banner Set',
-                    path: '/page-setup',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Slider Setup',
-                    path: '/page-setup',
-                    icon: 'faSearch',
-                },
-            ]
-        },
-        {
-            name: 'Flash Deal',
-            path: '/',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Add Flash Deal ',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Flash Deal List',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-            ]
-        },
-        {
-            name: 'Coupon',
-            path: '/order',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Add Coupon',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Coupon List',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-            ]
-        },
-        {
-            name: 'Settings',
-            path: '/',
-            icon: 'faSearch',
-        },
-
-        {
-            name: 'Announcement',
-            path: '/order',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Add Announcement',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Announcement List',
-                    path: '/',
-                    icon: 'faSearch',
-                },
-            ]
-        },
-
-        {
-            name: 'Blog',
-            path: '/',
-            icon: 'faSearch',
-        },
-
-        {
-            name: 'Advertisement',
-            path: '/',
-            icon: 'faSearch',
-        },
-
-        {
-            name: 'Review',
-            path: '/',
-            icon: 'faSearch',
-        },
-        {
-            name: 'Slider Setup',
-            path: '/slider-setup',
-            icon: 'faSearch',
-        },
-        {
-            name: 'Banner Setup',
-            path: '/banner-setup',
-            icon: 'faSearch',
+            icon: 'faSearch'
         },
 
     ])

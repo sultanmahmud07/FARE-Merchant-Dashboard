@@ -1,7 +1,5 @@
-import { useState } from "react";
 import RoomFacilites from "./RoomFacilites";
 import ImageSelectBox from "./ImageSelectBox";
-// import TabBoxs from "./CategoriesType";
 
 const AddCategory = () => {
 
@@ -18,7 +16,7 @@ const AddCategory = () => {
                         <label className="label font-bold justify-start items-center gap-6">
                             <span className="label-text">Hotel Title</span>
                         </label>
-                        <input name="title" type="text" placeholder="enter your title" className="input input-sm   input-bordered  p-2 w-full h-full " />
+                        <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered  p-2 w-full h-full " />
                     </div>
                 </div>
                 <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -118,22 +116,16 @@ const AddCategory = () => {
                                     </label>
                                     <input type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
-
                             </div>
                             {/* upload image input fild */}
                             <ImageSelectBox></ImageSelectBox>
                         </div>
-
                         <div className="  w-full flex justify-center items-center left-0">
                             <input onSubmit={handleAddToNewRoom} className="w-11/12  create_room_btn font-bold " type="submit" value="Create a room"></input>
                         </div>
                     </div>
-
                     <RoomFacilites></RoomFacilites>
                 </div>
-                {/* <div className="  w-full flex justify-center items-center left-0">
-                                <input onSubmit={handleAddToNewRoom} className="w-11/12  create_room_btn font-bold " type="submit" value="Create a room"></input>
-                            </div> */}
             </form>
         </div>
     )

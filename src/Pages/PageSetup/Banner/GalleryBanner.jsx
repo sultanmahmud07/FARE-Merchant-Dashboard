@@ -12,7 +12,7 @@ const GalleryBanner = () => {
 
     const img_upload = () => {
         $('#upload_image').trigger('click')
-       
+
     }
 
 
@@ -57,33 +57,18 @@ const GalleryBanner = () => {
                         />
                     </div>
                     <div className="grid grid-cols-2 gap-3 gap-y-1">
-                        <div className="relative">
-                            <PhotoView src="https://dimg04.c-ctrip.com/images/0225i12000amfbh8zB289.jpg">
-                                <img className='rounded-xl cursor-pointer' src="https://dimg04.c-ctrip.com/images/0225i12000amfbh8zB289.jpg" alt="" />
-                            </PhotoView>
-                            <span className='w-8 h-8 absolute text-xl mt-1  top-1 right-4 text-white font-bold'> <label htmlFor="my-modal-3" className='btn btn-outline btn-primary btn-sm cursor-pointer' ><FiEdit></FiEdit></label></span>
-                        </div>
-                        <div className="relative">
-                        <PhotoView src="https://cdn1.goibibo.com/voy_ing/t_g/8ad948d097d511ebbafa0242ac110005.jfif">
-                            <img className='rounded-xl cursor-pointer' src="https://cdn1.goibibo.com/voy_ing/t_g/8ad948d097d511ebbafa0242ac110005.jfif" alt="" />
-                        </PhotoView>
-                            <span className='w-8 h-8 absolute text-xl mt-1  top-1 right-4 text-white font-bold'> <label htmlFor="my-modal-3" className='btn btn-outline btn-primary btn-sm cursor-pointer' ><FiEdit></FiEdit></label></span>
-                        </div>
-                        <div className="relative">
-                        <PhotoView src="https://media-cdn.tripadvisor.com/media/photo-m/1280/15/a4/9b/68/double-queen.jpg">
-                            <img className='rounded-xl cursor-pointer' src="https://media-cdn.tripadvisor.com/media/photo-m/1280/15/a4/9b/68/double-queen.jpg" alt="" />
-                        </PhotoView>
-                            <span className='w-8 h-8 absolute text-xl mt-1  top-1 right-4 text-white font-bold'> <label htmlFor="my-modal-3" className='btn btn-outline btn-primary btn-sm cursor-pointer' ><FiEdit></FiEdit></label></span>
-                        </div>
-                        <div className="relative">
-                        <PhotoView src="https://imghotelrioquente.com.br/wp-content/uploads/2017/09/Fotos-do-IMG-Hotels-Rio-Quente-Hotel-em-Rio-Quente-103.jpg">
-                            <img className='rounded-xl cursor-pointer' src="https://imghotelrioquente.com.br/wp-content/uploads/2017/09/Fotos-do-IMG-Hotels-Rio-Quente-Hotel-em-Rio-Quente-103.jpg" alt="" />
-                        </PhotoView>
-                            <span className='w-8 h-8 absolute text-xl mt-1  top-1 right-4 text-white font-bold'> <label htmlFor="my-modal-3" className='btn btn-outline btn-primary btn-sm cursor-pointer' ><FiEdit></FiEdit></label></span>
-                        </div>
-                      
-                       
-                       
+                        {
+                            images.map((img, i) => {
+                                return (
+                                    <div key={i} className="relative">
+                                        <PhotoView src={img.url}>
+                                            <img className='rounded-xl cursor-pointer' src="https://dimg04.c-ctrip.com/images/0225i12000amfbh8zB289.jpg" alt="" />
+                                        </PhotoView>
+                                        <span className='w-8 h-8 absolute text-xl mt-1  top-1 right-4 text-white font-bold'> <label htmlFor="my-modal-3" className='btn btn-outline btn-primary btn-sm cursor-pointer' ><FiEdit></FiEdit></label></span>
+                                    </div>
+                                )
+                            })
+                        }
                     </div>
                 </div>
             </PhotoProvider>

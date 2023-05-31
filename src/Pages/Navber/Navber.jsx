@@ -41,6 +41,8 @@ const Navber = () => {
                                     <span className="badge">New</span>
                                 </a>
                             </li>
+                            <li><a>Hotel No-1</a></li>
+                            <li><a>Hotel No-2</a></li>
                             <li><a>Settings</a></li>
                             <li><a>Logout</a></li>
                         </ul>

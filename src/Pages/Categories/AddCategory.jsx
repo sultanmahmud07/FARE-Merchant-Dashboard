@@ -10,7 +10,7 @@ const AddCategory = () => {
     return (
         <div className="mb-16 p-5">
             <form>
-                <div className=" w-full bg-white  rounded-xl my-4">
+                <div className=" w-full bg-white shadow-md  rounded-xl my-4">
                     <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
                     <div className="grid grid-cols-2 px-5 pb-7">
                         <div className="">

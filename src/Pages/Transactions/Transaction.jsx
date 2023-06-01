@@ -1,8 +1,141 @@
 import React from 'react'
+import TransactionCard from './TransactionCard/TransactionCard'
 
 const Transaction = () => {
+  const transctionData = [
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Recevie",
+      details: "Details"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Payment",
+      details: "Details"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Recevie",
+      details: "Details"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Payment",
+      details: "Payment"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Recevie",
+      details: "Details"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Recevie",
+      details: "Payment"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Recevie",
+      details: "Details"
+
+    },
+    {
+      user_name: "Jack Dawson",
+      user_email: "jack@gmail.com",
+      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+      user_id: "25014287",
+      date: "01 March 2023",
+      time: "At 7:21 PM",
+      invoice_id: "OP01214784",
+      amount: 250,
+      status: "Payment",
+      details: "Payment"
+
+    },
+  ]
   return (
-    <div>Transaction</div>
+    <div className="bg-white">
+      <div class="grid grid-cols-2 lg:grid-cols-12 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+        <div className="lg:col-span-4">
+        <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
+        </div>
+        <div className="lg:col-span-2">
+          <h2 className='text-gray-600 text-sm font-bold'>Date</h2>
+        </div>
+        <div className="lg:col-span-2">
+        <h2 className='text-gray-600 text-sm font-bold'>Invoice Id</h2>
+        </div>
+        <div className="lg:col-span-2">
+        <h2 className='text-gray-600 text-sm font-bold'>Amount</h2>
+        </div>
+        <div className="lg:col-span-2">
+        <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
+        </div>
+      </div>
+      <div className=' flex flex-col gap-2 px-5 mt-2'>
+      {
+        transctionData.map((data, i) => <TransactionCard
+          key={i}
+          data={data} >
+        </TransactionCard>)
+      }
+    </div>
+    </div>
   )
 }
 

@@ -41,14 +41,14 @@ const BookingLayout = () => {
                 <div className="dash_b_right_bg" >
                    <div className="grid grid-cols-6 bg-white px-5 py-2 rounded-md">
                    <div className="col-span-4">
-                        <h2 className="text-gray-700 text-xl font-bold">Manage Booking</h2>
+                        <h2 className="text-gray-600 text-xl font-bold">Manage Booking</h2>
                     </div>
                     <div className="flex items-center justify-between gap-1 col-span-2 shadow-lg">
                         {
                             bookingData.map((category, i) => {
                                 return (
                                     <div className="w-full" key={i}>
-                                        <Link to={`/booking${category.route}`}><h2 onClick={() => handleMenuClick(category.title)} className={`h-8 w-full p-2 text-[16px]   flex items-center justify-center font-semibold  ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2></Link>
+                                        <Link to={`/booking${category.route}`}><h2 onClick={() => handleMenuClick(category.title)} className={`h-8 w-full p-2 text-[15px] text-gray-600  flex items-center justify-center font-semibold  ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2></Link>
                                         {/* <h2 onClick={() => handleMenuClick(category.title)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2> */}
 
                                     </div>

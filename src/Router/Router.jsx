@@ -19,6 +19,12 @@ import BookingDetails from "../Pages/Booking/BookingDetails/BookingDetails";
 import BookingComplete from "../Pages/Booking/Complete/Complete";
 import Transaction from "../Pages/Transactions/Transaction";
 import Company from "../Pages/Company/Company";
+import TransactionLayout from "../Layouts/TransactionLayout/TransactionLayout";
+import Transfer from "../Pages/Transactions/Transfer/Transfer";
+import Recevied from "../Pages/Transactions/Recevied/Recevied";
+import Payment from "../Pages/Transactions/Payment/Payment";
+import Withdraw from "../Pages/Transactions/Withdraw/Withdraw";
+import Promotion from "../Pages/Promotion/Promotion";
 
   
   
@@ -37,10 +43,6 @@ import Company from "../Pages/Company/Company";
           element: <Profile></Profile>
         },
         {
-          path: "/transaction",
-          element: <Transaction></Transaction>
-        },
-        {
           path: "/company",
           element: <Company></Company>
         },
@@ -48,6 +50,10 @@ import Company from "../Pages/Company/Company";
         {
           path: "/categories",
           element: <Categories></Categories>
+        },
+        {
+          path: "/promotion",
+          element: <Promotion></Promotion>
         },
         {
           path: "/page-setup",
@@ -85,7 +91,38 @@ import Company from "../Pages/Company/Company";
             },
             
           ]
-    }
+    },
+    {
+      path: "/transaction",
+          element:<TransactionLayout></TransactionLayout> ,
+          children: [
+            {
+              path: "/transaction",
+              element: <Transaction></Transaction>
+            },
+            {
+              path: "/transaction/all",
+              element: <Transaction></Transaction>
+            },
+            {
+              path: "/transaction/Recevied",
+              element: <Recevied></Recevied>
+            },
+            {
+              path: "/transaction/Transfer",
+              element:<Transfer></Transfer>
+            },
+            {
+              path: "/transaction/Payment",
+              element: <Payment></Payment>
+            },
+            {
+              path: "/transaction/Withdraw",
+              element: <Withdraw></Withdraw>
+            },
+            
+          ]
+    },
   ]);
   
   export default router;

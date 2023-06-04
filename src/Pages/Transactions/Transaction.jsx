@@ -12,6 +12,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Recevie",
       details: "Details"
 
@@ -25,6 +26,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Payment",
       details: "Details"
 
@@ -38,6 +40,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Recevie",
       details: "Details"
 
@@ -51,6 +54,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Payment",
       details: "Payment"
 
@@ -64,6 +68,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Recevie",
       details: "Details"
 
@@ -77,6 +82,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Recevie",
       details: "Payment"
 
@@ -90,6 +96,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Recevie",
       details: "Details"
 
@@ -103,6 +110,7 @@ const Transaction = () => {
       time: "At 7:21 PM",
       invoice_id: "OP01214784",
       amount: 250,
+      mathod: "Bkash",
       status: "Payment",
       details: "Payment"
 
@@ -110,20 +118,26 @@ const Transaction = () => {
   ]
   return (
     <div className="bg-white">
-      <div class="grid grid-cols-2 lg:grid-cols-12 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
-        <div className="lg:col-span-4">
+      <div class="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+        <div className="">
         <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>
-        <div className="lg:col-span-2">
+        <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Date</h2>
         </div>
-        <div className="lg:col-span-2">
-        <h2 className='text-gray-600 text-sm font-bold'>Invoice Id</h2>
+        <div className="">
+        <h2 className='text-gray-600 text-sm font-bold'>Transaction Id</h2>
         </div>
-        <div className="lg:col-span-2">
+        <div className="">
+        <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
+        </div>
+        <div className="">
         <h2 className='text-gray-600 text-sm font-bold'>Amount</h2>
         </div>
-        <div className="lg:col-span-2">
+        <div className="">
+        <h2 className='text-gray-600 text-sm font-bold'>Mathod</h2>
+        </div>
+        <div className="">
         <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
         </div>
       </div>

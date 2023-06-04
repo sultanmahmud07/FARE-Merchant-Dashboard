@@ -77,29 +77,7 @@ const SideNavBar = () => {
         {
             name: 'Company',
             path: '/company',
-            icon: 'faSearch',
-            subMenu: [
-                {
-                    name: 'Informations',
-                    path: '/company',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Facilites',
-                    path: '/company',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Banner SetUp',
-                    path: '/company',
-                    icon: 'faSearch',
-                },
-                {
-                    name: 'Policy',
-                    path: '/company',
-                    icon: 'faSearch',
-                }
-            ]
+            icon: 'faSearch'
         },
         
         {
@@ -109,7 +87,7 @@ const SideNavBar = () => {
         },
         {
             name: 'User',
-            path: '/',
+            path: '/user',
             icon: 'faSearch',
         },
         {

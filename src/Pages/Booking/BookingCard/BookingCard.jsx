@@ -16,19 +16,19 @@ const BookingCard = ({ bookingData, index }) => {
                 <div className="flex flex-col mt-1">
                     <p className='text-gray-600 text-sm font-bold'>Sultan Mahmud</p>
                     <span className='text-xs font-semibold'>sultan@gmail.com</span>
-                </div>
+                </div> 
             </div>
-            <div className="contain">
+            <div className="flex flex-col justify-center">
                 <h3 className='text-gray-600 text-sm font-bold'>{title}</h3>
                 <p className='text-sm font-semibold text-gray-500'>Room No: 4</p>
 
             </div>
-            <div className="fsfswf">
+            <div className="flex flex-col justify-center">
                 <p className='text-sm text-gray-600 font-bold'>Total Amount: $<span>{price}</span></p>
                 <Link to={`/booking/${index + 1}`}><p className='text-gray-600 font-semibold text-sm'>Order Id: <span className=' hover:text-blue-600 '>{order_id}</span></p></Link>
 
             </div>
-            <div className="contain">
+            <div className="flex flex-col justify-center gap-1">
                 <p className='flex items-center gap-2 text-xs font-semibold mr-1 text-gray-600'>Check In <HiOutlineArrowNarrowRight /> <span className=' '>{date}</span></p>
                 <p className='flex items-center gap-2 text-xs font-semibold mr-1 text-gray-600'>Check Out <HiOutlineArrowNarrowLeft /> <span className=' '>{date}</span></p>
             </div>

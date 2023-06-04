@@ -114,3 +114,23 @@ border-top-right-radius: 0.75rem;
  background-color: rgb(89, 89, 248);
  color: white;
 }
+
+/* company css code here  */
+.input-fild{
+  background-color: #edf2f944;
+  border-bottom: 2px solid rgba(0, 0, 255, 0);
+  width: 100%;
+  font-size: 14px;
+  padding: 5px;
+  
+}
+.input-fild:focus{
+  outline: none;
+  border-bottom: 2px solid rgb(124, 124, 255);
+  
+}
+
+.add_f_d_heater{
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0.375rem;
+}

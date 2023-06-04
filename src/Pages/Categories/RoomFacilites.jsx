@@ -71,10 +71,10 @@ const RoomFacilites = () => {
                                             )
                                         })
                                     }
-                                    <div className="relative">
+                                    {/* <div className="relative">
                                         <input  onChange={handleAddFacilityState} name="facility" type="text" placeholder="request for add" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
                                         <button  onClick={handleAddFacility} className=" bg-blue-300 input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Add</button>
-                                    </div>
+                                    </div> */}
                                     {/* <div className="form-control">
                                         <div className="input-group">
                                             <input type="text" placeholder="Search…" className="input input-bordered" />

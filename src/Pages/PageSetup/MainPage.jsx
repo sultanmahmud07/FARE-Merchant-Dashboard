@@ -1,4 +1,4 @@
-import GalleryBanner from "./Banner/GalleryBanner";
+import GalleryBanner from "../Company/Banner/GalleryBanner";
 import MyHotel from "./MyHotel/MyHotel";
 
 

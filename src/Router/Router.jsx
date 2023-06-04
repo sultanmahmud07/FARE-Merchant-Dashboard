@@ -25,6 +25,11 @@ import Recevied from "../Pages/Transactions/Recevied/Recevied";
 import Payment from "../Pages/Transactions/Payment/Payment";
 import Withdraw from "../Pages/Transactions/Withdraw/Withdraw";
 import Promotion from "../Pages/Promotion/Promotion";
+import CompanyLayout from "../Layouts/CompanyLayout/CompanyLayout";
+import Information from "../Pages/Company/Information/Information";
+import GalleryBanner from "../Pages/Company/Banner/GalleryBanner";
+import Facilites from "../Pages/Company/Facilites/Facilites";
+import User from "../Pages/Users/User";
 
   
   
@@ -43,8 +48,8 @@ import Promotion from "../Pages/Promotion/Promotion";
           element: <Profile></Profile>
         },
         {
-          path: "/company",
-          element: <Company></Company>
+          path: "/user",
+          element: <User></User>
         },
        
         {
@@ -121,6 +126,24 @@ import Promotion from "../Pages/Promotion/Promotion";
               element: <Withdraw></Withdraw>
             },
             
+          ]
+    },
+    {
+      path: "/company",
+          element: <CompanyLayout></CompanyLayout> ,
+          children: [
+            {
+              path: "/company",
+              element: <Information></Information>
+            },
+            {
+              path: "/company/banner",
+              element: <GalleryBanner></GalleryBanner>
+            },
+            {
+              path: "/company/facility",
+              element: <Facilites></Facilites>
+            },
           ]
     },
   ]);

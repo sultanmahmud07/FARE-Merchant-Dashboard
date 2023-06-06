@@ -52,7 +52,7 @@ const ImageSelectBox = () => {
       setSelectedImages(updatedImages);
     }
   };
-// console.log(selectedImages)
+console.log(selectedImages)
   return (
     <div>
       <h2 className="font-semibold my-4">Select multiple pictures for your room</h2>

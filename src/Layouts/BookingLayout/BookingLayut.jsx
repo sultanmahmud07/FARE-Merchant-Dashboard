@@ -4,11 +4,11 @@ import Navber from "../../Pages/Navber/Navber";
 import SideNavBar from "../../Pages/NewNavber/SideNavBar";
 import { useState } from "react";
 const BookingLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('');
+    const [activeMenu, setActiveMenu] = useState('All');
     const bookingData = [
         {
             title: 'All',
-            route: "/all",
+            route: "/",
             content: 'This is the content for the Home menu item.',
         },
         {

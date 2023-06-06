@@ -7,7 +7,7 @@ import Navber from "../../Pages/Navber/Navber";
 import SideNavBar from "../../Pages/NewNavber/SideNavBar";
 
 const CompanyLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('');
+    const [activeMenu, setActiveMenu] = useState('Information');
     const bookingData = [
         {
             title: 'Information',

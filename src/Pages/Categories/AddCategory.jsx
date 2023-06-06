@@ -44,7 +44,7 @@ const AddCategory = () => {
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
                                 <div className="form-control w-full">
                                     <label className="label">
-                                        <span className="label-text">Room type</span>
+                                        <span className="label-text">Room Category</span>
                                     </label>
                                     <input type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>

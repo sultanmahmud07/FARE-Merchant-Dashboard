@@ -134,3 +134,23 @@ border-top-right-radius: 0.75rem;
   border-top-left-radius: 0.375rem;
   border-top-right-radius: 0.375rem;
 }
+
+.invoice_border{
+  border-bottom: 1px solid rgba(128, 128, 128, 0.377);
+}
+
+
+/* Support Ticket section code start here  */
+.support_ticket_bg{
+  background-image: url(../src/assets/report/reports-bg.png);
+  background-size: contain;
+  background-position: right;
+  background-repeat: no-repeat;
+  border-top-right-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+}
+
+.react-datepicker__input-container input{
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.521);
+  padding-left: 25px;
+}

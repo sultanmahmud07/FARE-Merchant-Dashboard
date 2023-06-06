@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom';
 
 const TransactionCard = ({ data }) => {
     const { amount, date, mathod, details, invoice_id, status, time, user_email, user_id, user_name, user_photo } = data;
@@ -25,7 +26,7 @@ const TransactionCard = ({ data }) => {
                 <span className='text-xs font-semibold'>{time}</span>
             </div>
             <div className="flex flex-col justify-center">
-                <span className='text-gray-600 text-sm font-semibold'>{invoice_id}</span>
+                <Link to={`/invoice/${invoice_id}`}><span className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{invoice_id}</span></Link>
             </div>
             <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>#783678463</h5>

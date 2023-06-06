@@ -18,6 +18,7 @@
   ::-webkit-scrollbar-thumb:hover {
     background: #555; 
   }
+  
 .navbar-section-main {
     height: 100vh;
     background-color: #EEF3F9;
@@ -136,7 +137,7 @@
 }
 
 .nav-main-menu {
-    margin-left: 10px;
+    /* margin-left: 10px; */
   }
 
 .nav-main-menu a {
@@ -147,5 +148,15 @@
     padding: 5px 25px 5px 10px;
     margin: 10px 0 ;
 }
-
+a.dashboard-item {
+    border-right: 4px solid rgba(98, 98, 255, 0);
+}
+a.dashboard-item.active {
+    background-color: rgba(86, 255, 247, 0.103);
+    border-right: 4px solid rgb(122, 122, 255);
+}
+a.dashboard-item.active .manu_icon {
+   color: rgb(122, 122, 255);
+   font-weight: bold;
+}
 /*submenu section css end*/

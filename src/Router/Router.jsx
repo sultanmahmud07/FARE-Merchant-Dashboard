@@ -30,6 +30,11 @@ import Information from "../Pages/Company/Information/Information";
 import GalleryBanner from "../Pages/Company/Banner/GalleryBanner";
 import Facilites from "../Pages/Company/Facilites/Facilites";
 import User from "../Pages/Users/User";
+// import Support from "../Pages/Support/Support";
+import Pertnership from "../Pages/Pertnership/Pertnership";
+import MyProperty from "../Pages/MyProperty/MyProperty/MyProperty";
+import Invoice from "../Pages/Invoice/Invoice";
+import Support from "../Pages/SupportTicketPage/Support";
 
   
   
@@ -48,6 +53,10 @@ import User from "../Pages/Users/User";
           element: <Profile></Profile>
         },
         {
+          path: "/my-property",
+          element: <MyProperty></MyProperty>
+        },
+        {
           path: "/user",
           element: <User></User>
         },
@@ -57,12 +66,24 @@ import User from "../Pages/Users/User";
           element: <Categories></Categories>
         },
         {
+          path: "/invoice/:orderId",
+          element: <Invoice></Invoice>
+        },
+        {
           path: "/promotion",
           element: <Promotion></Promotion>
         },
         {
           path: "/page-setup",
           element: <MainSetupPage></MainSetupPage>
+        },
+        {
+          path: "/ticket",
+          element: <Support></Support>
+        },
+        {
+          path: "/pertner",
+          element: <Pertnership></Pertnership>
         },
         {
           path: "/booking/:id",
@@ -76,10 +97,6 @@ import User from "../Pages/Users/User";
           children: [
             {
               path: "/booking",
-              element: <Booking></Booking>
-            },
-            {
-              path: "/booking/all",
               element: <AllOrder></AllOrder>
             },
             {

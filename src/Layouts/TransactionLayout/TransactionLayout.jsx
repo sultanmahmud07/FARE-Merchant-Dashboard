@@ -11,7 +11,7 @@ import { MdContentPasteSearch } from 'react-icons/md';
 
 
 const TransactionLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('');
+    const [activeMenu, setActiveMenu] = useState('All');
     const [startDate, setStartDate] = useState(new Date());
     const bookingData = [
         {

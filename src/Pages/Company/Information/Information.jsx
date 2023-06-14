@@ -1,5 +1,5 @@
 import React, { useState } from 'react'
-import { ImImage } from 'react-icons/im';
+import { LuImagePlus } from 'react-icons/lu';
 
 const Information = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -11,13 +11,13 @@ const Information = () => {
     setPreviewImage(URL.createObjectURL(file));
   };
   return (
-    <div className='bg-white h-screen shadow-md pt-14'>
+    <div className=' h-screen shadow-md pt-14'>
 
-      <div className="shadow-md w-8/12 mx-auto mb-4">
-        <div className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-4  text-lg">
+      <div className="shadow-md bg-white rounded-md w-8/12 mx-auto mb-4">
+        <div className="add_h_d_heater font-bold bg-[#F9FAFD] py-3 p-6  text-lg">
           Property info
         </div>
-        <form className="fomm  flex gap-3 flex-col p-4">
+        <form className="fomm  flex gap-5 flex-col p-6">
           <div className="fild-container flex items-center">
             <div className="w-1/4 font-semibold text-gray-500">Name:</div>
             <div className="input-fild w-full">
@@ -27,12 +27,19 @@ const Information = () => {
           <div className="fild-container flex items-center">
             <div className="w-1/4 font-semibold text-gray-500">Location:</div>
             <div className="input-fild w-full">
-              <input type="text" placeholder="Type here" className="input-fild " />
+              <input type="text" placeholder="Type here" className="input-fild" />
+            </div>
+          </div>
+
+          <div className="fild-container flex items-start">
+            <div className="w-1/4 font-semibold text-gray-500">Description:</div>
+            <div className="input-fild w-full">
+              <textarea className="input-fild " placeholder="Description"></textarea>
             </div>
           </div>
           <div className="fild-container flex items-center">
             <div className="w-1/4 font-semibold text-gray-500">Logo:</div>
-            <div className="input-fild w-full">
+            <div className=" w-full">
               {/* select logo option */}
               <div className="flex items-center justify-center">
                 {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}
@@ -41,38 +48,32 @@ const Information = () => {
                   id="image"
                   name="image"
                   accept="image/*"
-                  className="hidden input-fild"
+                  className="hidden input-fild bg-white  "
                   onChange={handleImageChange}
                 />
-                <div className="flex items-center justify-center w-full px-4 py-2 bg-gray-200 border border-gray-300 rounded-md">
+                <div className="flex items-center justify-start w-full px-4 py-2 rounded-md">
                   {previewImage ? (
                     <img
                       src={previewImage}
                       alt="Selected Image"
-                      className="w-10 h-10 mr-2 rounded-full"
+                      className="w-24 h-24 shadow mr-2 "
                     />
                   ) : (
-                    <span className="mr-2">Select your logo</span>
+                    <span className="mr-2 text-xs font-semibold text-green-600">Add Your Company Logo</span>
                   )}
                   <button
                     type="button"
-                    className=" rounded-md"
+                    className=" rounded-md text-4xl text-gray-500 bg-[#F9FAFD] border-dashed p-3"
                     onClick={() => document.getElementById('image').click()}
                   >
-                   <ImImage/>
+                    <LuImagePlus />
                   </button>
                 </div>
               </div>
             </div>
           </div>
-          <div className="fild-container flex items-start">
-            <div className="w-1/4 font-semibold text-gray-500">Description:</div>
-            <div className="input-fild w-full">
-              <textarea className="input-fild " placeholder="Description"></textarea>
-            </div>
-          </div>
-          <div className="button mt-5">
-            <input type="submit" value="submit" className='btn btn-primary w-full btn-sm' />
+          <div className="button my-5">
+            <input type="submit" value="add" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
           </div>
         </form>
       </div>

@@ -118,7 +118,7 @@ const Transaction = () => {
   ]
   return (
     <div className="bg-white">
-      <div class="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+      <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
         <div className="">
         <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>

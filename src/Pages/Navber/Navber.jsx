@@ -1,8 +1,39 @@
 // import Link from "next/link";
 import { Link } from "react-router-dom";
 import logo from "../../assets/Logo/logo.png"
+import axios from "axios";
+// import BASEURL from "../../../Constants";
+import { toast } from "react-toastify";
+import { useContext } from "react";
+// import { AuthContext } from "../../context/AuthProvider";
+import { useNavigate } from "react-router-dom/dist";
+import BASEURL from "../../../Constants";
+
 
 const Navber = () => {
+    // const { user } = useContext(AuthContext)
+    const token = localStorage.getItem("token")
+    const navigate = useNavigate()
+
+    const handleSignOut = async () => {
+        const res = await axios.post(`${BASEURL}/partner/partner-logout`,
+            {}, // here is supposed to be `data`
+            {
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            })
+        localStorage.removeItem('id')
+        localStorage.removeItem('name')
+        localStorage.removeItem('token')
+        // toast.success("Success")
+        // window.location.reload();
+        navigate('/')
+        console.log(res)
+    }
+
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
@@ -43,7 +74,11 @@ const Navber = () => {
                             </li>
                             <li><Link to="my-property">My Property</Link></li>
                             <li><Link>Settings</Link></li>
-                            <li><Link>Logout</Link></li>
+                            {
+                                token ? <li onClick={handleSignOut}><Link>Logout</Link></li> : <li><Link to="/login">Sign In</Link></li>
+                            }
+                            <li onClick={handleSignOut}><Link>Logout</Link></li>
+
                         </ul>
                     </div>
                 </div>

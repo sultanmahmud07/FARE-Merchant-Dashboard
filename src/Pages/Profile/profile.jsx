@@ -2,8 +2,18 @@ import { Link } from "react-router-dom";
 import cover from "../../assets/profile/user-profile-cover-img.jpg"
 import { FcGoogle } from 'react-icons/fc';
 import ProfileInfo from "./ProfileDec/ProfileInfo";
+import { useState } from "react";
+import ProfileDataForm from "./ProfileForm/ProfileDataForm";
+import { LuEdit } from 'react-icons/lu';
+import ProfileImg from "../../assets/profile/merchent-profile.png"
 const Profile = () => {
-
+  const [update, setUpdate] = useState(true)
+ const hendleEdit = () => {
+  setUpdate(false)
+ } 
+ const hendleUpdate = () => {
+  setUpdate(true)
+ } 
   return (
     <div className="">
       <div className="bg-white rounded-xl mt-3">
@@ -16,11 +26,12 @@ const Profile = () => {
           height: "27vh"
         }}>
           {/* cover img div  */}
-          <div className="profile_pic">
+          <div className="profile_pic relative">
+          <div className="text-2xl text-white absolute  profile_pic_edit_box"> <LuEdit></LuEdit></div>
             <div className="avatar-group -space-x-6 ">
               <div className="avatar shadow">
                 <div className="w-36">
-                  <img className="" src="https://prium.github.io/falcon/v3.16.0/assets/img/team/2.jpg" alt="" />
+                  <img className="bg-white" src={ProfileImg} alt="profile-img" />
                 </div>
               </div>
             </div>
@@ -34,23 +45,31 @@ const Profile = () => {
               <p className="font-semibold">Senior Software Engineer at Innovative IT</p>
               <span className="text-sm text-gray-500">New York, USA</span>
               <span className="w-full  flex items-center gap-5 mt-2">
-                <button className="btn btn-outline  btn-info btn-sm">Following</button>
-                <button className="btn btn-outline btn-info btn-sm">Massage</button>
+               
+                
               </span>
             </div>
-            <div className="md:col-span-2 px-5">
-              <ul>
+            <div className="md:col-span-2 px-5 relative">
+              {/* <ul>
                 <li className="flex gap-2 items-center"><span className="text-3xl"><FcGoogle /></span><Link className="text-sm font-bold ">Google</Link></li>
                 <li className="flex gap-2 items-center"><span className="text-3xl"><FcGoogle /></span><Link className="text-sm font-bold ">Google</Link></li>
                 <li className="flex gap-2 items-center"><span className="text-3xl"><FcGoogle /></span><Link className="text-sm font-bold ">Google</Link></li>
                 <li className="flex gap-2 items-center"><span className="text-3xl"><FcGoogle /></span><Link className="text-sm font-bold ">Google</Link></li>
 
-              </ul>
+              </ul> */}
+              
+              <span className="absolute top-[-50px] right-8">{
+                  update && <button onClick={hendleEdit} className="btn btn-outline btn-info btn-sm"><LuEdit/></button> 
+                }</span>
+              <p className="text-gray-600 "><span className="font-semibold">Phone:</span>  01889827617</p>
+              <p className="text-gray-600 "><span className="font-semibold">Email:</span> shimul@ithostweb.com</p>
             </div>
           </div>
         </div>
       </div>
-      <ProfileInfo></ProfileInfo>
+      {
+        update ? <ProfileInfo></ProfileInfo> : <ProfileDataForm setUpdate={setUpdate}></ProfileDataForm>
+      }
     </div>
   )
 }

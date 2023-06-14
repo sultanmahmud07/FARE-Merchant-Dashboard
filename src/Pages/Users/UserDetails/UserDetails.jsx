@@ -1,0 +1,46 @@
+import React from 'react'
+import { FaUserAlt } from 'react-icons/fa';
+import { MdEdit } from 'react-icons/md';
+import { BsCheckLg } from 'react-icons/bs';
+
+
+const UserDetails = () => {
+    return (
+        <div className=" text-gray-600">
+            <div className='shadow-md rounded-md mt-2 bg-white'>
+                <div className="flex justify-between items-center border_bottom p-5">
+                    <h3 className='font-semibold text-xl'>Tony Robbins (<span className='text-blue-500'>tony@gmail.com</span>)</h3>
+                    <h3 className='flex items-center gap-2 text-sm font-semibold'><span>CUSTOMER</span> <span><FaUserAlt></FaUserAlt></span></h3>
+                </div>
+                <div className="p-5 flex gap-2 items-center">
+                <span className='text-green-500 text-xl'><FaUserAlt></FaUserAlt></span>
+                    <div className="flex flex-col">
+                        <h5>Customer was created</h5>
+                        <span className='text-sm'>Jan 12, 11:13 PM</span>
+                    </div>
+                </div>
+            </div>
+            {/* user details boxs */}
+            <div className="bg-white mt-5 shadow-md rounded-md">
+                <div className="border_bottom p-5 flex items-center justify-between">
+                    <h3 className='font-semibold text-xl'>Details</h3>
+                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><MdEdit/> <span>Update Details</span></span>
+                </div>
+                <div className="p-5 border_bottom bg-[#F9FAFD] py-24">
+
+
+
+
+                </div>
+                <div className="w-full p-5">
+                    <div className="w-full flex justify-end items-center gap-5">
+                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold'>Refund</span>
+                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><BsCheckLg/> Save Change</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    )
+}
+
+export default UserDetails

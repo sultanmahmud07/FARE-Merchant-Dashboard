@@ -107,7 +107,7 @@ const SideNavBar = () => {
                             return menu
                         }
                     })).map((menu, index) => (
-                        <div onClick={() => handleMenuClick(menu.name)} className="nav-main-menu">
+                        <div key={index} onClick={() => handleMenuClick(menu.name)} className="nav-main-menu">
                             <NavLink to={menu.path}
                                 className={'dashboard-item '}>
                                 <p className={'flex items-center gap-3'}>

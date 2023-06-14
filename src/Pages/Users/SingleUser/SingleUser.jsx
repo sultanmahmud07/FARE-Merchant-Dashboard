@@ -16,7 +16,7 @@ const SingleUser = ({ data }) => {
                         <img src={user_photo} alt="" />
                     </div>
                     <div className="">
-                        <h5 className='text-gray-600 text-sm font-semibold'>{user_name}</h5>
+                        <Link to={`/user/details/${user_id}`}><h5 className='text-gray-600 hover:text-blue-500 text-sm font-semibold'>{user_name}</h5></Link>
                         <span className='text-xs font-semibold text-gray-500'>{user_email}</span>
                     </div>
                 </div>

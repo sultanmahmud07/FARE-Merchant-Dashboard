@@ -49,8 +49,8 @@ input:focus{
 }
 
 .add_h_d_heater{
-  border-top-left-radius: 0.75rem;
-  border-top-right-radius: 0.75rem;
+  border-top-left-radius: 0.375rem;
+  border-top-right-radius: 0.375rem;
 }
 
 .profile_cover_img{
@@ -117,16 +117,18 @@ border-top-right-radius: 0.75rem;
 
 /* company css code here  */
 .input-fild{
-  background-color: #edf2f944;
+  background-color: #F9FAFD;
   border-bottom: 2px solid rgba(0, 0, 255, 0);
   width: 100%;
   font-size: 14px;
-  padding: 5px;
+  padding: 4px;
+  padding-left: 6px;
+  padding-right: 6px;
   
 }
 .input-fild:focus{
   outline: none;
-  border-bottom: 2px solid rgb(124, 124, 255);
+  border-bottom: 2px solid rgb(124, 207, 255);
   
 }
 
@@ -135,8 +137,91 @@ border-top-right-radius: 0.75rem;
   border-top-right-radius: 0.375rem;
 }
 
+.company_inf_add_btn{
+  /* background-color: #44A0D8; */
+  color: white;
+  font-weight: bold;
+  transition: 0.5s;
+  cursor: pointer;
+}
+.company_inf_add_btn:hover{
+  /* background-color: #002fff; */
+  
+
+}
+
 .invoice_border{
   border-bottom: 1px solid rgba(128, 128, 128, 0.377);
+}
+
+/*  Profile section code start here  */
+.profile_pic{
+  cursor: pointer;
+}
+.border_bottom{
+  border-bottom: 1px solid rgba(128, 128, 128, 0.212);
+}
+.profile_pic_edit_box{
+  display: none;
+  left: 50%;
+  top: 50%;
+  z-index: 20;
+}
+.profile_pic:hover .profile_pic_edit_box{
+  display: block;
+}
+.top_border{
+  border-top: 2px solid rgba(95, 95, 95, 0.137);
+}
+.profile_save_btn{
+  background-color: #44A0D8;
+  color: white;
+  font-weight: bold;
+  border-radius: 6px;
+  /* padding: 5px; */
+  cursor: pointer;
+  transition: 0.5s;
+}
+.profile_save_btn:hover{
+  box-shadow: 0 0 10px rgb(59, 59, 238);
+  
+}
+.profile_close_btn{
+  background-color: #54b7f50c;
+  color: rgba(46, 45, 45, 0.925);
+  border: 1px solid rgba(46, 45, 45, 0.726);
+  font-weight: bold;
+  border-radius: 6px;
+  /* padding: 5px; */
+  cursor: pointer;
+  transition: 0.5s;
+}
+.profile_close_btn:hover{
+  box-shadow: 0 0 10px rgb(59, 59, 238);
+  
+}
+
+/* DashBoard Chart ber some text hidden  */
+.recharts-default-legend{
+  display: none;
+}
+.recharts-cartesian-axis-ticks{
+ 
+}
+
+/* Booking details section code start here  */
+.bookin_details{
+  background-image: url(../src/assets/booking-img/booking-details.png);
+  background-size: contain;
+  background-position: right;
+  background-repeat: no-repeat;
+  border-top-right-radius: 0.375rem;
+  border-bottom-right-radius: 0.375rem;
+}
+
+.react-datepicker__input-container input{
+  box-shadow: 0 0 1px rgba(0, 0, 0, 0.521);
+  padding-left: 25px;
 }
 
 

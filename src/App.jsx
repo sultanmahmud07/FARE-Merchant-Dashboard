@@ -14,7 +14,10 @@ function App() {
     <div>
       <RouterProvider router={router} />
       <ToastContainer></ToastContainer>
-      <Toaster />
+      <Toaster
+        position="top-center"
+        reverseOrder={false}
+      />
     </div>
   )
 }

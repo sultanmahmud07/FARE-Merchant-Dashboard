@@ -1,8 +1,11 @@
 import React from 'react'
+import Policy from './Policy/Policy'
 
 const Pertnership = () => {
   return (
-    <div>Pertnership</div>
+    <div>
+      <Policy></Policy>
+    </div>
   )
 }
 

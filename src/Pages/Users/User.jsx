@@ -120,14 +120,14 @@ const User = () => {
         <div className='bg-white'>
             <div className="bg-white px-5 p-2 flex items-center">
                 <h2 className="text-gray-600 text-xl font-bold w-1/4">Your Guest</h2>
-               <div className="flex items-center justify-center w-full w-3/4">
+               <div className="flex items-center justify-center w-full ">
                <div className="relative h-[24px]">
                     <input type="text" placeholder="search" className="input p-3 shadow input-xs w-full pr-16" />
                     {/* <button className="btn  absolute top-0 right-0 h-full rounded-l-none"></button> */}
                 </div>
                </div>
             </div>
-            <div class="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+            <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
                 <div className="">
                     <h2 className='text-gray-600 text-sm font-bold'>Name/Email</h2>
                 </div>

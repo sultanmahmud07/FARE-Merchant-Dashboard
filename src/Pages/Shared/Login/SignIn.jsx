@@ -7,6 +7,7 @@ import { toast } from 'react-toastify';
 import axios from 'axios';
 import { AuthContext } from '../../../context/AuthProvider';
 import BASEURL from '../../../../Constants';
+// import BASEURL from '../../../../Constants';
 
 const SignIn = () => {
     const [showPassword, setShowPassword] = useState(false);
@@ -43,11 +44,13 @@ const SignIn = () => {
             const id = response?.data?.data?.id
             const name = response?.data?.data?.name
             const token = response?.data?.data?.token
+            const hotelId = response?.data?.data?.hotel_id
 
             if (response?.data?.data?.token) {
                 localStorage.setItem(' id', id)
                 localStorage.setItem('name', name)
                 localStorage.setItem('token', token)
+                localStorage.setItem('hotelId', hotelId)
                 // setToken(data.accessToken);
                 //   window.location.reload();
                 navigate('/')

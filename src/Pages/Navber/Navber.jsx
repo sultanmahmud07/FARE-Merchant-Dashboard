@@ -77,7 +77,6 @@ const Navber = () => {
                             {
                                 token ? <li onClick={handleSignOut}><Link>Logout</Link></li> : <li><Link to="/login">Sign In</Link></li>
                             }
-                            <li onClick={handleSignOut}><Link>Logout</Link></li>
 
                         </ul>
                     </div>

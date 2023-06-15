@@ -3,7 +3,7 @@ import ImageChangeBox from './ImageChangeBox/ImageChangeBox'
 import ManageFacilites from './ManageFacilites/ManageFacilites'
 
 const ManageRoom = ({roomInfo}) => {
-    console.log(roomInfo)
+    // console.log(roomInfo)
     const {title, images, room_size} = roomInfo;
 
     const handleAddToNewRoom = (event) => {

@@ -151,6 +151,12 @@ const AddCategory = () => {
                                 </div>
                                 <div className="form-control w-full">
                                     <label className="label">
+                                        <span className="label-text">Available Room</span>
+                                    </label>
+                                    <input name="aduls" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
                                         <span className="label-text">Aduls</span>
                                     </label>
                                     <input name="aduls" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />

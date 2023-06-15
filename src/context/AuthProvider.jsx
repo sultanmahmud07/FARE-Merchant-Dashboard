@@ -29,7 +29,7 @@ useEffect( () => {
   
   
 }, [loading])
-console.log(user)
+// console.log(user)
 
     // Auth provider all information share>>>>>>
   const authInfo = {

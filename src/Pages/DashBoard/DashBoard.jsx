@@ -388,7 +388,7 @@ const DashBoard = () => {
                     {/* bottom big chart  */}
                     <div className="bg-white  p-4 rounded-xl">
                         <div className=" w-full">
-                            <span className="text-sm">Total Order</span>
+                            <span className="text-sm">Market Share</span>
                             {/* <h6 className="font-bold text-black text-4xl py-2">58.4K</h6> */}
                         </div>
                         <div className="flex w-full justify-center items-center">

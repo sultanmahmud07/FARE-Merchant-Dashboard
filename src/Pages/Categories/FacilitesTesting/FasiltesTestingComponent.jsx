@@ -65,7 +65,7 @@ const FasilitesTestingComponent = ({selectedFacilities, setSelectedFacilities}) 
       }
     });
   };
-//   console.log(selectedFacilities)
+  console.log(selectedFacilities)
 
  
 

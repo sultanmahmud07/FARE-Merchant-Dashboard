@@ -9,6 +9,7 @@ import axios from 'axios';
 import BASEURL from "../../../Constants";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
+import SliderTest from "./SliderTest/SliderTest";
 
 const Categories = () => {
     const [category, setCategory] = useState("");
@@ -18,26 +19,7 @@ const Categories = () => {
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
     const { loading, setLoading } = useContext(AuthContext)
-    const categories = [
-        {
-            "id": 1,
-            "name": "Luxury",
-            "description": "High-end and luxurious accommodations",
-            "image": "luxury.jpg"
-        },
-        {
-            "id": 2,
-            "name": "Budget",
-            "description": "Affordable and economical accommodations",
-            "image": "budget.jpg"
-        },
-        {
-            "id": 3,
-            "name": "Resort",
-            "description": "Relaxing and leisure-oriented accommodations",
-            "image": "resort.jpg"
-        },
-    ]
+ 
 
     const roomTitles = [
         {
@@ -239,9 +221,11 @@ const Categories = () => {
                 }
             )
             setCategoryData(response?.data)
-
-            console.log(response.data)
-            // return response.data;
+            
+            // console.log(response.data)
+            
+           
+            return response.data;
         }
         catch (error) {
             console.log(error.response.data)
@@ -249,14 +233,15 @@ const Categories = () => {
         }
     }
 
+
     useEffect(() => {
         setLoading(true)
         catergoryDataFetch();
+      
     }, [])
 
 
 
-    console.log(categoryData)
     return (
         <div>
             <h1 className="my-3 text-gray-600 font-bold text-2xl">Create Your Hotel Categories</h1>
@@ -289,11 +274,15 @@ const Categories = () => {
                         </div>
                     }
                 </div>
+                {/* <SliderTest></SliderTest> */}
                 <div className="">
                     {
                         addClick ?
                             <div onClick={hendleAddHotel}>
-                                <Menu roomTitles={roomTitles} />
+                                <Menu
+                                 roomTitles={roomTitles} 
+                                
+                                 />
                             </div>
                             :
                             <p className="text-gray-400 font-bold text-2xl text-center py-8">Select Category</p>

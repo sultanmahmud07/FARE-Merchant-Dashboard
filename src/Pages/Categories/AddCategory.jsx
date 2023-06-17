@@ -4,7 +4,7 @@ import { useState } from "react";
 import Swal from 'sweetalert2'
 import FasilitesTestingComponent from "./FacilitesTesting/FasiltesTestingComponent";
 
-const AddCategory = () => {
+const AddCategory = ({facilitiesData}) => {
     const [titleHiden, setTitleHiden] = useState(true);
     const [selectedImages, setSelectedImages] = useState([]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
@@ -47,6 +47,7 @@ const AddCategory = () => {
             'success'
           ) 
     }
+    
 
 
     return (
@@ -190,12 +191,12 @@ const AddCategory = () => {
                             <input className="w-11/12  create_room_btn font-bold " type="submit" value="Create a room"></input>
                         </div>
                     </div>
-                    {/* <RoomFacilites></RoomFacilites> */}
-                    <FasilitesTestingComponent
+                    <RoomFacilites facilitiesData={facilitiesData}></RoomFacilites>
+                    {/* <FasilitesTestingComponent
                     selectedFacilities={selectedFacilities}
                     setSelectedFacilities={setSelectedFacilities}
 
-                    ></FasilitesTestingComponent>
+                    ></FasilitesTestingComponent> */}
                 </div>
             </form>
         </div>

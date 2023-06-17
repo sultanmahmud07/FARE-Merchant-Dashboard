@@ -1,11 +1,12 @@
 import React, { useState } from 'react'
 import { LuImagePlus } from 'react-icons/lu';
+import ManuItems from "./ManuItems/ManuItems"
 
 
 const Promotion = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
-
+ 
   const form = [
     {
       id: 1
@@ -18,14 +19,30 @@ const Promotion = () => {
     },
   ]
 
+  const promotionData = [
+    {
+      id: 1,
+      title: "Lefe"
+    },
+    {
+      id: 2,
+      title: "Mediel"
+    },
+    {
+      id: 3,
+      title: "Right"
+    },
+  ]
+
   const handleImageChange = (e) => {
     const file = e.target.files[0];
     setSelectedImage(file);
     setPreviewImage(URL.createObjectURL(file));
   };
   return (
-    <div className='bg-white p-5'>
-      <div className="grid grid-1 md:grid-cols-2 gap-5">
+    <div className=''>
+      <ManuItems roomTitles={promotionData}></ManuItems>
+      {/* <div className="grid grid-1 md:grid-cols-2 gap-5">
         {
           form.map(() => {
             return(
@@ -56,9 +73,9 @@ const Promotion = () => {
                 <div className="fild-container flex items-center">
                   <div className="w-1/4 font-semibold text-gray-500">Logo:</div>
                   <div className=" w-full">
-                    {/* select logo option */}
+                    
                     <div className="flex items-center justify-center">
-                      {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}
+                     
                       <input
                         type="file"
                         id="image"
@@ -97,7 +114,7 @@ const Promotion = () => {
           })
         }
      
-      </div>
+      </div> */}
     </div>
   )
 }

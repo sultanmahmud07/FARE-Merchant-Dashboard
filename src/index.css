@@ -128,7 +128,7 @@ border-top-right-radius: 0.75rem;
 }
 .input-fild:focus{
   outline: none;
-  border-bottom: 2px solid rgb(124, 207, 255);
+  /* border-bottom: 2px solid rgb(124, 207, 255); */
   
 }
 
@@ -238,4 +238,11 @@ border-top-right-radius: 0.75rem;
 .react-datepicker__input-container input{
   box-shadow: 0 0 1px rgba(0, 0, 0, 0.521);
   padding-left: 25px;
+}
+
+.tab-panes .tab-pane{
+  display: none
+}
+.tab-panes .active{
+  display: block
 }

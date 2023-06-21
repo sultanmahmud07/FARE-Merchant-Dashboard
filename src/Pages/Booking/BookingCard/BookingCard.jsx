@@ -4,7 +4,7 @@ import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
 import { HiOutlineArrowNarrowLeft } from 'react-icons/hi';
 
 const BookingCard = ({ bookingData, index }) => {
-    const { title, check_in, check_out, user_info, price, order_id, user_name, phone_no, date, status } = bookingData;
+    const { title, check_in, user_id, check_out, user_info, price, order_id, user_name, phone_no, date, status } = bookingData;
     return (
         <div className="p-2 grid grid-cols-2 md:grid-cols-5 gap-3 bg-white shadow-md rounded-md">
             <div className='user-info flex  gap-2'>
@@ -13,10 +13,12 @@ const BookingCard = ({ bookingData, index }) => {
                         <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
                     </div>
                 </div>
-                <div className="flex flex-col mt-1">
-                    <p className='text-gray-600 text-sm font-bold'>Sultan Mahmud</p>
-                    <span className='text-xs font-semibold'>sultan@gmail.com</span>
-                </div> 
+                <Link to={`/user/details/${user_id}`}>
+                    <div className="flex flex-col mt-1">
+                        <p className='text-gray-600 text-sm font-bold'>Sultan Mahmud</p>
+                        <span className='text-xs font-semibold'>sultan@gmail.com</span>
+                    </div>
+                </Link>
             </div>
             <div className="flex flex-col justify-center">
                 <h3 className='text-gray-600 text-sm font-bold'>{title}</h3>

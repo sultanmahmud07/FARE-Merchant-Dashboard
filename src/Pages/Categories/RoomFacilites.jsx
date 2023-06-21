@@ -1,20 +1,19 @@
-import { useContext, useEffect, useState } from "react";
-import BASEURL from "../../../Constants";
+import { useContext, useState } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 
 
-const RoomFacilites =  ({facilitiesData}) => {
-// const [facilitie, setFacilitie] = useState();
+const RoomFacilites =  ({facilitiesData, selectedFacilities, setSelectedFacilities}) => {
 const {loading, setLoading} = useContext(AuthContext)
-const handleFacilityAdd = (facilite, item) => {
-console.log(facilite)
-// console.log(item)
-// const hotelId = 
-}
+// const [selectedFacilities, setSelectedFacilities] = useState([]);
 
-        
-        
-// console.log(facilitiesData)
+const handleFacilityAdd = (item) => {
+  const { id, facility_id } = item;
+  const newSelectedFacilities = [...selectedFacilities, { facility_item_id: id, facility_id }];
+  setSelectedFacilities(newSelectedFacilities);
+  
+};
+
+console.log(selectedFacilities);
     return (
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
@@ -31,7 +30,7 @@ console.log(facilite)
                                     facilite.facility_item.map((item, i) => {
                                         return (
                                             <div key={i} className="form-control w-full">
-                                                <label onClick={() => handleFacilityAdd(facilite, item)} className="cursor-pointer justify-start gap-3 label">
+                                                <label onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
                                                     <input type="checkbox" className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>

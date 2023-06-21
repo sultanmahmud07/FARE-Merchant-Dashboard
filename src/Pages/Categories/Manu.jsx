@@ -6,7 +6,7 @@ import AddCategory from './AddCategory';
 import ManageRoom from '../ManageRoom/ManageRoom';
 import BASEURL from '../../../Constants';
 
-const Menu = ({ roomTitles }) => {
+const Menu = ({ roomTitles, sendCategory }) => {
   const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
   const [addHotel, setAddHotel] = useState(false);
   const [facilitiesData, setFacilitiesData] = useState(null);
@@ -60,14 +60,14 @@ const Menu = ({ roomTitles }) => {
             {addHotel ? (
               <span
                 onClick={handleAddHotel}
-                className="p-1 text-gray-400 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
+                className="p-4 px-7 text-gray-400 bg-white  font-semibold text-xl cursor-pointer rounded-md rounded-b-none  block ml-3"
               >
                 <CgRemoveR />
               </span>
             ) : (
               <span
                 onClick={handleAddHotel}
-                className="p-1 text-gray-500  font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
+                className="p-1 text-gray-500 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
               >
                 <GoDiffAdded />
               </span>
@@ -89,7 +89,7 @@ const Menu = ({ roomTitles }) => {
         )}
       </div>
       {addHotel && facilitiesData ? (
-        <AddCategory facilitiesData={facilitiesData} />
+        <AddCategory sendCategory={sendCategory} facilitiesData={facilitiesData} />
       ) : null}
     </div>
   );

@@ -10,15 +10,17 @@ import BASEURL from "../../../Constants";
 import { useContext } from "react";
 import { AuthContext } from "../../context/AuthProvider";
 import SliderTest from "./SliderTest/SliderTest";
+import Loader from "../Shared/Loader/Loader";
 
 const Categories = () => {
     const [category, setCategory] = useState("");
+    const [sendCategory, setSendCategory] = useState({});
     const [categoryData, setCategoryData] = useState();
     const [activeMenu, setActiveMenu] = useState('');
     const [addClick, setAddClick] = useState(false);
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
-    const { loading, setLoading } = useContext(AuthContext)
+    const [loading, setLoading] = useState(false);
  
 
     const roomTitles = [
@@ -150,8 +152,10 @@ const Categories = () => {
     const hendleAddHotel = () => {
         setAddHotel(!addHotel)
     }
-    const handleMenuClick = (name) => {
-        setActiveMenu(name);
+    const handleMenuClick = (category) => {
+        setActiveMenu(category.name);
+        setSendCategory(category)
+        // console.log(category)
     };
 
     //<<<<<<<<<<<< Create Hotel Category Items >>>>>>>>>>>>>>
@@ -211,6 +215,7 @@ const Categories = () => {
     // <<<<<<<<< Category Data Recived >>>>>>>>>>
     const catergoryDataFetch = async () => {
         try {
+           
             const response = await axios.get(`${BASEURL}/partner/room-category`,
                 {
                     headers: {
@@ -219,8 +224,10 @@ const Categories = () => {
                         Authorization: "Bearer " + localStorage.getItem("token")
                     }
                 }
-            )
+            ) 
+            setLoading(true)
             setCategoryData(response?.data)
+            setLoading(false)
             
             // console.log(response.data)
             
@@ -240,7 +247,9 @@ const Categories = () => {
       
     }, [])
 
-
+if(loading) {
+    return <Loader></Loader>
+}
 
     return (
         <div>
@@ -254,7 +263,7 @@ const Categories = () => {
                                 categoryData.map((category, i) => {
                                     return (
                                         <div key={i} className="">
-                                            <h3 onClick={() => handleMenuClick(category.name)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}><span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span>{category.name}</h3>
+                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}><span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span>{category.name}</h3>
 
                                         </div>
                                     )
@@ -280,6 +289,7 @@ const Categories = () => {
                         addClick ?
                             <div onClick={hendleAddHotel}>
                                 <Menu
+                                sendCategory={sendCategory}
                                  roomTitles={roomTitles} 
                                 
                                  />

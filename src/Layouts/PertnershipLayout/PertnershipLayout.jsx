@@ -4,15 +4,19 @@ import Navber from "../../Pages/Navber/Navber";
 import SideNavBar from "../../Pages/NewNavber/SideNavBar";
 import { useState } from "react";
 const PertnershipLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('Policy');
+    const [activeMenu, setActiveMenu] = useState('Overview');
     const bookingData = [
         {
-            title: 'Policy',
-            route: "/"
+            title: 'Overview',
+            route: ""
         },
         {
-            title: 'Transaction',
-            route: "/transaction"
+            title: 'Policy',
+            route: "/policy"
+        },
+        {
+            title: 'Agreement',
+            route: "/agreement"
         },
     ];
     const handleMenuClick = (name) => {

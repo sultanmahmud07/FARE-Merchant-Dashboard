@@ -40,52 +40,54 @@ import CompanyTransaction from "../Pages/Pertnership/Policy/Transaction/Transact
 import UserDetails from "../Pages/Users/UserDetails/UserDetails";
 import SignIn from "../Pages/Shared/Login/SignIn";
 import PrivateRoute from "./PrivateRoute/PrivateRoute";
+import Policy from "../Pages/Pertnership/Policy/Policy";
+import Agreement from "../Pages/Pertnership/Agreement/Agreement";
 
   
   
   const router = createBrowserRouter([
     {
       path: "/",
-      element: <DashboardLayout></DashboardLayout>,
-      // element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
+      // element: <DashboardLayout></DashboardLayout>,
+      element: <PrivateRoute><DashboardLayout></DashboardLayout></PrivateRoute>,
       errorElement: <Error></Error>,
       children: [
         {
           path: "/",
-          element: <DashBoard></DashBoard>
+          element: <PrivateRoute><DashBoard></DashBoard></PrivateRoute>
         },
         {
           path: "/profile",
-          element: <Profile></Profile>
+          element: <PrivateRoute><Profile></Profile></PrivateRoute>
         },
         {
           path: "/my-property",
-          element: <MyProperty></MyProperty>
+          element: <PrivateRoute><MyProperty></MyProperty></PrivateRoute>
         },
         {
           path: "/user",
-          element: <User></User>
+          element: <PrivateRoute><User></User></PrivateRoute>
         },
         {
           path: "/user/details/:id",
-          element: <UserDetails></UserDetails>
+          element:<PrivateRoute> <UserDetails></UserDetails></PrivateRoute>
         },
        
         {
           path: "/categories",
-          element: <Categories></Categories>
+          element: <PrivateRoute><Categories></Categories></PrivateRoute>
         },
         {
           path: "/invoice/:orderId",
-          element: <Invoice></Invoice>
+          element: <PrivateRoute><Invoice></Invoice></PrivateRoute>
         },
         {
           path: "/promotion",
-          element: <Promotion></Promotion>
+          element: <PrivateRoute><Promotion></Promotion></PrivateRoute>
         },
         {
           path: "/page-setup",
-          element: <MainSetupPage></MainSetupPage>
+          element: <PrivateRoute><MainSetupPage></MainSetupPage></PrivateRoute>
         },
         {
           path: "/ticket",
@@ -99,7 +101,7 @@ import PrivateRoute from "./PrivateRoute/PrivateRoute";
     },
     {
       path: "/booking",
-          element: <BookingLayout></BookingLayout>,
+          element: <PrivateRoute><BookingLayout></BookingLayout></PrivateRoute>,
           children: [
             {
               path: "/booking",
@@ -122,7 +124,7 @@ import PrivateRoute from "./PrivateRoute/PrivateRoute";
     },
     {
       path: "/transaction",
-          element:<TransactionLayout></TransactionLayout> ,
+          element:<PrivateRoute><TransactionLayout></TransactionLayout></PrivateRoute> ,
           children: [
             {
               path: "/transaction",
@@ -153,7 +155,7 @@ import PrivateRoute from "./PrivateRoute/PrivateRoute";
     },
     {
       path: "/company",
-          element: <CompanyLayout></CompanyLayout> ,
+          element: <PrivateRoute><CompanyLayout></CompanyLayout></PrivateRoute> ,
           children: [
             {
               path: "/company",
@@ -171,15 +173,19 @@ import PrivateRoute from "./PrivateRoute/PrivateRoute";
     },
     {
       path: "/pertner",
-          element:<PertnershipLayout></PertnershipLayout> ,
+          element:<PrivateRoute><PertnershipLayout></PertnershipLayout></PrivateRoute> ,
           children: [
             {
               path: "/pertner",
               element: <Pertnership></Pertnership>
             },
             {
-              path: "/pertner/transaction",
-              element: <CompanyTransaction></CompanyTransaction>
+              path: "/pertner/policy",
+              element: <Policy></Policy>
+            },
+            {
+              path: "/pertner/agreement",
+              element: <Agreement></Agreement>
             },
             
           ]

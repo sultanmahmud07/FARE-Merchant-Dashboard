@@ -4,7 +4,7 @@ import FAQComponent from './PolicyBox/POlicyBox'
 
 const Policy = () => {
   return (
-    <div className='mt-7 bg-white'>
+    <div className='mt-1 bg-white'>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-gray-600 bg-white">
             <div className="left-img w-full">
                 <img className='w-full' src={policyImg} alt="" />

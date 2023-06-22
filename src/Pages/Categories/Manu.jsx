@@ -8,11 +8,12 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 
 const Menu = ({ roomTitles, sendCategory }) => {
-  const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
+  // const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
+  const [activeMenu, setActiveMenu] = useState();
   const [addHotel, setAddHotel] = useState(false);
   const [facilitiesData, setFacilitiesData] = useState(null);
   const [loading, setLoading] = useState(false);
-  const [hotelDataloading, setHotelDataloading] = useState(true);
+  const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
   const categoryId = sendCategory.id
   // console.log(categoryId)
@@ -20,6 +21,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
 
   useEffect(() => {
     fetchFacilitiesData();
+    // setHotelDataloading(true)
     ModifyCatergoryDataFetch();
   }, [categoryId]);
 
@@ -53,7 +55,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
   // <<<<<<<<< Category Data Recived >>>>>>>>>>
   const ModifyCatergoryDataFetch = async () => {
     try {
-
+      setHotelDataloading(true)
       const response = await axios.get(`${BASEURL}/partner/room-category/${categoryId}`,
         {
           headers: {
@@ -63,8 +65,8 @@ const Menu = ({ roomTitles, sendCategory }) => {
           }
         }
       )
-      // setLoading(true)
-      setHotelData(response?.data)
+      // setHotelDataloading(true)
+      setHotelData(response?.data?.data)
       setHotelDataloading(false)
 
       // console.log(response.data)
@@ -78,10 +80,10 @@ const Menu = ({ roomTitles, sendCategory }) => {
     }
   }
 
-  //  console.log(hotelData)    
-  // if(loading) {
-  //   return <Loader></Loader>
-  // }
+  // console.log(hotelDataloading)
+  if(hotelDataloading) {
+    return <Loader></Loader>
+  }
   return (
     <div className="">
       <div className="bg-[#EDF2F9] pt-1">
@@ -112,7 +114,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
             ) : (
               <span
                 onClick={handleAddHotel}
-                className="p-1 text-gray-500 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
+                className="p-2 bg-gray-50 text-gray-400 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
               >
                 <GoDiffAdded />
               </span>
@@ -120,23 +122,35 @@ const Menu = ({ roomTitles, sendCategory }) => {
           </li>
         </ul>
       </div>
-      {/* Hotel details containts */}
-      <div className={`p-5 bg-white ${addHotel ? 'hidden' : 'block'}`}>
-        {hotelData?.room_details?.map((menuItem) =>
-          activeMenu === menuItem.title ? (
-            <div key={menuItem.title}>
-              <div className="ffff">
-                {/* <p>{menuItem.title}</p> */}
-                <ManageRoom categoryData={hotelData} roomInfo={menuItem}></ManageRoom>
-              </div>
+      {/*<<<<<<<<<<<<<<<<<< Hotel details form containts >>>>>>>>>>>>>>>>>>>>>>>*/}
+
+      <div className="ll">
+        {
+          hotelData?.room_details ?
+
+            <div className={`p-5 bg-white ${addHotel ? 'hidden' : 'block'}`}>
+              {hotelData?.room_details?.map((menuItem) =>
+                activeMenu === menuItem.title ? (
+                  <div key={menuItem.title}>
+                    <div className="ffff">
+                      <ManageRoom categoryData={hotelData} roomInfo={menuItem}></ManageRoom>
+                    </div>
+                  </div>
+                ) : null
+                // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>Select Your Room</p>
+              )}
             </div>
-          ) : null
-        )}
+            :
+            <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
+        }
+        {addHotel && facilitiesData ? (
+          <AddCategory sendCategory={sendCategory} facilitiesData={facilitiesData} />
+        ) : null
+          // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
+        }
       </div>
-      {addHotel && facilitiesData ? (
-        <AddCategory sendCategory={sendCategory} facilitiesData={facilitiesData} />
-      ) : null}
     </div>
+
   );
 };
 

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { IoIosAddCircleOutline } from 'react-icons/io';
-import { BsHouseAdd } from 'react-icons/bs';
+import { BsThreeDotsVertical } from 'react-icons/bs';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
 import AddCategory from "./AddCategory";
 import Menu from "./Manu";
@@ -22,7 +22,7 @@ const Categories = () => {
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
     const [loading, setLoading] = useState(false);
- 
+
 
     const roomTitles = [
         {
@@ -216,7 +216,7 @@ const Categories = () => {
     // <<<<<<<<< Category Data Recived >>>>>>>>>>
     const catergoryDataFetch = async () => {
         try {
-           
+
             const response = await axios.get(`${BASEURL}/partner/room-category`,
                 {
                     headers: {
@@ -225,14 +225,14 @@ const Categories = () => {
                         Authorization: "Bearer " + localStorage.getItem("token")
                     }
                 }
-            ) 
+            )
             setLoading(true)
             setCategoryData(response?.data)
             setLoading(false)
-            
+
             // console.log(response.data)
-            
-           
+
+
             return response.data;
         }
         catch (error) {
@@ -245,12 +245,12 @@ const Categories = () => {
     useEffect(() => {
         setLoading(true)
         catergoryDataFetch();
-      
+
     }, [])
 
-if(loading) {
-    return <Loader></Loader>
-}
+    if (loading) {
+        return <Loader></Loader>
+    }
 
     return (
         <div>
@@ -263,9 +263,21 @@ if(loading) {
                             {
                                 categoryData.map((category, i) => {
                                     return (
-                                        <div key={i} className="">
-                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}><span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span>{category.name}</h3>
-
+                                        <div key={i} className="flex items-center gap-1">
+                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>
+                                                {/* <span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span> */}
+                                                {category.name}
+                                            </h3>
+                                            <div className="dropdown dropdown-end">
+                                                <label tabIndex={0} className="">
+                                                    <BsThreeDotsVertical />
+                                                </label>
+                                                <div tabIndex={0} className="mt-3 z-[1] card card-compact dropdown-content w-52 bg-base-100 shadow">
+                                                    <div className="card-body">
+                                                        <button>Delete</button>
+                                                    </div>
+                                                </div>
+                                            </div>
                                         </div>
                                     )
                                 })
@@ -290,10 +302,10 @@ if(loading) {
                         addClick ?
                             <div onClick={hendleAddHotel}>
                                 <Menu
-                                sendCategory={sendCategory}
-                                 roomTitles={roomTitles} 
-                                
-                                 />
+                                    sendCategory={sendCategory}
+                                    roomTitles={roomTitles}
+
+                                />
                             </div>
                             :
                             <p className="text-gray-400 font-bold text-2xl text-center py-8">Select Category</p>

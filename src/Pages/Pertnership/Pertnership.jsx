@@ -1,8 +1,10 @@
 import React from 'react'
-import { FaHotel } from 'react-icons/fa';
+import { BsFillBuildingsFill } from 'react-icons/bs';
+import { HiCurrencyDollar } from 'react-icons/hi';
 import { AiOutlineDollar } from 'react-icons/ai';
-import { BsCardChecklist } from 'react-icons/bs';
+import { MdAdminPanelSettings } from 'react-icons/md';
 import { FaUsers } from 'react-icons/fa';
+import CompanyTransaction from './Policy/Transaction/CompanyTransaction';
 
 const Pertnership = () => {
   return (
@@ -11,30 +13,30 @@ const Pertnership = () => {
         {/* card - 1 */}
         <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#84e7fdb6] to-[#2f6ebb91] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
           <div className=" text-gray-500 font-semibold text-5xl">
-            <FaHotel />
+            <HiCurrencyDollar />
           </div>
           <div className="">
-            <p className='text-sm font-semibold'>Daily Sell</p>
-            <span className='text-lg font-bold'>40 K</span>
+            <p className='text-sm font-semibold'>Total Profits</p>
+            <span className='text-lg font-bold flex items-end gap-2'>400600 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>
         {/* card - 1 */}
         <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#baf2e9] to-[#bad7f2] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
           <div className=" text-gray-500 font-semibold text-5xl">
-            <BsCardChecklist />
+            <BsFillBuildingsFill />
           </div>
           <div className="">
-            <p className='text-sm font-semibold'>Total Order</p>
+            <p className='text-sm font-semibold'>Hotel</p>
             <span className='text-lg font-bold'>200 K</span>
           </div>
         </div>
         {/* card - 1 */}
         <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#29bf12b6] to-[#aaff4fa1] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
           <div className=" text-gray-500 font-semibold text-5xl">
-            <AiOutlineDollar />
+            <MdAdminPanelSettings />
           </div>
           <div className="">
-            <p className='text-sm font-semibold'>Total Profit</p>
+            <p className='text-sm font-semibold'>Admin</p>
             <span className='text-lg font-bold'>10 K</span>
           </div>
         </div>
@@ -44,13 +46,13 @@ const Pertnership = () => {
             <FaUsers />
           </div>
           <div className="">
-            <p className='text-sm font-semibold'>All Customer</p>
-            <span className='text-lg font-bold'>5K</span>
+            <p className='text-sm font-semibold'>Admin Comition</p>
+            <span className='text-lg font-bold'>15 %</span>
           </div>
         </div>
       </div>
       <div className="fass">
-        <h2>Transactions</h2>
+        <CompanyTransaction></CompanyTransaction>
       </div>
     </div>
   )

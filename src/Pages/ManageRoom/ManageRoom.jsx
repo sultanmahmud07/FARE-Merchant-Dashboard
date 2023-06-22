@@ -127,9 +127,9 @@ const ManageRoom = ({roomInfo, categoryData}) => {
                                 {/* upload image input fild */}
                                 <div> 
                                     {
-                                        room_image.map(images => console.log("public/images/uploads/rooms"+ images.image))
+                                        room_image.map(images =>  <img src={images.image} alt="" />)
                                     }
-                                    
+                                   
                                 </div>
                                 <ImageChangeBox images={images}></ImageChangeBox>
                             </div>

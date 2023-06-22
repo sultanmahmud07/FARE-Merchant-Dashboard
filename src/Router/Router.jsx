@@ -36,7 +36,7 @@ import MyProperty from "../Pages/MyProperty/MyProperty/MyProperty";
 import Invoice from "../Pages/Invoice/Invoice";
 import Support from "../Pages/SupportTicketPage/Support";
 import PertnershipLayout from "../Layouts/PertnershipLayout/PertnershipLayout";
-import CompanyTransaction from "../Pages/Pertnership/Policy/Transaction/Transaction";
+// import CompanyTransaction from "../Pages/Pertnership/Policy/Transaction/Transaction";
 import UserDetails from "../Pages/Users/UserDetails/UserDetails";
 import SignIn from "../Pages/Shared/Login/SignIn";
 import PrivateRoute from "./PrivateRoute/PrivateRoute";

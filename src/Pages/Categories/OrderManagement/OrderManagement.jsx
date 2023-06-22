@@ -25,25 +25,25 @@ const OrderManagement = () => {
         document.getElementById('productImg').click()
     }
     const handleOrder = () => {
-        // let config = {
-        //     headers: {
-        //         'Authorization': 'Bearer ' + '16|0cjV4n834mTTgE18nXvIf0RbQ4ajCp0c7GNUnpWZ'
-        //     }
-        // }
-        // axios.post('http://192.168.68.106:8000/api/admin/hotel', input, config).then(res => {
+        let config = {
+            headers: {
+                'Authorization': 'Bearer ' + '16|0cjV4n834mTTgE18nXvIf0RbQ4ajCp0c7GNUnpWZ'
+            }
+        }
+        axios.post('http://192.168.68.106:8000/api/admin/hotel', input, config).then(res => {
 
-        //     setInput({
-        //         name: '',
-        //         contact: '',
-        //         email: '',
-        //         category: '',
-        //         logo: '',
-        //     })
-        //     setErrors([])
-        // })
-        //     .catch(errors => {
-        //         errors.response.status === 422 ? setErrors(errors.response.data.errors) : setErrors([])
-        //     })
+            setInput({
+                name: '',
+                contact: '',
+                email: '',
+                category: '',
+                logo: '',
+            })
+            setErrors([])
+        })
+            .catch(errors => {
+                errors.response.status === 422 ? setErrors(errors.response.data.errors) : setErrors([])
+            })
         console.log(input)
     }
 

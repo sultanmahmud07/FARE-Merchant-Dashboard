@@ -77,7 +77,7 @@ const Pending = () => {
     return(
         <div>
 
-<div className="grid grid-cols-1 gap-3 mt-4">
+<div className="grid grid-cols-1 gap-1 mt-4">
                 {
                     allPending.map((pending, index) => <BookingCard
                         key={index}

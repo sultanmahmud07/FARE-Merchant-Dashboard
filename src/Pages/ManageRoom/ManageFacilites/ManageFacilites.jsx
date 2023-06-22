@@ -64,7 +64,7 @@ const ManageFacilites = () => {
                                             return (
                                                 <div key={i} className="form-control w-full">
                                                     <label className="cursor-pointer justify-start gap-3 label">
-                                                        <input type="checkbox" checked className="toggle toggle-xs toggle-primary" />
+                                                        <input type="checkbox"  className="toggle toggle-xs toggle-primary" />
                                                         <span className="label-text">{item}</span>
                                                     </label>
                                                 </div>

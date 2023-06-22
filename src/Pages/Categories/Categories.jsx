@@ -15,6 +15,7 @@ import Loader from "../Shared/Loader/Loader";
 const Categories = () => {
     const [category, setCategory] = useState("");
     const [sendCategory, setSendCategory] = useState({});
+    // const [categoryId, setCategoryId] = useState({});
     const [categoryData, setCategoryData] = useState();
     const [activeMenu, setActiveMenu] = useState('');
     const [addClick, setAddClick] = useState(false);

@@ -2,14 +2,16 @@ import React from 'react'
 import ImageChangeBox from './ImageChangeBox/ImageChangeBox'
 import ManageFacilites from './ManageFacilites/ManageFacilites'
 
-const ManageRoom = ({roomInfo}) => {
-    // console.log(roomInfo)
-    const {title, images, room_size} = roomInfo;
+const ManageRoom = ({roomInfo, categoryData}) => {
+    const {title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status,  images, room_size} = roomInfo;
 
     const handleAddToNewRoom = (event) => {
         event.preventDefault()
     }
-    // consle.log(roomInfo)
+   
+
+    console.log(roomInfo)
+    // console.log(categoryData)
 
     return (
         <div>
@@ -33,13 +35,13 @@ const ManageRoom = ({roomInfo}) => {
                                         <label className="label">
                                             <span className="label-text">Room type</span>
                                         </label>
-                                        <input type="text" value="Dubble Room" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={categoryData.name} readOnly placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Room size (Optional)</span>
                                         </label>
-                                        <input type="text" value={room_size} placeholder="Square feet" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={size} placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
@@ -101,28 +103,34 @@ const ManageRoom = ({roomInfo}) => {
                                         <label className="label">
                                             <span className="label-text">Aduls</span>
                                         </label>
-                                        <input type="text" value="2" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={adult} placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Children</span>
                                         </label>
-                                        <input type="text" value="2" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={child} placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Base price per night</span>
                                         </label>
-                                        <input type="text" value="6599" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={price} placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Offer Price</span>
                                         </label>
-                                        <input type="text" value="4599" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input type="text" value={discount} placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                 </div>
                                 {/* upload image input fild */}
+                                <div> 
+                                    {
+                                        room_image.map(images => console.log("public/images/uploads/rooms"+ images.image))
+                                    }
+                                    
+                                </div>
                                 <ImageChangeBox images={images}></ImageChangeBox>
                             </div>
                             <div className="  w-full flex justify-center items-center left-0">

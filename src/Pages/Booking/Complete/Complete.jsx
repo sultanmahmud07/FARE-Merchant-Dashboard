@@ -119,7 +119,7 @@ const BookingComplete = () => {
 
     return (
         <div>
-            <div className="grid grid-cols-1 gap-3 mt-4">
+            <div className="grid grid-cols-1 gap-1 mt-4">
                 {
                     allCompled.map((completed, index) => <BookingCard
                         key={index}

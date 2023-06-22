@@ -35,8 +35,19 @@ const BookingCard = ({ bookingData, index }) => {
                 <p className='flex items-center gap-2 text-xs font-semibold mr-1 text-gray-600'>Check Out <HiOutlineArrowNarrowLeft /> <span className=' '>{date}</span></p>
             </div>
             <div className="flex flex-col justify-center items-center">
+              
+                
+                {
+                status === "Pending" ? 
+                <div className="flex justify-center flex-col items-center gap-1">
+                 <button className='btn btn-success btn-xs btn-outline w-full'>Confirm</button> 
+                <button className='btn btn-error btn-xs btn-outline w-full'>Cencle</button> 
+               </div>
+                :
+               <>
                 <span className='text-gray-600 text-sm font-bold'>Statuse</span>
-                <span className={`${status === "Cencle" ? " text-red-400 bg-red-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Completed" ? "text-green-500 bg-green-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Pending" ? "text-orange-400 bg-orange-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>{status}</span>
+                <span className={`${status === "Cencle" ? " text-red-400 bg-red-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Completed" ? "text-green-500 bg-green-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Pending" ? "text-orange-400 bg-orange-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>{status}</span></>
+                }
             </div>
         </div>
     )

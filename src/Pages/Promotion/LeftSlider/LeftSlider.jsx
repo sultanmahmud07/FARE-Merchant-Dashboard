@@ -47,6 +47,10 @@ const LeftSlider = () => {
         setPreviewImage(URL.createObjectURL(file));
     };
 
+    const handleSliderCancle = () => {
+        setAddActive(false)
+    }
+
     const handleAddSlider = (event) => {
         event.preventDefault()
         const form = event.target;
@@ -54,7 +58,7 @@ const LeftSlider = () => {
         const img = form.image.value;
         const disc = form.disc.value;
         const link = form.link.value;
-        const sliderData ={
+        const sliderData = {
             title,
             img,
             disc,
@@ -66,7 +70,7 @@ const LeftSlider = () => {
     }
 
     return (
-        <div className='h-screen'>
+        <div className=''>
 
             {
                 addActive ?
@@ -133,7 +137,8 @@ const LeftSlider = () => {
                                         </div>
                                     </div>
                                 </div>
-                                <div className="w-1/4 md:px-8 flex items-end justify-center">
+                                <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
+                                    <button onClick={handleSliderCancle} type='button' className='btn btn-outline btn-error w-full btn-sm'>Cancle</button>
                                     <input type="submit" value="add" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
                                 </div>
                             </div>

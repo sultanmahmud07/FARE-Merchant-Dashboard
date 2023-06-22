@@ -50,7 +50,7 @@ const TransactionLayout = () => {
                     <div className="grid grid-cols-1 md:grid-cols-2 bg-white px-5 py-2 shadow-md rounded-md">
                         <div className="flex items-center gap-2 relative">
                             <h2 className="text-gray-600 text-xl font-bold">Transaction</h2>
-                            <span className="border text-xs font-bold">
+                            <span className="shadow text-xs font-bold">
                                 <DatePicker
                                     showIcon
                                     selected={startDate}
@@ -60,6 +60,9 @@ const TransactionLayout = () => {
                             <div className="flex items-center gap-4 absolute top-0 left-64">
                                 <span className="flex text-xl items-center justify-center"><MdContentPasteSearch /></span>
                                 <span className="h-9 flex text-xl items-center justify-center "><FiFilter /></span>
+                            </div>
+                            <div className="relative h-[24px]">
+                                <input type="text" placeholder="Search" className="input p-3 shadow input-xs w-full pr-16" />
                             </div>
                         </div>
                         <div className="flex items-center justify-end">

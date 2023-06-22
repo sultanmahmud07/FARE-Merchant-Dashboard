@@ -26,16 +26,16 @@ const TransactionCard = ({ data }) => {
                 <span className='text-xs font-semibold'>{time}</span>
             </div>
             <div className="flex flex-col justify-center">
-                <Link to={`/invoice/${invoice_id}`}><span className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{invoice_id}</span></Link>
-            </div>
-            <div className="flex flex-col justify-center">
-                <h5 className='text-gray-600 text-sm font-semibold'>#783678463</h5>
+            <Link to={`/booking/2`}><p className='text-gray-600 font-semibold text-sm'><span className=' hover:text-blue-600 '>#7677677s</span></p></Link>
             </div>
             <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{amount} BDT</h5>
             </div>
             <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{mathod}</h5>
+            </div>
+            <div className="flex flex-col justify-center">
+                <Link to={`/invoice/${invoice_id}`}><span className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{invoice_id}</span></Link>
             </div>
             <div className="flex flex-col justify-center">
                 <span className={`${status === "Recevie" ? " text-green-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Completed" ? "text-green-500 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Payment" ? "text-orange-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>{status}</span>

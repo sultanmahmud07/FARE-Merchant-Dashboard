@@ -35,7 +35,7 @@ const BookingDetails = () => {
                     </div>
                 </div>
             </div>
-            <div className="grid grid-cols-1 md:grid-cols-3 bg-white p-4 mt-5 shadow-md rounded-md">
+            {/* <div className="grid grid-cols-1 md:grid-cols-3 bg-white p-4 mt-5 shadow-md rounded-md">
                 <div className="ll">
                     <p className=' font-bold text-gray-500'>Prement Address</p>
                     <h4 className='text-xl font-bold my-1'>Antonio Banderas</h4>
@@ -60,7 +60,7 @@ const BookingDetails = () => {
                         </div>
                     </div>
                 </div>
-            </div>
+            </div> */}
             {/* User Booking list container  */}
             <div className="bg-white p-5">
                 <div className=" w-full bg-white shadow-md  mt-7 pb-5">

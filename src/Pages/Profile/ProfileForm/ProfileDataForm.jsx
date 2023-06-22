@@ -55,26 +55,6 @@ const ProfileDataForm = ({setUpdate}) => {
                         </div>
                         <div className="form-control w-full">
                             <label className="label">
-                                <span className="label-text"> Gender</span>
-                            </label>
-                            <select name='gender' className="select font-normal w-full select-sm input-bordered ">
-                                <option>Male</option>
-                                <option>Female</option>
-
-                            </select>
-                        </div>
-                        <div className="form-control  w-full">
-                            <label className="label">
-                                <span className="label-text">Marital Status</span>
-                            </label>
-                            <select name='maritalStatus' className="select font-normal w-full select-sm input-bordered">
-                                <option>Single</option>
-                                <option>Married</option>
-
-                            </select>
-                        </div>
-                        <div className="form-control w-full">
-                            <label className="label">
                                 <span className="label-text">Phone Number (offial)</span>
                             </label>
                             <input name='phoneNum' type="text" placeholder="enter your number" className="input input-sm   input-bordered w-full" />
@@ -87,13 +67,29 @@ const ProfileDataForm = ({setUpdate}) => {
                         </div>
                         <div className="form-control w-full">
                             <label className="label">
-                                <span className="label-text">Present Address</span>
+                                <span className="label-text">Roll in this property</span>
                             </label>
-                            <input name='presentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
+                            <input name='parsonalNum' type="text" placeholder="enter your number" className="input input-sm   input-bordered w-full" />
                         </div>
                         <div className="form-control w-full">
                             <label className="label">
-                                <span className="label-text">Permanent Address</span>
+                                <span className="label-text"> Gender</span>
+                            </label>
+                            <select name='gender' className="select font-normal w-full select-sm input-bordered ">
+                                <option>Male</option>
+                                <option>Female</option>
+
+                            </select>
+                        </div>
+                        <div className="form-control w-full">
+                            <label className="label">
+                                <span className="label-text">Email Address</span>
+                            </label>
+                            <input name='email' type="email" placeholder="Email" className="input input-sm   input-bordered w-full" />
+                        </div>
+                        <div className="form-control w-full">
+                            <label className="label">
+                                <span className="label-text">Location Address</span>
                             </label>
                             <input name='permanentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
                         </div>

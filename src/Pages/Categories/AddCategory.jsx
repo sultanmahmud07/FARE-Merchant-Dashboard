@@ -148,7 +148,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                                 <div className="form-control h-5">
                                     <label className="label cursor-pointer gap-2 h-5">
                                         <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
-                                        <input  type="checkbox" className="checkbox  checkbox-xs" />
+                                        <input checked={titleHiden === 1 }  type="checkbox" className="checkbox  checkbox-xs" />
                                     </label>
                                 </div>
                             </label>

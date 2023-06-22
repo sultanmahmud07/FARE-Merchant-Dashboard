@@ -4,17 +4,17 @@ import Navber from "../../Pages/Navber/Navber";
 import SideNavBar from "../../Pages/NewNavber/SideNavBar";
 import { useState } from "react";
 const BookingLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('All');
+    const [activeMenu, setActiveMenu] = useState('Pending');
     const bookingData = [
-        {
-            title: 'All',
-            route: "/",
-            content: 'This is the content for the Home menu item.',
-        },
         {
             title: 'Pending',
             route: "/pending",
             content: 'This is the content for the About menu item.',
+        },
+        {
+            title: 'Complete',
+            route: "/complete",
+            content: 'This is the content for the Contact menu item.',
         },
         {
             title: 'Cencle',
@@ -22,9 +22,9 @@ const BookingLayout = () => {
             content: 'This is the content for the Services menu item.',
         },
         {
-            title: 'Complete',
-            route: "/complete",
-            content: 'This is the content for the Contact menu item.',
+            title: 'All',
+            route: "/",
+            content: 'This is the content for the Home menu item.',
         },
     ];
     const handleMenuClick = (name) => {

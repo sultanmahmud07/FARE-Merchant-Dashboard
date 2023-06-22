@@ -120,35 +120,35 @@ const Transaction = () => {
     <div className="bg-white">
       <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>
         <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Date</h2>
         </div>
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Transaction Id</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
         </div>
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Amount</h2>
         </div>
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Amount</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Mathod</h2>
         </div>
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Mathod</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Transaction Id</h2>
         </div>
         <div className="">
-        <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
         </div>
       </div>
       <div className=' flex flex-col gap-2 px-5 mt-2'>
-      {
-        transctionData.map((data, i) => <TransactionCard
-          key={i}
-          data={data} >
-        </TransactionCard>)
-      }
-    </div>
+        {
+          transctionData.map((data, i) => <TransactionCard
+            key={i}
+            data={data} >
+          </TransactionCard>)
+        }
+      </div>
     </div>
   )
 }

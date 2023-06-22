@@ -147,7 +147,7 @@ const AllOrder = () => {
     ]
     return(
         <div>
-<div className="grid grid-cols-1 gap-3 mt-4">
+<div className="grid grid-cols-1 gap-1 mt-4">
                 {
                     allBookings.map((booking, index) => <BookingCard
                         key={index}

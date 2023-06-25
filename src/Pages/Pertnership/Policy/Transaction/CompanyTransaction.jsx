@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import TransactionPending from './TransactionPending/TransactionPending';
 
 
 const CompanyTransaction = () => {
@@ -20,7 +21,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Recevie",
       details: "Details"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -34,7 +35,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Payment",
       details: "Details"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -48,7 +49,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Recevie",
       details: "Details"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -62,7 +63,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Payment",
       details: "Payment"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -76,7 +77,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Recevie",
       details: "Details"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -90,7 +91,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Recevie",
       details: "Payment"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -104,7 +105,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Recevie",
       details: "Details"
-  
+
     },
     {
       user_name: "Jack Dawson",
@@ -118,7 +119,7 @@ const CompanyTransaction = () => {
       mathod: "Bkash",
       status: "Payment",
       details: "Payment"
-  
+
     },
   ]
 
@@ -129,61 +130,49 @@ const CompanyTransaction = () => {
     <div className='pt-5'>
       <h1 className='text-gray-500 font-bold text-xl'>Transaction</h1>
       <div className="bg-white mt-2">
-      <div className="w-full">
-        <div className="flex bg-gray-200">
-          <button
-            className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 1 ? 'bg-blue-300 text-white' : 'bg-gray-200'
-              }`}
-            onClick={() => handleTabChange(1)}
-          >
-           Pending
-          </button>
-          <button
-            className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 2 ? 'bg-blue-300 text-white' : 'bg-gray-200'
-              }`}
-            onClick={() => handleTabChange(2)}
-          >
-            Complete
-          </button>
-          <button
-            className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 3 ? 'bg-blue-300 text-white' : 'bg-gray-200'
-              }`}
-            onClick={() => handleTabChange(3)}
-          >
-           All History
-          </button>
-        </div>
-        <div className="bg-white p-5">
-          {activeTab === 1 &&
-            <div>
-            {/* component past hare >>>>>>>>>>>>>> */}
-            <div className="ll">
-              <div className="grid grid-cols-8 gap-1">
-                <div className="item">SL</div>
-                <div className="item">User</div>
-                <div className="item">Method</div>
-                <div className="item">Account</div>
-                <div className="item">Ammount</div>
-                <div className="item">Transaction Id</div>
-                <div className="item">Date</div>
-                <div className="item">Note</div>
+        <div className="w-full">
+          <div className="flex bg-gray-200">
+            <button
+              className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 1 ? 'bg-blue-300 text-white' : 'bg-gray-200'
+                }`}
+              onClick={() => handleTabChange(1)}
+            >
+              Pending
+            </button>
+            <button
+              className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 2 ? 'bg-blue-300 text-white' : 'bg-gray-200'
+                }`}
+              onClick={() => handleTabChange(2)}
+            >
+              Complete
+            </button>
+            <button
+              className={`w-1/3 text-gray-600 font-semibold py-2 ${activeTab === 3 ? 'bg-blue-300 text-white' : 'bg-gray-200'
+                }`}
+              onClick={() => handleTabChange(3)}
+            >
+              All History
+            </button>
+          </div>
+          <div className="bg-white p-5">
+            {activeTab === 1 &&
+              <div>
+                <TransactionPending></TransactionPending>
               </div>
-            </div>
-            </div>
-          }
-          {activeTab === 2 &&
-            <div>
-             dada
-            </div>
-          }
-          {activeTab === 3 &&
-            <div>
-             ssdsd
-            </div>
-          }
+            }
+            {activeTab === 2 &&
+              <div>
+                dada
+              </div>
+            }
+            {activeTab === 3 &&
+              <div>
+                ssdsd
+              </div>
+            }
+          </div>
         </div>
       </div>
-    </div>
     </div>
   )
 }

@@ -2,147 +2,23 @@ import { useEffect, useState } from "react";
 import { IoIosAddCircleOutline } from 'react-icons/io';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
-import AddCategory from "./AddCategory";
-import Menu from "./Manu";
+import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
+import Menu from "./Manu";
 import axios from 'axios';
 import BASEURL from "../../../Constants";
-import { useContext } from "react";
-import { AuthContext } from "../../context/AuthProvider";
-import SliderTest from "./SliderTest/SliderTest";
 import Loader from "../Shared/Loader/Loader";
 
 const Categories = () => {
     const [category, setCategory] = useState("");
     const [sendCategory, setSendCategory] = useState({});
-    // const [categoryId, setCategoryId] = useState({});
-    const [categoryData, setCategoryData] = useState();
     const [activeMenu, setActiveMenu] = useState('');
     const [addClick, setAddClick] = useState(false);
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
-    const [loading, setLoading] = useState(false);
 
-
-    const roomTitles = [
-        {
-            title: 'Suite with pool',
-            room_type: "Dubble Room",
-            room_size: "240",
-            food: ["Breckfast includ"],
-            dring: [],
-            smocking: [],
-            extra_bed: [],
-            parking: [],
-            childen: 2,
-            old_price: 5999,
-            offer_Price: 4579,
-            images: [
-                "https://cf.bstatic.com/xdata/images/hotel/max200/188607767.jpg?k=0c892cec9cc7830e3d7a018b3ad0a0864dc60750f506e6600ec2ba01f63a2226&o=&hp=1",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://pix10.agoda.net/hotelImages/659/6592334/6592334_19022704090072546036.jpg?ca=7&ce=1&s=414x232&ar=16x9",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://media.iceportal.com/115711/photos/66000113_XL/Legacy-Hotel-at-IMG-Academy-Pool.jpg?tr=w-780%2Ch-437%2Cfo-auto"
-
-            ],
-            content: 'This is the content for the Home menu item.',
-        },
-        {
-            title: 'King Suite',
-            room_type: "Dubble Room",
-            room_size: "440",
-            food: ["Breckfast includ"],
-            dring: [],
-            smocking: [],
-            extra_bed: [],
-            parking: [],
-            childen: 2,
-            old_price: 5999,
-            offer_Price: 4579,
-            images: [
-                "https://cf.bstatic.com/xdata/images/hotel/max200/188607767.jpg?k=0c892cec9cc7830e3d7a018b3ad0a0864dc60750f506e6600ec2ba01f63a2226&o=&hp=1",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://pix10.agoda.net/hotelImages/659/6592334/6592334_19022704090072546036.jpg?ca=7&ce=1&s=414x232&ar=16x9",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://media.iceportal.com/115711/photos/66000113_XL/Legacy-Hotel-at-IMG-Academy-Pool.jpg?tr=w-780%2Ch-437%2Cfo-auto"
-
-            ],
-            content: 'This is the content for the About menu item.',
-        },
-        {
-            title: 'Farm stay',
-            room_type: "Dubble Room",
-            room_size: "100",
-            food: ["Breckfast includ"],
-            dring: [],
-            smocking: [],
-            extra_bed: [],
-            parking: [],
-            childen: 2,
-            old_price: 5999,
-            offer_Price: 4579,
-            images: [
-                "https://cf.bstatic.com/xdata/images/hotel/max200/188607767.jpg?k=0c892cec9cc7830e3d7a018b3ad0a0864dc60750f506e6600ec2ba01f63a2226&o=&hp=1",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://pix10.agoda.net/hotelImages/659/6592334/6592334_19022704090072546036.jpg?ca=7&ce=1&s=414x232&ar=16x9",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://media.iceportal.com/115711/photos/66000113_XL/Legacy-Hotel-at-IMG-Academy-Pool.jpg?tr=w-780%2Ch-437%2Cfo-auto"
-
-            ],
-            content: 'This is the content for the Services menu item.',
-        },
-        {
-            title: 'Farm stay with belconi',
-            room_type: "Dubble Room",
-            room_size: "140",
-            food: ["Breckfast includ"],
-            dring: [],
-            smocking: [],
-            extra_bed: [],
-            parking: [],
-            childen: 2,
-            old_price: 5999,
-            offer_Price: 4579,
-            images: [
-                "https://cf.bstatic.com/xdata/images/hotel/max200/188607767.jpg?k=0c892cec9cc7830e3d7a018b3ad0a0864dc60750f506e6600ec2ba01f63a2226&o=&hp=1",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://pix10.agoda.net/hotelImages/659/6592334/6592334_19022704090072546036.jpg?ca=7&ce=1&s=414x232&ar=16x9",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://media.iceportal.com/115711/photos/66000113_XL/Legacy-Hotel-at-IMG-Academy-Pool.jpg?tr=w-780%2Ch-437%2Cfo-auto"
-
-            ],
-            content: 'This is the content for the Services menu item.',
-        },
-        {
-            title: 'Boutique hotel',
-            room_type: "Dubble Room",
-            room_size: "200",
-            food: ["Breckfast includ"],
-            dring: [],
-            smocking: [],
-            extra_bed: [],
-            parking: [],
-            childen: 2,
-            old_price: 5999,
-            offer_Price: 4579,
-            images: [
-                "https://cf.bstatic.com/xdata/images/hotel/max200/188607767.jpg?k=0c892cec9cc7830e3d7a018b3ad0a0864dc60750f506e6600ec2ba01f63a2226&o=&hp=1",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://pix10.agoda.net/hotelImages/659/6592334/6592334_19022704090072546036.jpg?ca=7&ce=1&s=414x232&ar=16x9",
-                "https://pix10.agoda.net/hotelImages/6592334/-1/e7781682f14540cc20996da517bdbc97.jpg?ca=8&ce=1&s=414x232",
-                "https://ik.imgkit.net/3vlqs5axxjf/external/ik-seo/http://media.iceportal.com/115711/photos/66000113_XL/Legacy-Hotel-at-IMG-Academy-Pool.jpg?tr=w-780%2Ch-437%2Cfo-auto"
-
-            ],
-            content: 'This is the content for the Contact menu item.',
-        },
-    ];
-
-    // localStorage.setItem('id',  id)
-    // localStorage.setItem('name', name)
-    // localStorage.setItem('token', token)
+    
     const hotelId = localStorage.getItem("hotelId")
-
-
     const handleCategoryBtnActive = () => {
         setCategiryBtnActive(false)
     }
@@ -156,8 +32,24 @@ const Categories = () => {
     const handleMenuClick = (category) => {
         setActiveMenu(category.name);
         setSendCategory(category)
-        // console.log(category)
     };
+
+ // <<<<<<<<< Category Data Recived >>>>>>>>>>
+    const { data: categoryData = [], refetch, isLoading } = useQuery({
+        queryKey: ['categoryData'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/room-category`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+      })
 
     //<<<<<<<<<<<< Create Hotel Category Items >>>>>>>>>>>>>>
     const handleAddCategories = async (event) => {
@@ -187,6 +79,7 @@ const Categories = () => {
                     progress: undefined,
                     theme: "light",
                 });
+                refetch()
                 console.log(response.data)
                 setCategiryBtnActive(true)
                 return response.data;
@@ -209,46 +102,9 @@ const Categories = () => {
         else {
             toast.error("Please provide category name!!")
         }
-
-
     }
 
-    // <<<<<<<<< Category Data Recived >>>>>>>>>>
-    const catergoryDataFetch = async () => {
-        try {
-
-            const response = await axios.get(`${BASEURL}/partner/room-category`,
-                {
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
-                    }
-                }
-            )
-            setLoading(true)
-            setCategoryData(response?.data)
-            setLoading(false)
-
-            // console.log(response.data)
-
-
-            return response.data;
-        }
-        catch (error) {
-            console.log(error.response.data)
-            throw new Error(error.response.data.message);
-        }
-    }
-
-
-    useEffect(() => {
-        setLoading(true)
-        catergoryDataFetch();
-
-    }, [])
-
-    if (loading) {
+    if (isLoading) {
         return <Loader></Loader>
     }
 
@@ -303,7 +159,7 @@ const Categories = () => {
                             <div onClick={hendleAddHotel}>
                                 <Menu
                                     sendCategory={sendCategory}
-                                    roomTitles={roomTitles}
+                                    // roomTitles={roomTitles}
 
                                 />
                             </div>

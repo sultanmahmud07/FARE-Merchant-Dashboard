@@ -6,24 +6,24 @@ import axios from 'axios';
 import FasilitesTestingComponent from "./FacilitesTesting/FasiltesTestingComponent";
 import BASEURL from "../../../Constants";
 import { toast } from "react-hot-toast";
+import Loader from "../Shared/Loader/Loader";
 
 const AddCategory = ({ facilitiesData, sendCategory }) => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [titleHiden, setTitleHiden] = useState(1);
     const [selectedImages, setSelectedImages] = useState([]);
     const [imagesData, setImagesData] = useState([]);
-    // const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [isLoading, setIsLoading] = useState(false);
 
     const handleTitleHidden = () => {
-       if(titleHiden === 1){
-        setTitleHiden(0)
-       }
-       else{
-        setTitleHiden(1)
-       }
+        if (titleHiden === 1) {
+            setTitleHiden(0)
+        }
+        else {
+            setTitleHiden(1)
+        }
         console.log(titleHiden)
     }
-// console.log(facilitiesData)
     const handleAddToNewRoom = async (event) => {
         event.preventDefault()
         const form = event.target;
@@ -47,7 +47,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             room_category_id: sendCategory.id,
             size,
             food_package: foods,
-            smoking:smokPolicy,
+            smoking: smokPolicy,
             language: language,
             parking: 1,
             adult: aduls,
@@ -58,6 +58,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             facilities: selectedFacilities
         }
         try {
+            setIsLoading(true)
             const fileDataPromises = selectedImages.map((file) => {
                 return new Promise((resolve, reject) => {
                     const reader = new FileReader();
@@ -68,32 +69,16 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             });
 
             const base64DataArray = await Promise.all(fileDataPromises);
-            // setImagesData(base64DataArray)
-            // console.log(base64DataArray)
-            // Send the base64DataArray to your API endpoint
-            // using axios or your preferred HTTP client library
-            // await axios.post('/api/upload', { images: base64DataArray });
-
-            // Clear the selected files after successful upload
 
             handleCreateNowRoom(roomData, base64DataArray);
         } catch (error) {
-            // Handle any errors that occur during the submission
             console.error("Error sending images:", error);
         }
-
-
-
-
-
-        // console.log("Room Data:", roomData)
-
-        // handleCreateNowRoom(roomData, base64DataArray)
-
     }
-    // console.log(selectedImages)
+   
     //<<<<<<<, New room create function here >>>>>>>>>>>>
     const handleCreateNowRoom = async (roomData, base64DataArray) => {
+        setIsLoading(true)
         try {
             // Use the base64DataArray directly in your roomData
             const roomDataWithImages = {
@@ -107,16 +92,15 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                     }
                 }
             )
-            console.log(response.data)
-            // console.log(roomDataWithImages)
-
+            // refetch()
             Swal.fire(
                 'Good job!',
                 `${response.data.msg}`,
                 'success'
             )
             setSelectedImages([]);
-            // setImagesData([]);
+            setIsLoading(false)
+            console.log(response.data)
             return response.data;
         }
         catch (error) {
@@ -131,11 +115,15 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                 theme: "light",
             });
             console.log(error.response.data)
+            setIsLoading(false)
             throw new Error(error.response.data.message);
         }
     }
 
     // console.log(imagesData)
+    if (isLoading) {
+        return <Loader></Loader>
+    }
     return (
         <div className="mb-16 p-5">
             <form onSubmit={handleAddToNewRoom}>
@@ -148,7 +136,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                                 <div className="form-control h-5">
                                     <label className="label cursor-pointer gap-2 h-5">
                                         <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
-                                        <input checked={titleHiden === 1 }  type="checkbox" className="checkbox  checkbox-xs" />
+                                        <input checked={titleHiden === 1} type="checkbox" className="checkbox  checkbox-xs" />
                                     </label>
                                 </div>
                             </label>

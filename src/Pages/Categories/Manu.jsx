@@ -6,8 +6,9 @@ import AddCategory from './AddCategory';
 import ManageRoom from '../ManageRoom/ManageRoom';
 import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
+import { useQuery } from '@tanstack/react-query';
 
-const Menu = ({ roomTitles, sendCategory }) => {
+const Menu = ({  sendCategory }) => {
   // const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
   const [activeMenu, setActiveMenu] = useState();
   const [addHotel, setAddHotel] = useState(false);
@@ -16,7 +17,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
   const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
   const categoryId = sendCategory.id
-  // console.log(categoryId)
+  console.log(categoryId)
 
 
   useEffect(() => {
@@ -80,7 +81,26 @@ const Menu = ({ roomTitles, sendCategory }) => {
     }
   }
 
-  // console.log(hotelDataloading)
+  
+ // <<<<<<<<< Category Data Recived >>>>>>>>>>
+//  const { data: hotelData = [], refetch, isLoading } = useQuery({
+//   queryKey: ['hotelData'],
+//   queryFn: async () => {
+//       const response = await axios.get(`${BASEURL}/partner/room-category/${categoryId}`,
+//           {
+//               headers: {
+//                   Accept: 'application/json',
+//                   'Content-Type': 'application/json',
+//                   Authorization: "Bearer " + localStorage.getItem("token")
+//               }
+//           }
+//       )
+//       return response.data;
+//   }
+// })
+
+  // console.log(hotelData.data)
+
   if(hotelDataloading) {
     return <Loader></Loader>
   }
@@ -133,7 +153,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
                 activeMenu === menuItem.title ? (
                   <div key={menuItem.title}>
                     <div className="ffff">
-                      <ManageRoom categoryData={hotelData} roomInfo={menuItem}></ManageRoom>
+                      <ManageRoom  categoryData={hotelData} roomInfo={menuItem}></ManageRoom>
                     </div>
                   </div>
                 ) : null
@@ -144,7 +164,7 @@ const Menu = ({ roomTitles, sendCategory }) => {
             <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }
         {addHotel && facilitiesData ? (
-          <AddCategory sendCategory={sendCategory} facilitiesData={facilitiesData} />
+          <AddCategory  sendCategory={sendCategory} facilitiesData={facilitiesData} />
         ) : null
           // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }

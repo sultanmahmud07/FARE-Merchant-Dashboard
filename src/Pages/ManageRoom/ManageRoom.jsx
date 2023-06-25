@@ -2,7 +2,7 @@ import React from 'react'
 import ImageChangeBox from './ImageChangeBox/ImageChangeBox'
 import ManageFacilites from './ManageFacilites/ManageFacilites'
 
-const ManageRoom = ({roomInfo, categoryData}) => {
+const ManageRoom = ({ roomInfo, categoryData}) => {
     const {title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status,  images, room_size} = roomInfo;
 
     const handleAddToNewRoom = (event) => {
@@ -10,9 +10,11 @@ const ManageRoom = ({roomInfo, categoryData}) => {
     }
    
 
-    console.log(roomInfo)
+    // console.log(roomInfo)
     // console.log(categoryData)
-
+    // if(isLoading) {
+    //     return <Loader></Loader>
+    //   }
     return (
         <div>
             <div className="mb-16 p">
@@ -125,9 +127,9 @@ const ManageRoom = ({roomInfo, categoryData}) => {
                                     </div>
                                 </div>
                                 {/* upload image input fild */}
-                                <div> 
+                                <div className="grid grid-cols-3 gap-3 mt-3"> 
                                     {
-                                        room_image.map(images =>  <img src={images.image} alt="" />)
+                                        room_image?.map(images =>  <img src={images.image} alt="" />)
                                     }
                                    
                                 </div>

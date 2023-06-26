@@ -1,81 +1,91 @@
 import { useState } from "react";
 import { Toaster, toast } from "react-hot-toast";
+import axios from 'axios';
+import BASEURL from "../../../../Constants";
+import { useEffect } from "react";
 // import { ToastContainer, toast } from 'react-toastify';
 // import 'react-toastify/dist/ReactToastify.css';
 
-const ManageFacilites = () => {
-    const [addFacility, setAddFacility] = useState('')
-    const facilities = [
-        {
-            id: 1,
-            name: 'Bedroom',
-            items: ["In-Room Safe", "Air Conditioning", "Blankets", "Fan"]
-        },
-        {
-            id: 2,
-            name: 'Media & Technology',
-            items: ["Wi-Fi", "Cable TV", "Internet", "TV"]
-        },
-        {
-            id: 3,
-            name: 'Car Services',
-            items: ["Car Rental", "Security", "Washing"]
+const ManageFacilites = ({room_facility}) => {
+     const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [facilitiesData, setFacilitiesData] = useState(null);
+   
 
-        },
-        {
-            id: 4,
-            name: 'Bathroom',
-            items: ["Toiletries", "Bathroom", "Towels"]
-        },
-        {
-            id: 5,
-            name: 'Food & Drink',
-            items: ["Free Welcome Drink", "Free Bottled Water", "Free Coffe",]
-        },
-        {
-            id: 6,
-            name: 'Others',
-            items: ["Wheelchair Friendly", "Housekeeping", "Disability-friendly Bathroom", "Room Service"]
-           
-        },
-    ]
+    useEffect(() => {
+        fetchFacilitiesData();
+      }, []);
+    
+      const fetchFacilitiesData = async () => {
+        try {
+          const response = await axios.get(`${BASEURL}/partner/facility`, {
+            headers: {
+              Accept: 'application/json',
+              'Content-Type': 'application/json',
+              Authorization: 'Bearer ' + localStorage.getItem('token'),
+            },
+          });
+          setFacilitiesData(response.data);
+        } catch (error) {
+          console.log(error.response.data);
+          throw new Error(error.response.data.message);
+        }
+      };
 
-    const handleAddFacilityState = (event) => {
-        setAddFacility(event.target.value)
-    }
-    const handleAddFacility = (event) => {
-        event.preventDefault();
-       toast.success("Your Facility add request success!")
-        // console.log(addFacility)
-    }
+ 
+      const handleFacilityAdd = (item) => {
+        const { id, facility_id } = item;
+
+        // Check if the selected item already exists in selectedFacilities
+        const isItemAlreadySelected = selectedFacilities.some(
+            (facility) =>
+                facility.facility_item_id === id && facility.facility_id === facility_id
+        );
+
+        if (!isItemAlreadySelected) {
+            const newSelectedFacilities = [
+                ...selectedFacilities,
+                { facility_item_id: id, facility_id },
+            ];
+            setSelectedFacilities(newSelectedFacilities);
+        }
+    };
+
+    console.log("Globle Facilites",facilitiesData)
+    console.log("Already Selected Facilites",room_facility)
+    console.log("Now Selected Data",selectedFacilities)
     return (
-        <div className="bg-white  shadow-xl rounded-xl">
-            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
-            <div className="facilities-container grid grid-cols-1 md:grid-cols-2 gap-8 p-5">
+        <div className="bg-white shadow-xl rounded-xl">
+        <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
+        {
+            facilitiesData && <div className="facilities-container grid grid-cols-1 md:grid-cols-2 gap-8 p-5">
 
                 {
-                    facilities.map((facilite, i) => {
+                    facilitiesData?.map((facilite, i) => {
                         return (
                             <div key={i} className="shadow-lg p-2  rounded-md">
-                                <p className="font-bold text-sm mt-2">{facilite.name}</p>
+                                <p className="font-bold text-sm mt-2">{facilite.title}</p>
                                 <div className="">
                                     {
-                                        facilite.items.map((item, i) => {
+                                        facilite.facility_item.map((item, i) => {
+                                            console.log(item)
                                             return (
                                                 <div key={i} className="form-control w-full">
-                                                    <label className="cursor-pointer justify-start gap-3 label">
-                                                        <input type="checkbox"  className="toggle toggle-xs toggle-primary" />
-                                                        <span className="label-text">{item}</span>
+                                                    <label  onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
+                                                        <input checked={
+                                                            room_facility.map(oldFacelity => {
+                                                                // console.log(oldFacelity.facility_item_id)
+                                                                // console.log(item.id)
+                                                                oldFacelity.facility_item_id === item.id
+
+                                                               return
+                                                            })
+                                                        } type="checkbox" className="toggle toggle-xs toggle-primary" />
+                                                        <span className="label-text">{item.name}</span>
                                                     </label>
                                                 </div>
                                             )
                                         })
                                     }
-                                    {/* <div className="relative">
-                                        <input  onChange={handleAddFacilityState} name="facility" type="text" placeholder="request for add" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
-                                        <button  onClick={handleAddFacility} className=" bg-blue-300 input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Add</button>
-                                    </div> */}
-                                    
                                 </div>
                             </div>
                         )
@@ -83,8 +93,9 @@ const ManageFacilites = () => {
                 }
 
             </div>
+        }
 
-        </div>
+    </div>
     )
 }
 

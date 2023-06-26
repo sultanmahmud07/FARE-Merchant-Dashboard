@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
-import MiddleSlider from './MiddleSlider/MiddleSlider';
 import LeftSlider from './LeftSlider/LeftSlider';
+import MiddleSlider from './MiddleSlider/MiddleSlider';
 import RightSlider from './RightSlider/RightSlider';
 
 const Promotion = () => {
@@ -45,13 +45,11 @@ const Promotion = () => {
           {activeTab === 2 &&
             <div>
               <MiddleSlider></MiddleSlider>
-              <LeftSlider></LeftSlider>
             </div>
           }
           {activeTab === 3 &&
             <div>
-              <RightSlider></RightSlider>
-              <LeftSlider></LeftSlider>
+             <RightSlider></RightSlider>
             </div>
           }
         </div>

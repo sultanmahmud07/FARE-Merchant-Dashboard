@@ -22,6 +22,9 @@ const CompanyTransactionCard = ({ data }) => {
                 </div> */}
             </div>
             <div className="flex flex-col justify-center">
+                <h5 className='text-gray-600 text-sm font-semibold'>{mathod}</h5>
+            </div>
+            <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{date}</h5>
                 <span className='text-xs font-semibold'>{time}</span>
             </div>
@@ -30,9 +33,6 @@ const CompanyTransactionCard = ({ data }) => {
             </div>
             <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{amount} BDT</h5>
-            </div>
-            <div className="flex flex-col justify-center">
-                <h5 className='text-gray-600 text-sm font-semibold'>{mathod}</h5>
             </div>
             <div className="flex flex-col justify-center">
                 <Link to={`/invoice/${invoice_id}`}><span className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{invoice_id}</span></Link>

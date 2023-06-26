@@ -10,7 +10,7 @@ const ManageRoom = ({ roomInfo, categoryData}) => {
     }
    
 
-    // console.log(roomInfo)
+    console.log(roomInfo)
     // console.log(categoryData)
     // if(isLoading) {
     //     return <Loader></Loader>
@@ -139,7 +139,7 @@ const ManageRoom = ({ roomInfo, categoryData}) => {
                                 <input onSubmit={handleAddToNewRoom} className="w-11/12  create_room_btn font-bold " type="submit" value="Modify  Room"></input>
                             </div>
                         </div>
-                        <ManageFacilites></ManageFacilites>
+                        <ManageFacilites room_facility={room_facility}></ManageFacilites>
                     </div>
                 </form>
             </div>

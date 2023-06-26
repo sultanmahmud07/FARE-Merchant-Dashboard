@@ -3,7 +3,8 @@ import { LuImagePlus } from 'react-icons/lu';
 import { MdAddchart } from 'react-icons/md';
 
 const SliderCard = ({ sliderInfo }) => {
-    const { id, title, disc, img, link } = sliderInfo;
+    const {hotel_id, id, title, link, image, description } = sliderInfo;
+    console.log(sliderInfo)
     const [editImgActive, setEditImgActive] = useState(false);
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
@@ -62,10 +63,17 @@ const SliderCard = ({ sliderInfo }) => {
                                 </div>
                                 :
                                 <div className="img p-2 mt-1">
-                                    <img className='full' src={img} alt="" />
+                                    <button
+                                        type="button"
+                                        className=" "
+                                        onClick={() => document.getElementById('image').click()}
+                                    >
+                                        <img className='full' src={image} alt="" />
+                                    </button>
+                                    {/* <img className='full' src={image} alt="" />
                                     <div className="flex justify-center">
                                         <button onClick={handleEdinImgActive} type='button' className='btn btn-outline btn-primary btn-xs'>Change img</button>
-                                    </div>
+                                    </div> */}
                                 </div>
                         }
 
@@ -87,7 +95,7 @@ const SliderCard = ({ sliderInfo }) => {
                                 <label className="label">
                                     <span className="label-text">discripttion</span>
                                 </label>
-                                <textarea name='disc' value={disc} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
+                                <textarea name='disc' value={description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
                             </div>
                             <div className="form-control">
                                 <label className="label">

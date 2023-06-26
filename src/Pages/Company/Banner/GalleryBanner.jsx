@@ -59,7 +59,7 @@ const GalleryBanner = () => {
             )
             setLoading(true)
             console.log(response.data)
-            if(response?.data?.msg){
+            if (response?.data?.msg) {
                 Swal.fire(
                     'Good job!',
                     `${response.data.msg}`,
@@ -88,8 +88,8 @@ const GalleryBanner = () => {
         }
     }
 
-     // <<<<<<<<< Banner Image Data Recived function here  >>>>>>>>>>
-     const { data: bannerData = [], refetch, isLoading } = useQuery({
+    // <<<<<<<<< Banner Image Data Recived function here  >>>>>>>>>>
+    const { data: bannerData = [], refetch, isLoading } = useQuery({
         queryKey: ['bannerData'],
         queryFn: async () => {
             const response = await axios.get(`${BASEURL}/partner/hotel-image`,
@@ -103,13 +103,13 @@ const GalleryBanner = () => {
             )
             return response.data;
         }
-      })
+    })
 
 
     if (isLoading) {
         return <Loader></Loader>
     }
-    console.log(bannerData)
+    console.log(bannerData.data)
     return (
         <div className="main">
             {/* <div className="">
@@ -166,16 +166,36 @@ const GalleryBanner = () => {
                     modules={[Pagination, Navigation]}
                     className="mySwiper"
                 >
-                    {
-                        selectedImages.map((image, index) => {
-                            return (
-                                <SwiperSlide key={index}>
-                                    <div className="ll">
-                                        <img className='w-full h-72' src={imageURLs[index]} alt="" />
-                                    </div>
-                                </SwiperSlide>
-                            )
-                        })
+                    {bannerData.data.length >= 1
+                        ?
+                        <>
+                            {
+                                bannerData.data.map((images, index) => {
+                                    // console.log(images.image)
+                                    return (
+                                        <SwiperSlide key={index}>
+                                            <div className="ll">
+                                                <img className='w-full h-72' src={images.image} alt="" />
+                                            </div>
+                                        </SwiperSlide>
+                                    )
+                                })
+                            }
+                        </>
+                        :
+                        <>
+                            {
+                                selectedImages.map((image, index) => {
+                                    return (
+                                        <SwiperSlide key={index}>
+                                            <div className="ll">
+                                                <img className='w-full h-72' src={imageURLs[index]} alt="" />
+                                            </div>
+                                        </SwiperSlide>
+                                    )
+                                })
+                            }
+                        </>
                     }
                 </Swiper>
             </div>

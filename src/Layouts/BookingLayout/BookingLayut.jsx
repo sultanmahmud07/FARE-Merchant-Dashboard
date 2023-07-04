@@ -8,23 +8,19 @@ const BookingLayout = () => {
     const bookingData = [
         {
             title: 'Pending',
-            route: "/pending",
-            content: 'This is the content for the About menu item.',
+            route: "/pending"
         },
         {
             title: 'Complete',
-            route: "/complete",
-            content: 'This is the content for the Contact menu item.',
+            route: "/complete"
         },
         {
             title: 'Cencle',
-            route: "/cencle",
-            content: 'This is the content for the Services menu item.',
+            route: "/cencle"
         },
         {
             title: 'All',
-            route: "/",
-            content: 'This is the content for the Home menu item.',
+            route: "/all"
         },
     ];
     const handleMenuClick = (name) => {

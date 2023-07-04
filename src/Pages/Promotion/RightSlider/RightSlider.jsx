@@ -65,6 +65,7 @@ const RightSlider = () => {
             return response.data;
         } catch (error) {
             console.log(error.response.data);
+            toast.error(`${error.response.data.message}`)
             throw new Error(error.response.data.message);
         }
     }

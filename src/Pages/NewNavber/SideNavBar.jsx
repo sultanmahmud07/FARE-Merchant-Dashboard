@@ -51,7 +51,7 @@ const SideNavBar = () => {
             icon: room,
         },
         {
-            name: 'Company',
+            name: 'Property',
             path: '/company',
             icon: company
         },

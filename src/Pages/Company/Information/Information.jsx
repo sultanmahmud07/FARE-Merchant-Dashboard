@@ -1,5 +1,12 @@
 import React, { useState } from 'react'
 import { LuImagePlus } from 'react-icons/lu';
+import { FaStar } from 'react-icons/fa';
+import { MdOutlineFlipCameraIos } from 'react-icons/md';
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "react-hot-toast";
+import axios from 'axios';
+import BASEURL from '../../../../Constants';
+import Loader from '../../Shared/Loader/Loader';
 
 const Information = () => {
   const [selectedImage, setSelectedImage] = useState(null);
@@ -9,44 +16,130 @@ const Information = () => {
     const file = e.target.files[0];
     setSelectedImage(file);
     setPreviewImage(URL.createObjectURL(file));
+    const reader = new FileReader();
+    reader.onload = () => {
+      setSelectedImage(reader.result);
+    };
+    reader.readAsDataURL(file);
   };
+
+  // <<<<<<<<< Property informations Data Recived >>>>>>>>>>
+  const { data: propertyInfo = [], refetch, isLoading } = useQuery({
+    queryKey: ['propertyInfo'],
+    queryFn: async () => {
+      const response = await axios.get(`${BASEURL}/partner/hotel`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      )
+      return response.data;
+    }
+  })
+
+  // <<<<<<<<< Property informations Data Updated here >>>>>>>>>>
+  const handleUpdateInfo = async (event) => {
+    event.preventDefault()
+    const form = event.target;
+    const name = form.name.value;
+    const email = form.email.value;
+    const contact = form.contact.value;
+    const category = form.category.value;
+    const address = form.address.value;
+    const discription = form.discription.value;
+    const data = {
+      name,
+      email,
+      contact,
+      category,
+      address,
+      discription,
+      image: selectedImage
+    }
+    console.log(data)
+    // try {
+    //   const response = await axios.patch(`${BASEURL}/partner/hotel`, data, {
+    //     headers: {
+    //       Authorization: "Bearer " + localStorage.getItem("token")
+    //     }
+    //   });
+    //   refetch()
+    //   toast.success(`${response.data.msg}`)
+    //   console.log(response.data);
+    //   return response.data;
+    // } catch (error) {
+    //   console.log(error.response.data);
+    //   toast.error(`${error.response.data.message}`)
+    //   throw new Error(error.response.data.message);
+    // }
+  }
+
+
+
+  // console.log(propertyInfo.data[0])
+  if (isLoading) {
+    return <Loader></Loader>
+  }
   return (
-    <div className=' h-screen shadow-md pt-4'>
+    <div className=' shadow-md pt-4'>
 
       <div className="shadow-md bg-white rounded-md w-full mx-auto mb-4">
-        <div className="add_h_d_heater text-gray-600 font-bold bg-[#F9FAFD] py-3 p-16 text-lg">
-          Property info
+        <div className="add_h_d_heater text-gray-600 flex items-center gap-2 bg-[#F9FAFD] py-3 p-16 ">
+          <h2 className='font-bold text-lg'>{propertyInfo.data[0].name}</h2> <span>(4.5)</span><span className='text-yellow-500'><FaStar /></span>
         </div>
-        <form className="fomm  flex gap-5 flex-col p-16">
+        <form onSubmit={handleUpdateInfo} className="fomm  flex gap-5 flex-col p-16">
           <div className="fild-container flex items-center">
             <div className="w-1/4 font-semibold text-gray-600">Name:</div>
             <div className="input-fild w-full">
-              <input type="text" placeholder="Type here" className="input-fild " />
+              <input name='name' value={propertyInfo?.data[0]?.name} type="text" placeholder="Type here" className="input-fild " />
+            </div>
+          </div>
+          <div className="fild-container flex items-center">
+            <div className="w-1/4 font-semibold text-gray-600">Phone:</div>
+            <div className="input-fild w-full">
+              <input name='contact' value={propertyInfo?.data[0]?.contact} type="text" placeholder="Type here" className="input-fild " />
+            </div>
+          </div>
+          <div className="fild-container flex items-center">
+            <div className="w-1/4 font-semibold text-gray-600">Email:</div>
+            <div className="input-fild w-full">
+              <input name='email' value={propertyInfo?.data[0]?.email} type="text" placeholder="Type here" className="input-fild " />
+            </div>
+          </div>
+          <div className="fild-container flex items-center">
+            <div className="w-1/4 font-semibold text-gray-600">Stare:</div>
+            <div className="input-fild w-full">
+              <input name='category' value={propertyInfo?.data[0]?.category} type="text" placeholder="Type here" className="input-fild " />
             </div>
           </div>
           <div className="fild-container flex items-center">
             <div className="w-1/4 font-semibold text-gray-600">Location:</div>
             <div className="input-fild w-full">
-              <input type="text" placeholder="Type here" className="input-fild" />
+              <input name='address' value={propertyInfo?.data[0]?.address} type="text" placeholder="Type here" className="input-fild" />
             </div>
           </div>
 
           <div className="fild-container flex items-start">
             <div className="w-1/4 font-semibold text-gray-600">Description:</div>
             <div className="input-fild w-full">
-              <textarea className="input-fild " placeholder="Description"></textarea>
-            </div>
-          </div>
-          <div className="fild-container flex items-start">
-            <div className="w-1/4 font-semibold text-gray-600">Company Policy:</div>
-            <div className="input-fild w-full">
-              <textarea className="input-fild " placeholder="Policy"></textarea>
+              <textarea name='discription' className="input-fild " placeholder="Description"></textarea>
             </div>
           </div>
           <div className="fild-container flex items-center">
-            <div className="w-1/4 font-semibold text-gray-600">Company Logo span</div>
+            <div className="w-1/4 font-semibold text-gray-600">Property Logo:</div>
             <div className=" w-full">
               {/* select logo option */}
+              {
+                propertyInfo?.data[0]?.logo &&
+                <div className="ll">
+                  <img className=" w-24 h-24 shadow mr-2 " src={propertyInfo?.data[0]?.logo} alt="" />
+                </div>
+
+              }
+
               <div className="flex items-center justify-center">
                 {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}
                 <input
@@ -59,31 +152,35 @@ const Information = () => {
                 />
                 <div className="flex items-center justify-start w-full py-2 rounded-md">
                   {previewImage ? (
-                  <div className="flex items-center gap-3"> 
-                      <img
-                      src={previewImage}
-                      alt="Selected Image"
-                      className="w-24 h-24 shadow mr-2 "
-                    />
-                    
-                  <button
-                  type="button"
-                  className=" rounded-md text-xs text-black bg-[#13f51362] border-dashed p-3"
-                  onClick={() => document.getElementById('image').click()}
-                >
-                  Change
-                </button>
-                  </div>
+                    <div className="flex items-center gap-3">
+
+                      <button
+                        type="button"
+                        className=" rounded-md relative logo_img_box"
+                        onClick={() => document.getElementById('image').click()}
+                      >
+                        <img
+                          src={previewImage}
+                          alt="Selected Image"
+                          className=" w-24 h-24 shadow mr-2 "
+                        />
+                        <div className="logo_camera_icon">
+                          <div className=" absolute top-0 flex text-5xl bg-[#0000002a] text-gray-600 items-center justify-center left-0 w-full h-full">
+                            <MdOutlineFlipCameraIos />
+                          </div>
+                        </div>
+                      </button>
+                    </div>
                   ) : (
-                   
-                  <button
-                  type="button"
-                  className=" w-full flex justify-center rounded-md text-4xl text-gray-500 bg-[#F9FAFD]  p-3"
-                  onClick={() => document.getElementById('image').click()}
-                >
-                  <LuImagePlus />
-                </button>
-                    
+
+                    <button
+                      type="button"
+                      className=" w-full flex justify-center rounded-md text-4xl text-gray-500 bg-[#F9FAFD]  p-3"
+                      onClick={() => document.getElementById('image').click()}
+                    >
+                      <LuImagePlus />
+                    </button>
+
                   )}
                 </div>
               </div>

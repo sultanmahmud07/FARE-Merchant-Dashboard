@@ -42,6 +42,7 @@ import SignIn from "../Pages/Shared/Login/SignIn";
 import PrivateRoute from "./PrivateRoute/PrivateRoute";
 import Policy from "../Pages/Pertnership/Policy/Policy";
 import Agreement from "../Pages/Pertnership/Agreement/Agreement";
+import PropertyPolicy from "../Pages/Company/PropertyPolicy/PropertyPolicy";
 
   
   
@@ -105,7 +106,7 @@ import Agreement from "../Pages/Pertnership/Agreement/Agreement";
           children: [
             {
               path: "/booking",
-              element: <AllOrder></AllOrder>
+              element: <Pending></Pending>
             },
             {
               path: "/booking/pending",
@@ -118,6 +119,10 @@ import Agreement from "../Pages/Pertnership/Agreement/Agreement";
             {
               path: "/booking/complete",
               element: <BookingComplete></BookingComplete>
+            },
+            {
+              path: "/booking/all",
+              element: <AllOrder></AllOrder>
             },
             
           ]
@@ -168,6 +173,10 @@ import Agreement from "../Pages/Pertnership/Agreement/Agreement";
             {
               path: "/company/facility",
               element: <Facilites></Facilites>
+            },
+            {
+              path: "/company/policy",
+              element: <PropertyPolicy></PropertyPolicy>
             },
           ]
     },

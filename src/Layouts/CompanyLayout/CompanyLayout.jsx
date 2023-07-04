@@ -20,7 +20,11 @@ const CompanyLayout = () => {
         {
             title: 'Facilies',
             route: "/facility",
-        }
+        },
+        {
+            title: 'Policy',
+            route: "/policy",
+        },
     ];
     const handleMenuClick = (name) => {
         setActiveMenu(name);
@@ -36,7 +40,7 @@ const CompanyLayout = () => {
                 <div className="dash_b_right_bg" >
                    <div className="grid grid-cols-6 bg-white px-5 py-2 rounded-md">
                    <div className="col-span-4">
-                        <h2 className="text-gray-600 text-xl font-bold">Manage Company</h2>
+                        <h2 className="text-gray-600 text-xl font-bold">Manage Property</h2>
                     </div>
                     <div className="flex items-center justify-between gap-1 col-span-2 shadow-lg">
                         {

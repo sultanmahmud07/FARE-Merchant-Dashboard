@@ -17,7 +17,7 @@ const Categories = () => {
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
 
-    
+
     const hotelId = localStorage.getItem("hotelId")
     const handleCategoryBtnActive = () => {
         setCategiryBtnActive(false)
@@ -34,7 +34,7 @@ const Categories = () => {
         setSendCategory(category)
     };
 
- // <<<<<<<<< Category Data Recived >>>>>>>>>>
+    // <<<<<<<<< Category Data Recived >>>>>>>>>>
     const { data: categoryData = [], refetch, isLoading } = useQuery({
         queryKey: ['categoryData'],
         queryFn: async () => {
@@ -49,7 +49,7 @@ const Categories = () => {
             )
             return response.data;
         }
-      })
+    })
 
     //<<<<<<<<<<<< Create Hotel Category Items >>>>>>>>>>>>>>
     const handleAddCategories = async (event) => {
@@ -143,8 +143,9 @@ const Categories = () => {
                                 CategiryBtnActive ?
                                     <label onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-1 text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl block ml-3 "><IoIosAddCircleOutline /></label>
                                     :
-                                    <div className="relative">
-                                        <input value={category} required onChange={(e) => setCategory(e.target.value)} name="facility" type="text" placeholder="create a new category" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
+                                    <div className="relative w-52 cread_category_box shadow-md rounded-xl">
+                                        <input value={category} required onChange={(e) => setCategory(e.target.value)} name="facility" type="text" placeholder="Category Name" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
+                                        <input required name="order-no" type="number" placeholder="Order by" className="input absolute input-xs rounded-l-none outline-none f_input2 border-none right-1 top-[1px] w-1/2" />
                                         <button onClick={handleAddCategories} className=" bg-cyan-200 text-gray-500 font-bold input-xs absolute top-0 right-0 f_btn rounded-l-none cursor-pointer">Create</button>
                                         <span onClick={(e) => setCategiryBtnActive(true)} className="absolute top-[2px] cursor-pointer right-[-25px] text-red-400 text-xl font-semibold"><AiOutlineCloseCircle /></span>
                                     </div>
@@ -159,7 +160,7 @@ const Categories = () => {
                             <div onClick={hendleAddHotel}>
                                 <Menu
                                     sendCategory={sendCategory}
-                                    // roomTitles={roomTitles}
+                                // roomTitles={roomTitles}
 
                                 />
                             </div>

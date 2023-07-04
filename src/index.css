@@ -88,10 +88,22 @@ border-top-right-radius: 0.75rem;
   border-top-left-radius: 8px;
   border-top-right-radius: 8px;
 }
+.cread_category_box{
+   box-shadow: 0 0 2px;
+   padding-left: 2px;
+}
 .f_input{
   border: none;
   outline: none !important;
-  box-shadow: 0 0 2px;
+  /* box-shadow: 0 0 2px; */
+ 
+
+}
+.f_input2{
+  border: none;
+  outline: none !important;
+  border-left: 1px solid rgba(0, 0, 0, 0.322);
+  /* box-shadow: 0 0 2px; */
  
 
 }
@@ -245,4 +257,11 @@ border-top-right-radius: 0.75rem;
 }
 .tab-panes .active{
   display: block
+}
+.logo_camera_icon{
+  display: none;
+  transition: 0.5s;
+}
+.logo_img_box:hover .logo_camera_icon{
+display: block;
 }

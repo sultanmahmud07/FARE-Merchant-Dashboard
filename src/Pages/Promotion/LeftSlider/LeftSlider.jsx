@@ -65,6 +65,7 @@ const LeftSlider = () => {
             return response.data;
         } catch (error) {
             console.log(error.response.data);
+            toast.error(`${error.response.data.message}`)
             throw new Error(error.response.data.message);
         }
     }
@@ -168,7 +169,10 @@ const LeftSlider = () => {
             {
                 sliderData?.data &&
                 <div className="mt-8">
-                    <h3 className='text-xl font-semibold text-gray-600'>Already added Slider !!</h3>
+                    <h3 className='text-xl font-semibold text-gray-600'>
+                        {sliderData.data ? 'Already added !!' : "thak ar add korisna"
+                        
+                    }</h3>
                     <div className="flex flex-col gap-5">
                         {sliderData?.data.map((slider, i) => (
                             <SliderCard

@@ -141,6 +141,7 @@ const UpdatedBanner = () => {
                 imageURLs={imageURLs}
                 setImageURLs={setImageURLs}
                 loading={loading}
+                alreadyPostedImage={imageURLs[index]}
             ></BannerImageSelectBox>
         </div>
     )

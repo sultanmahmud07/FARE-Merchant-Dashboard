@@ -1,13 +1,11 @@
-// import Link from "next/link";
+
 import { Link } from "react-router-dom";
 import logo from "../../assets/Logo/logo.png"
-import axios from "axios";
-// import BASEURL from "../../../Constants";
 import { toast } from "react-toastify";
 import { useContext } from "react";
-// import { AuthContext } from "../../context/AuthProvider";
 import { useNavigate } from "react-router-dom/dist";
 import BASEURL from "../../../Constants";
+import axios from "axios";
 
 
 const Navber = () => {
@@ -26,10 +24,10 @@ const Navber = () => {
                 }
             })
         localStorage.removeItem('id')
+        localStorage.removeItem('hotelId')
         localStorage.removeItem('name')
         localStorage.removeItem('token')
         // toast.success("Success")
-        // window.location.reload();
         navigate('/')
         console.log(res)
     }

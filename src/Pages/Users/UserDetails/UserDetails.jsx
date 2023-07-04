@@ -2,6 +2,7 @@ import React from 'react'
 import { FaUserAlt } from 'react-icons/fa';
 import { MdEdit } from 'react-icons/md';
 import { BsCheckLg } from 'react-icons/bs';
+import { Link } from 'react-router-dom';
 
 
 const UserDetails = () => {
@@ -13,7 +14,7 @@ const UserDetails = () => {
                     <h3 className='flex items-center gap-2 text-sm font-semibold'><span>CUSTOMER</span> <span><FaUserAlt></FaUserAlt></span></h3>
                 </div>
                 <div className="p-5 flex gap-2 items-center">
-                <span className='text-green-500 text-xl'><FaUserAlt></FaUserAlt></span>
+                    <span className='text-green-500 text-xl'><FaUserAlt></FaUserAlt></span>
                     <div className="flex flex-col">
                         <h5>Customer was created</h5>
                         <span className='text-sm'>Jan 12, 11:13 PM</span>
@@ -24,7 +25,12 @@ const UserDetails = () => {
             <div className="bg-white mt-5 shadow-md rounded-md">
                 <div className="border_bottom p-5 flex items-center justify-between">
                     <h3 className='font-semibold text-xl'>Details</h3>
-                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><MdEdit/> <span>Update Details</span></span>
+                    <ul className="flex gap-3 items-center font-semibold text-sm">
+                        <Link to=""><li>Booking</li></Link>
+                        <Link to=""><li>Transaction</li></Link>
+                        <li></li>
+                    </ul>
+                    {/* <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><MdEdit/> <span>Update Details</span></span> */}
                 </div>
                 <div className="p-5 border_bottom bg-[#F9FAFD] py-24">
 
@@ -33,10 +39,10 @@ const UserDetails = () => {
 
                 </div>
                 <div className="w-full p-5">
-                    <div className="w-full flex justify-end items-center gap-5">
-                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold'>Refund</span>
-                    <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><BsCheckLg/> Save Change</span>
-                    </div>
+                    {/* <div className="w-full flex justify-end items-center gap-5">
+                        <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold'>Refund</span>
+                        <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><BsCheckLg /> Save Change</span>
+                    </div> */}
                 </div>
             </div>
         </div>

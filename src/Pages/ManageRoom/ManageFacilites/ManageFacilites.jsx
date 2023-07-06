@@ -26,7 +26,7 @@ const ManageFacilites = ({room_facility}) => {
           });
           setFacilitiesData(response.data);
         } catch (error) {
-          console.log(error.response.data);
+        //   console.log(error.response.data);
           throw new Error(error.response.data.message);
         }
       };
@@ -50,9 +50,9 @@ const ManageFacilites = ({room_facility}) => {
         }
     };
 
-    console.log("Globle Facilites",facilitiesData)
-    console.log("Already Selected Facilites",room_facility)
-    console.log("Now Selected Data",selectedFacilities)
+    // console.log("Globle Facilites",facilitiesData)
+    // console.log("Already Selected Facilites",room_facility)
+    // console.log("Now Selected Data",selectedFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl">
         <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
@@ -67,19 +67,11 @@ const ManageFacilites = ({room_facility}) => {
                                 <div className="">
                                     {
                                         facilite.facility_item.map((item, i) => {
-                                            console.log(item)
+                                            // console.log(item)
                                             return (
                                                 <div key={i} className="form-control w-full">
                                                     <label  onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
-                                                        <input checked={
-                                                            room_facility.map(oldFacelity => {
-                                                                // console.log(oldFacelity.facility_item_id)
-                                                                // console.log(item.id)
-                                                                oldFacelity.facility_item_id === item.id
-
-                                                               return
-                                                            })
-                                                        } type="checkbox" className="toggle toggle-xs toggle-primary" />
+                                                        <input type="checkbox" className="toggle toggle-xs toggle-primary" />
                                                         <span className="label-text">{item.name}</span>
                                                     </label>
                                                 </div>

@@ -14,7 +14,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
     const [selectedImages, setSelectedImages] = useState([]);
     const [imagesData, setImagesData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
-
+    const hotelId = localStorage.getItem("hotelId")
     const handleTitleHidden = () => {
         if (titleHiden === 1) {
             setTitleHiden(0)
@@ -44,6 +44,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             hide: titleHiden,
             showTitle: titleHiden,
             order: orderBy,
+            hotel_id: hotelId,
             room_category_id: sendCategory.id,
             size,
             food_package: foods,
@@ -104,7 +105,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             return response.data;
         }
         catch (error) {
-            toast.error('Your Room Create failed!!', {
+            toast.error(`${error.response.data.message}`, {
                 position: "top-center",
                 autoClose: 5000,
                 hideProgressBar: false,
@@ -116,7 +117,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             });
             console.log(error.response.data)
             setIsLoading(false)
-            throw new Error(error.response.data.message);
+            throw new Error(error.response.data);
         }
     }
 
@@ -265,7 +266,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                             ></ImageSelectBox>
                         </div>
                         <div className="  w-full flex justify-center items-center left-0">
-                            <input className="w-11/12  create_room_btn font-bold " type="submit" value="Create a room"></input>
+                            <input className="w-11/12  create_room_btn font-bold " type="submit" value={isLoading ? "Loading" : "Create a room"}></input>
                         </div>
                     </div>
                     <RoomFacilites

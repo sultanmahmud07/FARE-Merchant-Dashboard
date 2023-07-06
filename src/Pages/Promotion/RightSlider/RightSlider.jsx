@@ -172,10 +172,11 @@ const RightSlider = () => {
                     <h3 className='text-xl font-semibold text-gray-600'>Already added Slider !!</h3>
                     <div className="flex flex-col gap-5">
                         {sliderData?.data.map((slider, i) => (
-                            <SliderCard
-                                key={i}
-                                sliderInfo={slider}
-                            ></SliderCard>
+                             <SliderCard
+                             key={i}
+                             sliderInfo={slider}
+                             refetch={refetch}
+                         ></SliderCard>
                         ))}
                     </div>
                 </div>

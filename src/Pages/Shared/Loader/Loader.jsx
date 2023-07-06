@@ -1,9 +1,9 @@
 import React from 'react'
-import { Dna, FallingLines, Radio } from 'react-loader-spinner'
+import { Bars, Dna, FallingLines, Radio } from 'react-loader-spinner'
 
 const Loader = () => {
     return (
-        <div className='w-full h-screen flex justify-center mt-20'>
+        <div className='w-full h-screen flex justify-center pt-32'>
             {/* <Dna
                 visible={true}
                 height="80"
@@ -11,14 +11,14 @@ const Loader = () => {
                 ariaLabel="dna-loading"
                 wrapperStyle={{}}
                 wrapperClass="dna-wrapper"
-            />
-            <FallingLines
+            /> */}
+            {/* <FallingLines
                 color="#4fa94d"
                 width="100"
                 visible={true}
                 ariaLabel='falling-lines-loading'
             /> */}
-            <Radio
+            {/* <Radio
                 visible={true}
                 colors={['#65CBE2', '#3980C2', '#439FD7']}
                 height="80"
@@ -26,6 +26,15 @@ const Loader = () => {
                 ariaLabel="radio-loading"
                 wrapperStyle={{}}
                 wrapperClass="radio-wrapper"
+            /> */}
+            <Bars
+                height="80"
+                width="80"
+                color="#44A0D8"
+                ariaLabel="bars-loading"
+                wrapperStyle={{}}
+                wrapperClass=""
+                visible={true}
             />
         </div>
     )

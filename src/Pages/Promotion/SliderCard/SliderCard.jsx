@@ -1,13 +1,18 @@
 import React, { useState } from 'react'
 import { LuImagePlus } from 'react-icons/lu';
 import { MdAddchart } from 'react-icons/md';
+import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
+import { toast } from 'react-hot-toast';
+import axios from 'axios';
+import BASEURL from '../../../../Constants';
 
-const SliderCard = ({ sliderInfo }) => {
-    const {hotel_id, id, title, link, image, description } = sliderInfo;
-    console.log(sliderInfo)
+const SliderCard = ({refetch, sliderInfo }) => {
+    const { hotel_id, id, title, link, image, description } = sliderInfo;
     const [editImgActive, setEditImgActive] = useState(false);
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
+    const [deleteingSlider, setDeleteingSlider] = useState(null);
+
     const handleEdinImgActive = () => {
         setEditImgActive(true)
     }
@@ -22,6 +27,34 @@ const SliderCard = ({ sliderInfo }) => {
         const form = event.target;
         setEditImgActive(false)
     }
+    const cencelModal = () => {
+        setDeleteingSlider(null)
+      };
+
+      // <<<<<<<<< Left Slider Data Remove >>>>>>>>>>
+    const handleDeleteSlider = async (sliderInfo) => {
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+            
+            toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            setDeleteingSlider(null)
+            refetch()
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            // toast.error(`${error?.response?.data?.message}`)
+            // throw new Error(error?.response?.data?.message);
+        }
+        // console.log(sliderInfo)
+       
+    }
+
+
     return (
         <form onSubmit={handleUpdateSlider} className="form w-full flex  shadow-md rounded-md p-5">
             <div className="md:w-1/4 w-full mt-3">
@@ -106,11 +139,23 @@ const SliderCard = ({ sliderInfo }) => {
                         </div>
                     </div>
                     <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
-                        <button className='btn btn-outline btn-error w-full btn-sm'>Remove</button>
+                        {/* <button onClick={() => handleDeleteSlider(id)} type='button' className='btn btn-outline btn-error w-full btn-sm'>Remove</button> */}
+                        <label onClick={() => setDeleteingSlider(sliderInfo)} htmlFor="confirmation-modal"  className='btn btn-outline btn-error w-full btn-sm'>Remove</label>
                         <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
                     </div>
                 </div>
             </div>
+
+            {
+                deleteingSlider && <ConfirmationModal
+                    title={`Are you sure you want to delete?`}
+                    message={`If you delete ${deleteingSlider?.title}. It cannot be undon`}
+                    closeModal={cencelModal}
+                    successAction={handleDeleteSlider}
+                    successButton={`Delete`}
+                    modalData={deleteingSlider}
+                ></ConfirmationModal>
+            }
         </form>
     )
 }

@@ -17,7 +17,7 @@ const Menu = ({  sendCategory }) => {
   const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
   const categoryId = sendCategory.id
-  console.log(categoryId)
+  // console.log(categoryId)
 
 
   useEffect(() => {

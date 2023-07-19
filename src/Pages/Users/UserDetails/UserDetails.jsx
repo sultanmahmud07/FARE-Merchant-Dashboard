@@ -26,15 +26,22 @@ const UserDetails = () => {
                 <div className="border_bottom p-5 flex items-center justify-between">
                     <h3 className='font-semibold text-xl'>Details</h3>
                     <ul className="flex gap-3 items-center font-semibold text-sm">
-                        <Link to=""><li>Booking</li></Link>
-                        <Link to=""><li>Transaction</li></Link>
+                        <Link className='text-blue-500 font-semibold' to={`/user/details/323232`}><li>Details</li></Link>
+                        <Link to={`/user/booking/2`}><li>Booking</li></Link>
+                        <Link to={`/user/transaction/2`}><li>Transaction</li></Link>
                         <li></li>
                     </ul>
                     {/* <span className='p-1 px-4 border rounded-md text-sm cursor-pointer font-semibold flex items-center gap-2'><MdEdit/> <span>Update Details</span></span> */}
                 </div>
-                <div className="p-5 border_bottom bg-[#F9FAFD] py-24">
+                <div className="p-5 border_bottom bg-[#F9FAFD] py-4">
 
-
+                    <div className="ll">
+                        <p className=' font-bold text-gray-500'>User info</p>
+                        <h4 className='text-xl font-bold my-1'>Antonio Banderas</h4>
+                        <p className='text-sm text-gray-500 md:w-2/3 text-start'>4th Floor, House: 04 Road: 15, Block: D Banani, Dhaka-1213 Bangladesh</p>
+                        <p className='text-sm text-blue-500 mt-2'>example@gmail.com</p>
+                        <p className='text-sm text-blue-500'>+8801889167351</p>
+                    </div>
 
 
                 </div>

@@ -66,7 +66,7 @@ const ManageFacilites = ({room_facility}) => {
                                 <p className="font-bold text-sm mt-2">{facilite.title}</p>
                                 <div className="">
                                     {
-                                        facilite.facility_item.map((item, i) => {
+                                        facilite.facility_items.map((item, i) => {
                                             // console.log(item)
                                             return (
                                                 <div key={i} className="form-control w-full">

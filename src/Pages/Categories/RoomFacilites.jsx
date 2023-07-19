@@ -38,7 +38,7 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
                                     <p className="font-bold text-sm mt-2">{facilite.title}</p>
                                     <div className="">
                                         {
-                                            facilite.facility_item.map((item, i) => {
+                                            facilite.facility_items.map((item, i) => {
                                                 return (
                                                     <div key={i} className="form-control w-full">
                                                         <label onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">

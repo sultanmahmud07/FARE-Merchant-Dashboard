@@ -43,6 +43,8 @@ import PrivateRoute from "./PrivateRoute/PrivateRoute";
 import Policy from "../Pages/Pertnership/Policy/Policy";
 import Agreement from "../Pages/Pertnership/Agreement/Agreement";
 import PropertyPolicy from "../Pages/Company/PropertyPolicy/PropertyPolicy";
+import UserBookings from "../Pages/Users/UserBookings/UserBookings";
+import UserTransactions from "../Pages/Users/UserTransactions/UserTransactions";
 
   
   
@@ -72,6 +74,14 @@ import PropertyPolicy from "../Pages/Company/PropertyPolicy/PropertyPolicy";
         {
           path: "/user/details/:id",
           element:<PrivateRoute> <UserDetails></UserDetails></PrivateRoute>
+        },
+        {
+          path: "/user/booking/:id",
+          element:<PrivateRoute> <UserBookings></UserBookings></PrivateRoute>
+        },
+        {
+          path: "/user/transaction/:id",
+          element:<PrivateRoute><UserTransactions></UserTransactions></PrivateRoute>
         },
        
         {

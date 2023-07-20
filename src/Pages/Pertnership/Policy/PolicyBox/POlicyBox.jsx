@@ -33,20 +33,20 @@ const FAQComponent = () => {
         "Yes, Lorem Ipsum is suitable for various projects such as web design, graphic design, typesetting, and more.",
     },
     {
-        question: "Where does it come from?",
-        answer:
-          "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.",
-      },
-      {
-        question: "Is it suitable for my project?",
-        answer:
-          "Yes, Lorem Ipsum is suitable for various projects such as web design, graphic design, typesetting, and more.",
-      },
-      {
-        question: "Why do we use it?",
-        answer:
-          "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
-      },
+      question: "Where does it come from?",
+      answer:
+        "Contrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old.",
+    },
+    {
+      question: "Is it suitable for my project?",
+      answer:
+        "Yes, Lorem Ipsum is suitable for various projects such as web design, graphic design, typesetting, and more.",
+    },
+    {
+      question: "Why do we use it?",
+      answer:
+        "It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.",
+    },
   ];
 
   return (

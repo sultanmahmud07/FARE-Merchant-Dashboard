@@ -38,7 +38,7 @@ const Categories = () => {
     const { data: categoryData = [], refetch, isLoading } = useQuery({
         queryKey: ['categoryData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/room-category`,
+            const response = await axios.get(`${BASEURL}/partner/partner-room-category`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -60,7 +60,7 @@ const Categories = () => {
                 name: category
             }
             try {
-                const response = await axios.post(`${BASEURL}/partner/room-category`, categotyData,
+                const response = await axios.post(`${BASEURL}/partner/partner-room-category`, categotyData,
                     {
                         headers: {
                             Accept: 'application/json',

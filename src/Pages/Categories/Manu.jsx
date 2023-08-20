@@ -28,7 +28,7 @@ const Menu = ({  sendCategory }) => {
 
   const fetchFacilitiesData = async () => {
     try {
-      const response = await axios.get(`${BASEURL}/partner/facility`, {
+      const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -57,7 +57,7 @@ const Menu = ({  sendCategory }) => {
   const ModifyCatergoryDataFetch = async () => {
     try {
       setHotelDataloading(true)
-      const response = await axios.get(`${BASEURL}/partner/room-category/${categoryId}`,
+      const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
         {
           headers: {
             Accept: 'application/json',
@@ -86,7 +86,7 @@ const Menu = ({  sendCategory }) => {
 //  const { data: hotelData = [], refetch, isLoading } = useQuery({
 //   queryKey: ['hotelData'],
 //   queryFn: async () => {
-//       const response = await axios.get(`${BASEURL}/partner/room-category/${categoryId}`,
+//       const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
 //           {
 //               headers: {
 //                   Accept: 'application/json',

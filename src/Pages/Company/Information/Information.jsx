@@ -28,7 +28,7 @@ const Information = () => {
   const { data: propertyInfo = [], refetch, isLoading } = useQuery({
     queryKey: ['propertyInfo'],
     queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/hotel`,
+      const response = await axios.get(`${BASEURL}/partner/partner-hotel`,
         {
           headers: {
             Accept: 'application/json',
@@ -72,7 +72,7 @@ useEffect(() => {
     }
     console.log(data)
     // try {
-    //   const response = await axios.put(`${BASEURL}/partner/hotel`, data, {
+    //   const response = await axios.put(`${BASEURL}/partner/partner-hotel`, data, {
     //     headers: {
     //       Authorization: "Bearer " + localStorage.getItem("token")
     //     }

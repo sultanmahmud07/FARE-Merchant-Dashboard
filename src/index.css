@@ -8,9 +8,9 @@ body {
 }
 
 input:focus{
- outline: none;
-  
-}
+  outline: none;
+   
+ }
 
 .navber_main_bg{
   background-color: #EEF3F9;

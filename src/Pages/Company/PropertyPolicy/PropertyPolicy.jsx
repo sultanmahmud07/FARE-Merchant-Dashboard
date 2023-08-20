@@ -61,7 +61,7 @@ const PropertyPolicy = () => {
     }
     // console.log(policyItems)
     try {
-      const response = await axios.post(`${BASEURL}/partner/hotel-policy`, facilityData, {
+      const response = await axios.post(`${BASEURL}/partner/partner-hotel-policy`, facilityData, {
         headers: {
           Authorization: "Bearer " + localStorage.getItem("token")
         }
@@ -84,7 +84,7 @@ const PropertyPolicy = () => {
   const { data: policyItems = [], refetch, isLoading } = useQuery({
     queryKey: ['policyItems'],
     queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/hotel-policy`,
+      const response = await axios.get(`${BASEURL}/partner/partner-hotel-policy`,
         {
           headers: {
             Accept: 'application/json',
@@ -101,7 +101,7 @@ const PropertyPolicy = () => {
   const handleDeleteRoom = async (policy) => {
     // console.log(policy)
     try {
-      const response = await axios.delete(`${BASEURL}/partner/hotel-policy/${policy?.id}`, {
+      const response = await axios.delete(`${BASEURL}/partner/partner-hotel-policy/${policy?.id}`, {
         headers: {
           Authorization: "Bearer " + localStorage.getItem("token")
         }

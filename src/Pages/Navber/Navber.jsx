@@ -1,11 +1,12 @@
 
 import { Link } from "react-router-dom";
-import logo from "../../assets/Logo/logo.png"
+import logo from "../../assets/Logo/logo.png";
 import { toast } from "react-toastify";
 import { useContext } from "react";
 import { useNavigate } from "react-router-dom/dist";
 import BASEURL from "../../../Constants";
 import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
 
 
 const Navber = () => {
@@ -32,6 +33,24 @@ const Navber = () => {
         console.log(res)
     }
 
+  // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
+  const { data: profileData = [], refetch, isLoading } = useQuery({
+    queryKey: ['profileData'],
+    queryFn: async () => {
+      const response = await axios.get(`${BASEURL}/partner/partner-profile`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      )
+      return response.data;
+    }
+  })
+//   console.log(profileData)
+
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
@@ -43,12 +62,7 @@ const Navber = () => {
                 </div>
                 <div className="">
                     <div className="dropdown dropdown-end">
-                        <label tabIndex={0} className="btn btn-ghost btn-circle">
-                            <div className="indicator">
-                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" /></svg>
-                                <span className="badge badge-sm indicator-item">8</span>
-                            </div>
-                        </label>
+                     
 
                         <button className="btn btn-ghost btn-circle">
                             <div className="indicator">
@@ -60,8 +74,12 @@ const Navber = () => {
                     <div className="dropdown dropdown-end">
                         <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                             <div className="w-10 rounded-full">
-                                <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
-                            </div>
+                                {isLoading ? <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" /> : <> {
+                                    profileData?.profile[0] ?  <img src={profileData?.profile[0].image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
+                                }</> }
+                               
+
+                              </div>
                         </label>
                         <ul tabIndex={0} className="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
                             <li>

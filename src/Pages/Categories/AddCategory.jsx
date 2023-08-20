@@ -35,14 +35,14 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
         const smokPolicy = form.smok_policy.value;
         const language = form.language.value;
         const basePrice = form.base_price.value;
-        const offerPrice = form.offer_price.value;
+        // const offerPrice = form.offer_price.value;
         const aduls = form.aduls.value;
         const children = form.children.value;
 
         const roomData = {
             title,
             hide: titleHiden,
-            showTitle: titleHiden,
+            // showTitle: titleHiden,
             order: orderBy,
             hotel_id: hotelId,
             room_category_id: sendCategory.id,
@@ -54,7 +54,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             adult: aduls,
             child: children,
             price: basePrice,
-            discount: offerPrice,
+            // discount: offerPrice,
             available: avaibleRooms,
             facilities: selectedFacilities
         }
@@ -86,7 +86,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                 ...roomData,
                 images: base64DataArray,
             };
-            const response = await axios.post(`${BASEURL}/partner/room-details`, roomDataWithImages,
+            const response = await axios.post(`${BASEURL}/partner/partner-room-details`, roomDataWithImages,
                 {
                     headers: {
                         Authorization: "Bearer " + localStorage.getItem("token")
@@ -128,6 +128,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
     return (
         <div className="mb-16 p-5">
             <form onSubmit={handleAddToNewRoom}>
+                <h2 className="font-bold text-blue-400 text-lg"><span className="text-black font-semibold">Room type: </span>{sendCategory.name}</h2>
                 <div className=" w-full bg-white shadow-md  rounded-xl my-4">
                     <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
                     <div className="grid grid-cols-2 px-5 pb-7">
@@ -157,12 +158,12 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                         <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
-                                <div className="form-control w-full">
+                                {/* <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Room Category</span>
                                     </label>
                                     <input value={sendCategory.name} readOnly name="category" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div>
+                                </div> */}
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>
@@ -238,12 +239,12 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                                     </label>
                                     <input name="base_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
-                                <div className="form-control w-full">
+                                {/* <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Offer Price</span>
                                     </label>
                                     <input name="offer_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div>
+                                </div> */}
                             </div>
                             <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
                                 <div className="form-control w-full">

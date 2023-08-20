@@ -10,6 +10,7 @@ import { toast } from "react-hot-toast";
 import { useQuery } from "@tanstack/react-query";
 import axios from 'axios';
 import BASEURL from "../../../Constants";
+import Loader from "../Shared/Loader/Loader";
 const Profile = () => {
   const [update, setUpdate] = useState(true)
   const hendleEdit = () => {
@@ -51,10 +52,13 @@ const Profile = () => {
       throw new Error(error.response.data.message);
     }
   }
-
+  if (isLoading) {
+    return <Loader></Loader>
+  }
   // console.log(profileData.profile[0])
   return (
-    <div className="">
+    <>
+   <div className="">
       <div className="bg-white rounded-xl mt-3">
         <div className="profile_cover_img relative" style={{
           backgroundImage: `url(${cover})`,
@@ -70,7 +74,7 @@ const Profile = () => {
             <div className="avatar-group -space-x-6 ">
               <div className="avatar shadow">
                 <div className="w-36">
-                  <img className="bg-white" src={profileData.profile[0].image} alt="profile-img" />
+                 {profileData.profile[0] ?  <img className="bg-white" src={profileData.profile[0].image} alt="profile-img" /> : null}
                 </div>
               </div>
             </div>
@@ -82,7 +86,7 @@ const Profile = () => {
             <div className="md:col-span-4">
               <h2 className="text-xl font-bold ">{profileData.name}</h2>
               <p className="font-semibold">{profileData.role}</p>
-              <span className="text-sm text-gray-500">{profileData.profile[0].address}</span>
+              { profileData.profile[0] ? <span className="text-sm text-gray-500">{profileData.profile[0].address}</span> : null}
               <span className="w-full  flex items-center gap-5 mt-2">
 
 
@@ -117,6 +121,7 @@ const Profile = () => {
           ></ProfileDataForm>
       }
     </div>
+    </>
   )
 }
 export default Profile; 

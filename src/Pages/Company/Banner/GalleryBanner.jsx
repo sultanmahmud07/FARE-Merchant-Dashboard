@@ -50,7 +50,7 @@ const GalleryBanner = () => {
                 images: base64DataArray
             }
             // console.log(bannerData)
-            const response = await axios.post(`${BASEURL}/partner/hotel-image`, bannerData,
+            const response = await axios.post(`${BASEURL}/partner/partner-hotel-image`, bannerData,
                 {
                     headers: {
                         Authorization: "Bearer " + localStorage.getItem("token")
@@ -92,7 +92,7 @@ const GalleryBanner = () => {
     const { data: bannerData = [], refetch, isLoading } = useQuery({
         queryKey: ['bannerData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/hotel-image`,
+            const response = await axios.get(`${BASEURL}/partner/partner-hotel-image`,
                 {
                     headers: {
                         Accept: 'application/json',

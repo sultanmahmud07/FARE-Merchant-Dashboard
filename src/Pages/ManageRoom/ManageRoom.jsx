@@ -10,7 +10,8 @@ import BASEURL from '../../../Constants';
 const ManageRoom = ({ roomInfo, categoryData }) => {
     const [deleteingRoom, setDeleteingRoom] = useState(null);
     const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
-
+// console.log(categoryData)
+// console.log(roomInfo)
     const handleAddToNewRoom = (event) => {
         event.preventDefault()
     }
@@ -18,7 +19,7 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
 //  <<<<<  This is Room Data Delete function >>>>>>>>>>>>>>>>>>
     const handleDeleteRoom = async (roomInfo) => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/room-details/${roomInfo?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, {
                 headers: {
                     Authorization: "Bearer " + localStorage.getItem("token")
                 }

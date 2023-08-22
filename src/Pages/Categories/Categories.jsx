@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { IoIosAddCircleOutline } from 'react-icons/io';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { GiHouseKeys } from 'react-icons/gi';
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
 import Menu from "./Manu";
@@ -109,18 +110,18 @@ const Categories = () => {
     }
 
     return (
-        <div>
-            <h1 className="my-3 text-gray-600 font-bold text-2xl">Create Your Hotel Categories</h1>
+        <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">
+            <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage your property rooms!</span> <span className="text-blue-400"><GiHouseKeys/></span></h1>
                 <div className="flex gap-3 items-center   border_radian ">
                     {
                         categoryData &&
-                        <div onClick={hendleCategory} className="flex items-center gap-3 mt-2 category_title_container">
+                        <div onClick={hendleCategory} className="flex items-center gap-3 category_title_container">
                             {
                                 categoryData.map((category, i) => {
                                     return (
                                         <div key={i} className="flex items-center gap-1">
-                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>
+                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-4 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>
                                                 {/* <span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span> */}
                                                 {category.name}
                                             </h3>
@@ -165,7 +166,7 @@ const Categories = () => {
                                 />
                             </div>
                             :
-                            <p className="text-gray-400 font-bold text-2xl text-center py-8">Select Category</p>
+                            <p className="text-gray-300 font-bold text-3xl text-center lg:py-40 lg:pb-52 py-8">Please select a category!</p>
                     }
 
 

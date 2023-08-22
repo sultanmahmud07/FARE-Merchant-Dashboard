@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 
-const ImageChangeBox = () => {
-  const [selectedImages, setSelectedImages] = useState([]);
+const ImageChangeBox = ({selectedImages, setSelectedImages}) => {
+  // const [selectedImages, setSelectedImages] = useState([]);
   const [imageURLs, setImageURLs] = useState([]);
 
   useEffect(() => {
@@ -55,8 +55,8 @@ const ImageChangeBox = () => {
 // console.log(selectedImages)
   return (
     <div>
-      <h2 className="font-semibold my-4">Select multiple pictures for your room</h2>
-      {/* <div className="bg-white p-4 rounded-lg shadow-lg">
+      <h2 className="font-semibold my-4">Upload new multiple pictures for your room</h2>
+      <div className="bg-white p-4 rounded-lg shadow-lg">
         <div className="flex flex-wrap">
           {selectedImages.map((image, index) => (
             <div
@@ -117,7 +117,7 @@ const ImageChangeBox = () => {
             </label>
           </div>
         </div>
-      </div> */}
+      </div>
     </div>
   );
 };

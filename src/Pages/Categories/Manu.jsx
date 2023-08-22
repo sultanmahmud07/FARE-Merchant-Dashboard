@@ -8,7 +8,7 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 import { useQuery } from '@tanstack/react-query';
 
-const Menu = ({  sendCategory }) => {
+const Menu = ({ sendCategory }) => {
   // const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
   const [activeMenu, setActiveMenu] = useState();
   const [addHotel, setAddHotel] = useState(false);
@@ -17,15 +17,43 @@ const Menu = ({  sendCategory }) => {
   const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
   const categoryId = sendCategory.id
-  // console.log(categoryId)
+
 
 
   useEffect(() => {
     fetchFacilitiesData();
-    // setHotelDataloading(true)
-    ModifyCatergoryDataFetch();
+    ModifyCatergoryDataFetch(categoryId);
   }, [categoryId]);
 
+  //===========================================================
+  // <<<< Category Data Recived dependent on category id >>>>
+  //============================================================
+  const ModifyCatergoryDataFetch = async (categoryId) => {
+    try {
+      setHotelDataloading(true)
+      const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      )
+      setHotelData(response?.data?.data)
+      // default 1st room selected >>>>>>>>>
+      setActiveMenu(response?.data?.data?.room_details[0]?.title)
+      setHotelDataloading(false)
+      return response.data;
+    }
+    catch (error) {
+      console.log(error.response.data)
+      throw new Error(error.response.data.message);
+    }
+  }
+  //===========================================================
+  //        <<<< Room facilities data fatching here >>>>
+  //============================================================
   const fetchFacilitiesData = async () => {
     try {
       const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
@@ -53,60 +81,18 @@ const Menu = ({  sendCategory }) => {
   };
 
 
-  // <<<<<<<<< Category Data Recived >>>>>>>>>>
-  const ModifyCatergoryDataFetch = async () => {
-    try {
-      setHotelDataloading(true)
-      const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
-        {
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
-          }
-        }
-      )
-      // setHotelDataloading(true)
-      setHotelData(response?.data?.data)
-      setHotelDataloading(false)
-
-      // console.log(response.data)
 
 
-      return response.data;
-    }
-    catch (error) {
-      console.log(error.response.data)
-      throw new Error(error.response.data.message);
-    }
-  }
 
-  
- // <<<<<<<<< Category Data Recived >>>>>>>>>>
-//  const { data: hotelData = [], refetch, isLoading } = useQuery({
-//   queryKey: ['hotelData'],
-//   queryFn: async () => {
-//       const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
-//           {
-//               headers: {
-//                   Accept: 'application/json',
-//                   'Content-Type': 'application/json',
-//                   Authorization: "Bearer " + localStorage.getItem("token")
-//               }
-//           }
-//       )
-//       return response.data;
-//   }
-// })
 
-  // console.log(hotelData.data)
 
-  if(hotelDataloading) {
+
+  if (hotelDataloading) {
     return <Loader></Loader>
   }
   return (
     <div className="">
-      <div className="bg-[#EDF2F9] pt-1">
+      <div className="bg-[#F9FAFD] pt-1">
         <ul className="flex items-center">
           {
             hotelData?.room_details && <>
@@ -149,14 +135,23 @@ const Menu = ({  sendCategory }) => {
           hotelData?.room_details ?
 
             <div className={`p-5 bg-white ${addHotel ? 'hidden' : 'block'}`}>
-              {hotelData?.room_details?.map((menuItem) =>
-                activeMenu === menuItem.title ? (
-                  <div key={menuItem.title}>
-                    <div className="ffff">
-                      <ManageRoom  categoryData={hotelData} roomInfo={menuItem}></ManageRoom>
+              {hotelData?.room_details?.map((menuItem) =>{
+                return(
+                  activeMenu === menuItem.title ? (
+                    <div key={menuItem.title}>
+                      <div className="ffff">
+                        <ManageRoom
+                          ModifyCatergoryDataFetch={ModifyCatergoryDataFetch}
+                          sendCategory={sendCategory}
+                          categoryData={hotelData}
+                          roomInfo={menuItem}
+                        ></ManageRoom>
+                      </div>
                     </div>
-                  </div>
-                ) : null
+                  ) : null
+                )
+              }
+               
                 // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>Select Your Room</p>
               )}
             </div>
@@ -164,7 +159,7 @@ const Menu = ({  sendCategory }) => {
             <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }
         {addHotel && facilitiesData ? (
-          <AddCategory  sendCategory={sendCategory} facilitiesData={facilitiesData} />
+          <AddCategory ModifyCatergoryDataFetch={ModifyCatergoryDataFetch} sendCategory={sendCategory} facilitiesData={facilitiesData} />
         ) : null
           // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }

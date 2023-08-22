@@ -3,48 +3,49 @@ import axios from 'axios';
 import BASEURL from "../../../../Constants";
 import { useEffect } from "react";
 
-const ManageFacilites = ({ room_facility }) => {
+const ManageFacilites = ({setChangeFacilities, room_facility, facilitiesData }) => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
-    const [facilitiesData, setFacilitiesData] = useState(null);
+    // const [facilitiesData, setFacilitiesData] = useState(null);
 
 
     //=====================================================
     //        Global FacilitiesDAta Fetch api here 
     //======================================================
-    useEffect(() => {
-        fetchFacilitiesData();
-    }, []);
-    const fetchFacilitiesData = async () => {
-        try {
-            const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    Authorization: 'Bearer ' + localStorage.getItem('token'),
-                },
-            });
-            setFacilitiesData(response.data);
-        } catch (error) {
-            throw new Error(error.response.data.message);
-        }
-    };
+    // useEffect(() => {
+    //     fetchFacilitiesData();
+    // }, []);
+    // const fetchFacilitiesData = async () => {
+    //     try {
+    //         const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
+    //             headers: {
+    //                 Accept: 'application/json',
+    //                 'Content-Type': 'application/json',
+    //                 Authorization: 'Bearer ' + localStorage.getItem('token'),
+    //             },
+    //         });
+    //         setFacilitiesData(response.data);
+    //     } catch (error) {
+    //         throw new Error(error.response.data.message);
+    //     }
+    // };
 
     //=====================================================
     //       This code for selected new facilities   
     //======================================================
     const handleFacilityAdd = (item) => {
-        const { id, facility_id } = item;
-        const isItemAlreadySelected = selectedFacilities.some(
-            (facility) =>
-                facility.facility_item_id === id && facility.facility_id === facility_id
-        );
-        if (!isItemAlreadySelected) {
-            const newSelectedFacilities = [
-                ...selectedFacilities,
-                { facility_item_id: id, facility_id },
-            ];
-            setSelectedFacilities(newSelectedFacilities);
-        }
+        setChangeFacilities(true)
+        // const { id, facility_id } = item;
+        // const isItemAlreadySelected = selectedFacilities.some(
+        //     (facility) =>
+        //         facility.facility_item_id === id && facility.facility_id === facility_id
+        // );
+        // if (!isItemAlreadySelected) {
+        //     const newSelectedFacilities = [
+        //         ...selectedFacilities,
+        //         { facility_item_id: id, facility_id },
+        //     ];
+        //     setSelectedFacilities(newSelectedFacilities);
+        // }
 
     };
 

@@ -3,20 +3,32 @@ import ImageChangeBox from './ImageChangeBox/ImageChangeBox'
 import ManageFacilites from './ManageFacilites/ManageFacilites'
 import { useState } from 'react';
 import { toast } from 'react-hot-toast';
+import { MdDeleteSweep } from 'react-icons/md';
 import axios from 'axios';
 import ConfirmationModal from '../Shared/ConfirmationModal/ConfirmationModal';
 import BASEURL from '../../../Constants';
+import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected';
+import { useEffect } from 'react';
 
-const ManageRoom = ({ roomInfo, categoryData }) => {
+const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
     const [deleteingRoom, setDeleteingRoom] = useState(null);
+    const [changeFacilities, setChangeFacilities] = useState(false);
+    const [facilitiesData, setFacilitiesData] = useState(null);
+    const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [updateFacilities, setUpdateFacilities] = useState([]);
+    const [titleHiden, setTitleHiden] = useState(1);
+    const [selectedImages, setSelectedImages] = useState([]);
+    const hotelId = localStorage.getItem("hotelId")
     const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
-// console.log(categoryData)
-// console.log(roomInfo)
-    const handleAddToNewRoom = (event) => {
-        event.preventDefault()
-    }
+    // console.log(categoryData)
+    // console.log(roomInfo)
 
-//  <<<<<  This is Room Data Delete function >>>>>>>>>>>>>>>>>>
+    useEffect(() => {
+        fetchFacilitiesData()
+    }, [])
+    //==============================================================
+    //   <<<<<<<<  This is Room Data Delete function >>>>>>>>>>>
+    //==============================================================
     const handleDeleteRoom = async (roomInfo) => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, {
@@ -24,10 +36,10 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
                     Authorization: "Bearer " + localStorage.getItem("token")
                 }
             });
-
             toast.success(`${response.data.msg}`)
             console.log(response.data);
             setDeleteingRoom(null)
+            ModifyCatergoryDataFetch(sendCategory.id)
             return response.data;
         } catch (error) {
             console.log(error);
@@ -35,11 +47,75 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
             throw new Error(error?.response?.data?.message);
         }
     }
-    
-//  <<<<<  This is Modull Close function >>>>>>>>>>>>>>>>>>
+    //===========================================================
+    //        <<<< Room facilities data fatching here >>>>
+    //============================================================
+    const fetchFacilitiesData = async () => {
+        try {
+            const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: 'Bearer ' + localStorage.getItem('token'),
+                },
+            });
+            setFacilitiesData(response.data);
+        } catch (error) {
+            console.log(error.response.data);
+            throw new Error(error.response.data.message);
+        }
+    };
+    //<<<<<  This is confirm Modull Close function >>>>>
     const cencelModal = () => {
         setDeleteingRoom(null)
     };
+    //<<<<<  This is code for title show/hide >>>>>
+    const handleTitleHidden = () => {
+        if (titleHiden === 1) {
+            setTitleHiden(0)
+        }
+        else {
+            setTitleHiden(1)
+        }
+        console.log(titleHiden)
+    }
+    //==============================================================
+    //   <<<<<<<<  This code for Update room function >>>>>>>>>>>
+    //==============================================================
+    const handleRoomUpdated = async (event) => {
+        event.preventDefault()
+        const form = event.target;
+        const title = form.title.value;
+        const avaibleRooms = form.avaible_rooms.value;
+        const size = form.size.value;
+        const foods = form.foods.value;
+        const smokPolicy = form.smok_policy.value;
+        const language = form.language.value;
+        const basePrice = form.base_price.value;
+        // const offerPrice = form.offer_price.value;
+        const aduls = form.aduls.value;
+        const children = form.children.value;
+
+        const roomData = {
+            title,
+            hide: titleHiden,
+            // showTitle: titleHiden,
+            hotel_id: hotelId,
+            room_category_id: sendCategory.id,
+            size,
+            food_package: foods,
+            smoking: smokPolicy,
+            language: language,
+            parking: 1,
+            adult: aduls,
+            child: children,
+            price: basePrice,
+            // discount: offerPrice,
+            available: avaibleRooms,
+            facilities: selectedFacilities
+        }
+        console.log("Update Data :", roomData)
+    }
 
 
     // console.log(roomInfo)
@@ -49,18 +125,25 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
     return (
         <div>
             <div className="mb-16 p">
-                <form>
-                    <div className='flex justify-end'>
+                <form onSubmit={handleRoomUpdated}>
+                    <div className='flex justify-between items-center'>
+                        <h2 className="font-bold text-blue-400 text-lg"><span className="text-black font-semibold">Room type: </span>{categoryData.name}</h2>
                         {/* <button onClick={handleDeleteRoom} type='button' className='btn btn-xs btn-error btn-outline'>Remove Room</button> */}
-                        <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='btn btn-xs btn-error btn-outline'>Remove Room</label>
+                        <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='text-3xl text-blue-400 hover:text-red-500 cursor-pointer'><MdDeleteSweep /></label>
                     </div>
                     <div className=" w-full bg-white shadow rounded-xl my-4">
                         <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
                         <div className="px-5 pb-5">
                             <label className="label font-bold justify-start items-center gap-6">
                                 <span className="label-text">Hotel Title</span>
+                                <div className="form-control h-5">
+                                    <label className="label cursor-pointer gap-2 h-5">
+                                        <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
+                                        <input checked={titleHiden === 1} type="checkbox" className="checkbox  checkbox-xs" />
+                                    </label>
+                                </div>
                             </label>
-                            <input name="title" value={title} type="text" placeholder="Enter room title name" className="input input-sm   input-bordered  p-2 w-full h-full " />
+                            <input name="title" defaultValue={title} type="text" placeholder="Enter room title name" className="input input-sm   input-bordered  p-2 w-full h-full " />
                         </div>
                     </div>
                     <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5">
@@ -70,21 +153,15 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
                                     <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text">Room type</span>
-                                        </label>
-                                        <input type="text" value={categoryData.name} readOnly placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                    </div>
-                                    <div className="form-control w-full">
-                                        <label className="label">
                                             <span className="label-text">Room size (Optional)</span>
                                         </label>
-                                        <input type="text" value={size} placeholder="Square feet" className="input input-sm   input-bordered w-full" />
+                                        <input name="size" defaultValue={size} type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text"> Foods</span>
                                         </label>
-                                        <select className="select font-normal w-full select-sm input-bordered max-w-xs">
+                                        <select name="foods" defaultValue={food_package} className="select font-normal w-full select-sm input-bordered max-w-xs">
                                             <option>Breakfast Included</option>
                                             <option>Dinner Included</option>
 
@@ -94,7 +171,7 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
                                         <label className="label">
                                             <span className="label-text">Smoking policy</span>
                                         </label>
-                                        <select className="select font-normal w-full select-sm input-bordered max-w-xs">
+                                        <select name="smok_policy" defaultValue={smoking} className="select font-normal w-full select-sm input-bordered max-w-xs">
                                             <option>Non-Smoking Room</option>
                                             <option>Allow-Smoking Room</option>
 
@@ -105,7 +182,7 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
                                             <span className="label-text">Languages Spken</span>
 
                                         </label>
-                                        <select className="select font-normal w-full select-sm input-bordered max-w-xs">
+                                        <select name="language" defaultValue={language} className="select font-normal w-full select-sm input-bordered max-w-xs">
                                             <option>Bangla</option>
                                             <option>English</option>
                                             <option>Urdu</option>
@@ -114,67 +191,68 @@ const ManageRoom = ({ roomInfo, categoryData }) => {
                                         </select>
                                         <span className="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
                                     </div>
-                                    <div className="form-control  w-full">
+                                    <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text">Parking</span>
+                                            <span className="label-text">Available Room</span>
                                         </label>
-                                        <select className="select font-normal w-full select-sm input-bordered max-w-xs">
-                                            <option>Yes</option>
-                                            <option>No</option>
-
-                                        </select>
-                                        <span className="label-text text-xs font-normal text-gray-500">(Is parking available to guests?)</span>
+                                        <input name="avaible_rooms" defaultValue={available} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
-                                    <div className="form-control  w-full">
+
+                                    <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text">Extra bed</span>
+                                            <span className="label-text">Base price per night</span>
                                         </label>
-                                        <select className="select font-normal w-full select-sm input-bordered max-w-xs">
-                                            <option selected>Yes</option>
-                                            <option>No</option>
-
-                                        </select>
-                                        <span className="label-text text-xs font-normal text-gray-500">(Can you provide extras beds?)</span>
+                                        <input name="base_price" defaultValue={price} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
+                                </div>
+                                <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Aduls</span>
                                         </label>
-                                        <input type="text" value={adult} placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input name="aduls" defaultValue={adult} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Children</span>
                                         </label>
-                                        <input type="text" value={child} placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                    </div>
-                                    <div className="form-control w-full">
-                                        <label className="label">
-                                            <span className="label-text">Base price per night</span>
-                                        </label>
-                                        <input type="text" value={price} placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                    </div>
-                                    <div className="form-control w-full">
-                                        <label className="label">
-                                            <span className="label-text">Offer Price</span>
-                                        </label>
-                                        <input type="text" value={discount} placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                        <input name="children" defaultValue={child} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                 </div>
                                 {/* upload image input fild */}
-                                <div className="grid grid-cols-3 gap-3 mt-3">
-                                    {
-                                        room_image?.map(images => <img src={images.image} alt="" />)
-                                    }
+                                <div className="ll">
+                                    <h2 className="font-semibold my-4">Previous images</h2>
+                                    <div className="grid grid-cols-3 gap-3 mt-3">
+                                        {
+                                            room_image?.map(images => <img src={images.image} alt="" />)
+                                        }
 
+                                    </div>
                                 </div>
-                                <ImageChangeBox images={images}></ImageChangeBox>
+                                <ImageChangeBox
+                                    selectedImages={selectedImages}
+                                    setSelectedImages={setSelectedImages}
+                                ></ImageChangeBox>
                             </div>
                             <div className="  w-full flex justify-center items-center left-0">
-                                <input onSubmit={handleAddToNewRoom} className="w-11/12  create_room_btn font-bold " type="submit" value="Modify  Room"></input>
+                                <input className="w-11/12  create_room_btn font-bold " type="submit" value="Update Now"></input>
                             </div>
                         </div>
-                        <ManageFacilites room_facility={room_facility}></ManageFacilites>
+                        {
+                            changeFacilities ?
+                                <NewFacilitiesSelected
+                                    setChangeFacilities={setChangeFacilities}
+                                    selectedFacilities={selectedFacilities}
+                                    setSelectedFacilities={setSelectedFacilities}
+                                    facilitiesData={facilitiesData}
+                                ></NewFacilitiesSelected>
+                                :
+                                <ManageFacilites
+                                    setChangeFacilities={setChangeFacilities}
+                                    room_facility={room_facility}
+                                    facilitiesData={facilitiesData}
+                                ></ManageFacilites>
+                        }
                     </div>
                 </form>
             </div>

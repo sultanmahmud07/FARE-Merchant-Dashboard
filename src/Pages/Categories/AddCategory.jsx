@@ -8,7 +8,7 @@ import BASEURL from "../../../Constants";
 import { toast } from "react-hot-toast";
 import Loader from "../Shared/Loader/Loader";
 
-const AddCategory = ({ facilitiesData, sendCategory }) => {
+const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [titleHiden, setTitleHiden] = useState(1);
     const [selectedImages, setSelectedImages] = useState([]);
@@ -80,6 +80,8 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
     //<<<<<<<, New room create function here >>>>>>>>>>>>
     const handleCreateNowRoom = async (roomData, base64DataArray) => {
         setIsLoading(true)
+        console.log(sendCategory.id)
+        
         try {
             // Use the base64DataArray directly in your roomData
             const roomDataWithImages = {
@@ -94,6 +96,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                 }
             )
             // refetch()
+            ModifyCatergoryDataFetch(sendCategory.id)
             Swal.fire(
                 'Good job!',
                 `${response.data.msg}`,
@@ -119,6 +122,7 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
             setIsLoading(false)
             throw new Error(error.response.data);
         }
+        
     }
 
     // console.log(imagesData)
@@ -158,12 +162,6 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                         <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
-                                {/* <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Room Category</span>
-                                    </label>
-                                    <input value={sendCategory.name} readOnly name="category" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div> */}
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>
@@ -204,28 +202,6 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                                     </select>
                                     <span className="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
                                 </div>
-                                {/* <div className="form-control  w-full">
-                                    <label className="label">
-                                        <span className="label-text">Parking</span>
-                                    </label>
-                                    <select className="select font-normal w-full select-sm input-bordered max-w-xs">
-                                        <option>Yes</option>
-                                        <option>No</option>
-
-                                    </select>
-                                    <span className="label-text text-xs font-normal text-gray-500">(Is parking available to guests?)</span>
-                                </div> */}
-                                {/* <div className="form-control  w-full">
-                                    <label className="label">
-                                        <span className="label-text">Extra bed</span>
-                                    </label>
-                                    <select className="select font-normal w-full select-sm input-bordered max-w-xs">
-                                        <option>Yes</option>
-                                        <option>No</option>
-
-                                    </select>
-                                    <span className="label-text text-xs font-normal text-gray-500">(Can you provide extras beds?)</span>
-                                </div> */}
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Available Room</span>
@@ -239,12 +215,6 @@ const AddCategory = ({ facilitiesData, sendCategory }) => {
                                     </label>
                                     <input name="base_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
-                                {/* <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Offer Price</span>
-                                    </label>
-                                    <input name="offer_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div> */}
                             </div>
                             <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
                                 <div className="form-control w-full">

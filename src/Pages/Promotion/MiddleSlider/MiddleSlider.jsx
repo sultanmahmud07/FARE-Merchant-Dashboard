@@ -43,7 +43,7 @@ const MiddleSlider = () => {
 
         const sliderData = {
             hotel_id: hotelId,
-            side_no: "2",
+            side: "2",
             order: "1",
             status: "1",
             title: title,

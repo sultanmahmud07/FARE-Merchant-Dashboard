@@ -11,17 +11,30 @@ import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected
 import { useEffect } from 'react';
 
 const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
+    const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
+    const [selectedImages, setSelectedImages] = useState([]);
     const [deleteingRoom, setDeleteingRoom] = useState(null);
     const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
+    const [titleHiden, setTitleHiden] = useState(1);
+    const [oldFacilities, setOldFacilities] = useState([...room_facility]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [updateFacilities, setUpdateFacilities] = useState([]);
-    const [titleHiden, setTitleHiden] = useState(1);
-    const [selectedImages, setSelectedImages] = useState([]);
     const hotelId = localStorage.getItem("hotelId")
-    const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
-    // console.log(categoryData)
-    // console.log(roomInfo)
+    // console.log("oldFacility:", oldFacilities)
+    // console.log("NewFacilities:", selectedFacilities)
+
+
+  // When newFacilities array changes, update updateFacilities conditionally
+  useEffect(() => {
+    if (selectedFacilities.length > 0) {
+      setUpdateFacilities(selectedFacilities);
+    } else {
+      setUpdateFacilities(oldFacilities);
+    }
+  }, [selectedFacilities, oldFacilities]);
+
+  console.log("UpdateFacilities:", updateFacilities)
 
     useEffect(() => {
         fetchFacilitiesData()
@@ -69,7 +82,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     const cencelModal = () => {
         setDeleteingRoom(null)
     };
-    //<<<<<  This is code for title show/hide >>>>>
+    //<<<<<  This code for title show/hide >>>>>
     const handleTitleHidden = () => {
         if (titleHiden === 1) {
             setTitleHiden(0)
@@ -112,13 +125,13 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             price: basePrice,
             // discount: offerPrice,
             available: avaibleRooms,
-            facilities: selectedFacilities
+            facilities: updateFacilities
         }
         console.log("Update Data :", roomData)
     }
 
 
-    // console.log(roomInfo)
+ 
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }

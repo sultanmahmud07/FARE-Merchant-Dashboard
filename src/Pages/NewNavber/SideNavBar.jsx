@@ -12,7 +12,8 @@ import { FaUsers } from 'react-icons/fa';
 import { FaSlideshare } from 'react-icons/fa';
 import { MdManageAccounts } from 'react-icons/md';
 import { RiCustomerServiceFill } from 'react-icons/ri';
-
+import { ImBlog } from 'react-icons/im';
+import { FaFileInvoiceDollar } from 'react-icons/fa';
 const SideNavBar = () => {
     const [searchTerm, setSearchTerm] = useState("")
 
@@ -27,7 +28,8 @@ const SideNavBar = () => {
     const pertner = <FaSlideshare />
     const account = <MdManageAccounts />
     const support = <RiCustomerServiceFill />
-
+    const blog = <ImBlog />
+    const coupon = <FaFileInvoiceDollar />
 
     const [menus] = useState([
         {
@@ -62,7 +64,7 @@ const SideNavBar = () => {
             icon: promotion,
         },
         {
-            name: 'User',
+            name: 'Our Client',
             path: '/user',
             icon: user,
         },
@@ -70,6 +72,18 @@ const SideNavBar = () => {
             name: 'Pertnership',
             path: '/pertner',
             icon: pertner,
+        },
+        {
+            name: 'Coupon',
+            path: '/coupon',
+            icon: coupon,
+
+        },
+        {
+            name: 'Blogs',
+            path: '/blog',
+            icon: blog,
+
         },
         {
             name: 'My Account',

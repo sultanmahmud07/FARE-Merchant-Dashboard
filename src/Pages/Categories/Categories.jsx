@@ -116,7 +116,7 @@ const Categories = () => {
                 <div className="flex gap-3 items-center   border_radian ">
                     {
                         categoryData &&
-                        <div onClick={hendleCategory} className="flex items-center gap-3 category_title_container">
+                        <div onClick={hendleCategory} className="flex items-center gap-3  category_title_container">
                             {
                                 categoryData.map((category, i) => {
                                     return (

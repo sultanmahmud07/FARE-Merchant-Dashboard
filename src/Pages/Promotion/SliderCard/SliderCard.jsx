@@ -6,7 +6,7 @@ import { toast } from 'react-hot-toast';
 import axios from 'axios';
 import BASEURL from '../../../../Constants';
 
-const SliderCard = ({refetch, sliderInfo }) => {
+const SliderCard = ({ refetch, sliderInfo }) => {
     const { hotel_id, id, title, link, image, description } = sliderInfo;
     const [editImgActive, setEditImgActive] = useState(false);
     const [selectedImage, setSelectedImage] = useState(null);
@@ -21,17 +21,50 @@ const SliderCard = ({refetch, sliderInfo }) => {
         setSelectedImage(file);
         setPreviewImage(URL.createObjectURL(file));
     };
-
-    const handleUpdateSlider = (event) => {
-        event.preventDefault()
-        const form = event.target;
-        setEditImgActive(false)
-    }
     const cencelModal = () => {
         setDeleteingSlider(null)
-      };
+    };
+    //============================================================
+    // <<<<<<<<< Promotion slider Updated function here >>>>>>>>>>
+    // ===========================================================
+    const handleUpdateSlider = async (event) => {
+        setEditImgActive(false)
+        event.preventDefault()
+        const form = event.target;
+        const title = form.title.value;
+        const disc = form.disc.value;
+        const link = form.link.value;
+        const deleteInfo = {
+            title,
+            disc,
+            link
+        }
+        console.log("Delete Info:", deleteInfo)
+        // try {
+        //     const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${deleteInfo}`, {
+        //         headers: {
+        //             Authorization: "Bearer " + localStorage.getItem("token")
+        //         }
+        //     });
 
-      // <<<<<<<<< Left Slider Data Remove >>>>>>>>>>
+        //     toast.success(`${response.data.msg}`)
+        //     console.log(response.data);
+        //     setDeleteingSlider(null)
+        //     refetch()
+        //     return response.data;
+        // } catch (error) {
+        //     console.log(error);
+        //     toast.error(`${error?.response?.data?.message}`)
+        //     throw new Error(error?.response?.data?.message);
+        // }
+
+    
+    }
+ 
+
+    //============================================================
+    // <<<<<<<<< Promotion slider Delete function here >>>>>>>>>>
+    // ===========================================================
     const handleDeleteSlider = async (sliderInfo) => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, {
@@ -39,7 +72,7 @@ const SliderCard = ({refetch, sliderInfo }) => {
                     Authorization: "Bearer " + localStorage.getItem("token")
                 }
             });
-            
+
             toast.success(`${response.data.msg}`)
             console.log(response.data);
             setDeleteingSlider(null)
@@ -51,7 +84,7 @@ const SliderCard = ({refetch, sliderInfo }) => {
             // throw new Error(error?.response?.data?.message);
         }
         // console.log(sliderInfo)
-       
+
     }
 
 
@@ -121,26 +154,26 @@ const SliderCard = ({refetch, sliderInfo }) => {
                             <label className="label">
                                 <span className="label-text">Title</span>
                             </label>
-                            <input name="title" type="text" value={title} placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
+                            <input name="title" type="text" defaultValue={title} placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
                         </div>
                         <div className="grid grid-cols-2 gap-2 w-full">
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">discripttion</span>
                                 </label>
-                                <textarea name='disc' value={description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
+                                <textarea name='disc' defaultValue={description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
                             </div>
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">Link (optional)</span>
                                 </label>
-                                <textarea name='link' value={link} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provite Your Link"></textarea>
+                                <textarea name='link' defaultValue={link} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provite Your Link"></textarea>
                             </div>
                         </div>
                     </div>
                     <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
                         {/* <button onClick={() => handleDeleteSlider(id)} type='button' className='btn btn-outline btn-error w-full btn-sm'>Remove</button> */}
-                        <label onClick={() => setDeleteingSlider(sliderInfo)} htmlFor="confirmation-modal"  className='btn btn-outline btn-error w-full btn-sm'>Remove</label>
+                        <label onClick={() => setDeleteingSlider(sliderInfo)} htmlFor="confirmation-modal" className='btn btn-outline btn-error w-full btn-sm'>Remove</label>
                         <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
                     </div>
                 </div>

@@ -43,7 +43,7 @@ const LeftSlider = () => {
 
         const sliderData = {
             hotel_id: hotelId,
-            side_no: "1",
+            side: "1",
             order: "1",
             status: "1",
             title: title,

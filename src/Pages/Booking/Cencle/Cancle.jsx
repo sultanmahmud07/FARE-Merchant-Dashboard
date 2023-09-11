@@ -1,67 +1,49 @@
 import { Link } from "react-router-dom";
 import BookingCard from "../BookingCard/BookingCard";
+import axios from 'axios';
+import { useQuery } from '@tanstack/react-query';
+import BASEURL from "../../../../Constants";
+import Loader from "../../Shared/Loader/Loader";
 
 const Cancle = () => {
-    const allCencles = [
-        {
-            order_id: "#34567434",
-            price: 459,
-            title: "Single Room with Belconi",
-            room_img: "https://www.imghoteles.com/wp-content/uploads/sites/1709/nggallery/desktop-pics//2_lucero.jpg",
-            user_name: "Sultan Mahmud",
-            user_name: "sulan07@gmail.com",
-            phone_no: "01788910765",
-            date: "26-05-23",
-            check_in: "31-05-2023",
-            check_out: "05-06-2023",
-            status: "Cencle",
-
-        },
+        //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
+        const { data: bookings = [], refetch, isLoading } = useQuery({
+            queryKey: ['bookings'],
+            queryFn: async () => {
+                const response = await axios.get(`${BASEURL}/partner/partner-bookings`,
+                    {
+                        headers: {
+                            Accept: 'application/json',
+                            'Content-Type': 'application/json',
+                            Authorization: "Bearer " + localStorage.getItem("token")
+                        }
+                    }
+                )
+                return response?.data;
+            }
+        })
         
-        {
-            order_id: "#34567434",
-            price: 459,
-            title: "Single Room with Belconi",
-            room_img: "https://www.imghoteles.com/wp-content/uploads/sites/1709/nggallery/desktop-pics//2_lucero.jpg",
-            user_name: "Sultan Mahmud",
-            user_name: "sulan07@gmail.com",
-            phone_no: "01788910765",
-            date: "26-05-23",
-            check_in: "31-05-2023",
-            check_out: "05-06-2023",
-            status: "Cencle",
-
-        },
-        
-        {
-            order_id: "#34567434",
-            price: 459,
-            title: "Single Room with Belconi",
-            room_img: "https://www.imghoteles.com/wp-content/uploads/sites/1709/nggallery/desktop-pics//2_lucero.jpg",
-            user_name: "Sultan Mahmud",
-            user_name: "sulan07@gmail.com",
-            phone_no: "01788910765",
-            date: "26-05-23",
-            check_in: "31-05-2023",
-            check_out: "05-06-2023",
-            status: "Cencle",
-
-        },
-        
-    ]
+        if (isLoading) {
+            return <Loader></Loader>
+        }
+        console.log(bookings)
     return(
         <div>
-  <div className="grid grid-cols-1 gap-1 mt-4">
+        {bookings?.cancelBookings.length > 0
+            ?
+            <div className="grid grid-cols-1 gap-1 mt-4">
                 {
-                    allCencles.map((cencle, index) => <BookingCard
+                    bookings?.cancelBookings.map((pending, index) => <BookingCard
                         key={index}
                         index={index}
-                        bookingData={cencle}
+                        bookingData={pending}
                     ></BookingCard>)
                 }
             </div>
-            </div>
-        
+            :
+            <p className="text-gray-400 font-bold text-center pt-36 bg-white h-screen mt-1 shadow-md rounded-md text-xl">No Booking available!</p>
+        }
+    </div>
     )
 }
 export default Cancle;

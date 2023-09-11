@@ -43,7 +43,7 @@ const RightSlider = () => {
 
         const sliderData = {
             hotel_id: hotelId,
-            side_no: "3",
+            side: "3",
             order: "1",
             status: "1",
             title: title,

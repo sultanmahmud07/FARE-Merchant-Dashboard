@@ -1,0 +1,61 @@
+import React, { useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { FaHotel } from 'react-icons/fa';
+import { FaUserCheck } from 'react-icons/fa';
+import { MdAdd } from 'react-icons/md';
+import { BsListCheck } from 'react-icons/bs';
+import ShowBlogs from './ShowBlogs/ShowBlogs';
+import AddBlogs from './AddBlogs/AddBlogs';
+
+const Blogs = () => {
+  const [activeTab, setActiveTab] = useState(1);
+
+  const handleTabChange = (tabNumber) => {
+      setActiveTab(tabNumber);
+  };
+  
+  return (
+    <div className='bg-white rounded-md shadow-md'>
+            <div className="p-5">
+                <div className='flex flex-row-reverse items-center justify-between gap-5 border-b pb-2'>
+                    <div className="w-60 text-sm">
+                        <div className="flex ">
+                            <button
+                                className={`w-1/2 flex items-center justify-center text-gray-600 font-semibold  ${activeTab === 1 ? 'athor_items_active bg-white' : 'bg-white'
+                                    }`}
+                                onClick={() => handleTabChange(1)}
+                            >
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl'><BsListCheck /></span>Blogs list</h2>
+
+                            </button>
+                            <button
+                                className={`w-1/2 flex items-center justify-center text-gray-600 font-semibold ${activeTab === 2 ? 'athor_items_active bg-white' : 'bg-white'
+                                    }`}
+                                onClick={() => handleTabChange(2)}
+                            >
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl '><MdAdd /></span> Add Blog</h2>
+                            </button>
+                        </div>
+                    </div>
+                    <h2 className='text-2xl font-semibold text-gray-600  capitalize flex items-center gap-2'><FaHotel /> <span>Manage Blogs</span></h2>
+                </div>
+
+                <div className="bg-white">
+                    {activeTab === 1 &&
+                        <div>
+                         <ShowBlogs></ShowBlogs>
+                        </div>
+                    }
+                    {activeTab === 2 &&
+                        <div>
+                         <AddBlogs></AddBlogs>
+                        </div>
+                    }
+                </div>
+            </div>
+
+    </div>
+  )
+}
+
+export default Blogs

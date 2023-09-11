@@ -2,27 +2,38 @@
 import { Link, Outlet } from "react-router-dom";
 import Navber from "../../Pages/Navber/Navber";
 import SideNavBar from "../../Pages/NewNavber/SideNavBar";
-import { useState } from "react";
+import { useContext, useState } from "react";
+import { AuthContext } from "../../context/AuthProvider";
 const BookingLayout = () => {
-    const [activeMenu, setActiveMenu] = useState('Pending');
+    const [activeMenu, setActiveMenu] = useState('Recent');
+    const {searchValue, setSearchValue} = useContext(AuthContext)
     const bookingData = [
+        {
+            title: 'Recent',
+            route: ""
+        },
         {
             title: 'Pending',
             route: "/pending"
+        },
+        {
+            title: 'Paid',
+            route: "/paid"
         },
         {
             title: 'Complete',
             route: "/complete"
         },
         {
-            title: 'Cencle',
-            route: "/cencle"
+            title: 'Cancel',
+            route: "/cancel"
         },
         {
             title: 'All',
             route: "/all"
         },
     ];
+
     const handleMenuClick = (name) => {
         setActiveMenu(name);
     };
@@ -35,18 +46,18 @@ const BookingLayout = () => {
                     <SideNavBar></SideNavBar>
                 </div>
                 <div className="dash_b_right_bg" > 
-                    <div className="grid grid-cols-6 bg-white px-5 py-2 rounded-md">
-                        <div className="col-span-4 flex items-center gap-4 md:gap-9">
+                    <div className="grid grid-cols-2 bg-white px-5 py-2 rounded-md">
+                        <div className="flex items-center gap-4 md:gap-9">
                             <h2 className="text-gray-600 text-xl font-bold">Manage Booking</h2>
                             <div className="relative h-[24px]">
-                                <input type="text" placeholder="Search booking data" className="input p-3 shadow input-xs w-full pr-16" />
+                                <input onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="Search booking data" className="input p-3 shadow input-xs w-full pr-16" />
                             </div>
                         </div>
-                        <div className="flex items-center justify-between gap-1 col-span-2 shadow-lg">
+                        <div className="flex items-center justify-end gap-1 shadow-lg">
                             {
                                 bookingData.map((category, i) => {
                                     return (
-                                        <div className="w-full" key={i}>
+                                        <div className="inline-block me-2" key={i}>
                                             <Link to={`/booking${category.route}`}><h2 onClick={() => handleMenuClick(category.title)} className={`h-8 w-full p-2 text-[15px] text-gray-600  flex items-center justify-center font-semibold  ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2></Link>
                                             {/* <h2 onClick={() => handleMenuClick(category.title)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2> */}
 

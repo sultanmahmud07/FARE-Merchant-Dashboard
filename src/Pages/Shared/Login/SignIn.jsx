@@ -45,12 +45,14 @@ const SignIn = () => {
             const name = response?.data?.data?.name
             const token = response?.data?.data?.token
             const hotelId = response?.data?.data?.hotel_id
+            const hotelSlag = response?.data?.data?.hotel_slag
 
             if (response?.data?.data?.token) {
-                localStorage.setItem(' id', id)
+                localStorage.setItem('user_id', id)
                 localStorage.setItem('name', name)
                 localStorage.setItem('token', token)
                 localStorage.setItem('hotelId', hotelId)
+                localStorage.setItem('hotel_slag', hotelSlag)
                 // setToken(data.accessToken);
                 //   window.location.reload();
                 navigate('/')

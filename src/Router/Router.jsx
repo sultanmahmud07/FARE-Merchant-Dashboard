@@ -45,6 +45,10 @@ import Agreement from "../Pages/Pertnership/Agreement/Agreement";
 import PropertyPolicy from "../Pages/Company/PropertyPolicy/PropertyPolicy";
 import UserBookings from "../Pages/Users/UserBookings/UserBookings";
 import UserTransactions from "../Pages/Users/UserTransactions/UserTransactions";
+import Blogs from "../Pages/Blogs/Blogs";
+import Discount from "../Pages/Discount/Discount";
+import RecentBookings from "../Pages/Booking/RecentBooking/RecentBooking";
+import Paid from "../Pages/Booking/Paid/Paid";
 
   
   
@@ -101,6 +105,18 @@ import UserTransactions from "../Pages/Users/UserTransactions/UserTransactions";
           element: <PrivateRoute><MainSetupPage></MainSetupPage></PrivateRoute>
         },
         {
+          path: "/blog",
+          element: <Blogs></Blogs>
+        },
+        {
+          path: "/blog/:slag",
+          element: <p>Blog DEtails</p>
+        },
+        {
+          path: "/coupon",
+          element: <Discount></Discount>
+        },
+        {
           path: "/ticket",
           element: <Support></Support>
         },
@@ -116,15 +132,19 @@ import UserTransactions from "../Pages/Users/UserTransactions/UserTransactions";
           children: [
             {
               path: "/booking",
-              element: <Pending></Pending>
+              element: <RecentBookings></RecentBookings>
             },
             {
               path: "/booking/pending",
               element: <Pending></Pending>
             },
             {
-              path: "/booking/cencle",
+              path: "/booking/cancel",
               element: <Cancle></Cancle>
+            },
+            {
+              path: "/booking/paid",
+              element: <Paid></Paid>
             },
             {
               path: "/booking/complete",

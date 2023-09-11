@@ -30,7 +30,7 @@ const handleFacilitiesClose = () => {
         }
     };
 
-    console.log(selectedFacilities);
+    // console.log(selectedFacilities);
     return (
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 flex justify-between items-center  text-lg"><span>Select New Facilities</span> <span className="text-xl text-blue-400 cursor-pointer" onClick={handleFacilitiesClose}><LuDatabaseBackup/></span></h5>

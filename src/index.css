@@ -48,6 +48,22 @@ body {
   /* background-color: olive; */
 }
 
+
+.create_category_box{
+  /* color: rgba(0, 0, 0, 0.89); */
+  height: 100%;
+  overflow: hidden;
+  overflow-x: scroll;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch; /* For smooth scrolling on iOS */
+        scrollbar-width: none; /* Hide the scrollbar */
+        -ms-overflow-style: none; /* Hide the scrollbar in IE/Edge */
+}
+.create_category_box::-webkit-scrollbar {
+  /* display: none;  */
+  height: 4px;
+  width: 10px;
+}
 .left_manu_ul{
   list-style: none;
   padding: 0;
@@ -62,7 +78,10 @@ body {
   color: rgb(119, 119, 119);
 
 }
+.athor_items_active{
+  border-bottom: 2px solid rgba(111, 111, 252, 0.932);
 
+}
 .add_h_d_heater{
   border-top-left-radius: 0.375rem;
   border-top-right-radius: 0.375rem;

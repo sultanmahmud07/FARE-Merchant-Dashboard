@@ -2,6 +2,7 @@ import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
 import { FiEdit } from 'react-icons/fi';
 import { FiCamera } from 'react-icons/fi';
+import { MdDelete } from 'react-icons/md';
 import { MdLocationOn } from 'react-icons/md';
 import SimpleImageSlider from "react-simple-image-slider";
 import { toast } from 'react-toastify';
@@ -105,6 +106,29 @@ const GalleryBanner = () => {
         }
     })
 
+    const handleBannerImageDelete = async (images) => {
+        const data = {
+            hotel_id: images.hotel_id,
+            id: images.id
+        }
+        console.log(data)
+        // try {
+        //     const response = await axios.delete(`${BASEURL}/partner/partner-hotel-image/${data}`, {
+        //         headers: {
+        //             Authorization: "Bearer " + localStorage.getItem("token")
+        //         }
+        //     });
+        //     toast.success(`${response.data.msg}`)
+        //     console.log(response.data);
+        //     return response.data;
+        // } catch (error) {
+        //     console.log(error);
+        //     toast.error(`${error?.response?.data?.message}`)
+        //     throw new Error(error?.response?.data?.message);
+        // }
+    }
+
+
 
     if (isLoading) {
         return <Loader></Loader>
@@ -174,8 +198,11 @@ const GalleryBanner = () => {
                                     // console.log(images.image)
                                     return (
                                         <SwiperSlide key={index}>
-                                            <div className="ll">
-                                                <img className='w-full h-72' src={images.image} alt="" />
+                                            <div className="relative">
+                                                <span onClick={() => handleBannerImageDelete(images)} className="delete absolute top-3 right-4 text-white font-bold text-3xl cursor-pointer">
+                                                    <MdDelete></MdDelete>
+                                                </span>
+                                                <img className='w-full h-80' src={images.image} alt="" />
                                             </div>
                                         </SwiperSlide>
                                     )

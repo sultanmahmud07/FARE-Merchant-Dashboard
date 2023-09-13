@@ -1,9 +1,17 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Link } from "react-router-dom";
+import { useQuery } from "@tanstack/react-query";
+import { toast } from "react-hot-toast";
+import axios from 'axios';
+import BASEURL from "../../../../Constants";
 
 const ProfileInfo = () => {
     const [isForget, setIsForget] = useState(false)
     const [isPassChange, setIsPassChange] = useState(false)
+    const [newPassword, setNewPassword] = useState('');
+  const [confirmPassword, setConfirmPassword] = useState('');
+  const [errorMessage, setErrorMessage] = useState('');
+
     const handleForgetState = () => {
         setIsForget(!isForget)
         setIsPassChange(false)
@@ -13,17 +21,41 @@ const ProfileInfo = () => {
         setIsForget(false)
     }
 
-    const handleChangePassword = (event) => {
+    const handleChangePassword = async (event) => {
         event.preventDefault()
-        const oldPass = event.target.old_pass.value;
+        // const oldPass = event.target.old_pass.value;
         const newPass = event.target.new_pass.value;
+        const confirmPass = event.target.confirm_pass.value;
         const data = {
-            oldPass,
-            newPass
+            newPassword: newPassword
         }
-        console.log(data)
+        if (newPassword === confirmPassword) {
+            // Passwords match, proceed with your logic (e.g., submit the form).
+            // Reset error message if it was previously shown.
+            setErrorMessage('');
+      
+            try {
+                const response = await axios.post(`${BASEURL}/partner/partner-change-password`, data, {
+                    headers: {
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                });
+                toast.success(`${response.data.msg}`)
+                console.log(response.data);
+                event.target.reset("")
+                return response.data;
+            } catch (error) {
+                console.log(error.response.data);
+                toast.error(`${error.response.data.message}`)
+                throw new Error(error.response.data.message);
+            }
+          } else {
+            // Passwords do not match, show an error message.
+            setErrorMessage('Passwords do not match');
+          }
+      
 
-        event.target.reset("")
+
     }
     const handleForgetPassword = (event) => {
         event.preventDefault()
@@ -31,6 +63,9 @@ const ProfileInfo = () => {
         event.target.reset("")
         console.log(email)
     }
+    useEffect(() => {
+
+    }, [confirmPassword])
     return (
         <div className="">
             <div className="grid grid-cols-1 md:grid-cols-6 gap-4 mt-4">
@@ -54,26 +89,42 @@ const ProfileInfo = () => {
                                 <form className="shadow-lg mb-4 p-3" onSubmit={handleChangePassword}>
                                     <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text text-xs">Old Password</span>
+                                            <span className="label-text text-xs">New Password</span>
                                         </label>
                                         <div className="relative">
-                                            <input required name="old_pass" type="text" placeholder="Old pass" className="input input-sm input-bordered w-full pr-16" />
-                                          
+                                            <input
+                                                onChange={(e) => setNewPassword(e.target.value)}
+                                                required
+                                                name="new_pass"
+                                                type="password" // Use type="password" for password fields
+                                                placeholder="Set new password"
+                                                className="input input-sm input-bordered w-full pr-16"
+                                            />
                                         </div>
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text text-xs">New Password</span>
+                                            <span className="label-text text-xs">Confirm Password</span>
                                         </label>
                                         <div className="relative">
-                                            <input required name="new_pass" type="text" placeholder="set new pass" className="input input-sm input-bordered w-full pr-16" />
-
-                                            
-                                        </div>
-                                        <div className="w-full my-2">
-                                        <input type="submit" value="send" className="btn btn-info btn-sm text-sm text-white w-full rounded-r-none  rounded-l-none" />
+                                            <input
+                                                onChange={(e) => setConfirmPassword(e.target.value)}
+                                                required
+                                                name="confirm_pass"
+                                                type="password"
+                                                placeholder="Retype password"
+                                                className="input input-sm input-bordered w-full pr-16"
+                                            />
                                         </div>
                                     </div>
+                                    <div className="w-full my-2">
+                                        <input
+                                            type="submit"
+                                            value="Send"
+                                            className="btn btn-info btn-sm text-sm text-white w-full rounded-r-none  rounded-l-none"
+                                        />
+                                    </div>
+                                    {errorMessage && <p className="text-red-500">{errorMessage}</p>}
                                 </form>
                             }
                             <h2 onClick={handleForgetState} className={`text-blue-500 font-semibold hover:text-blue-700 cursor-pointer ${isForget && "text-blue-800"}`}>Forget Password</h2>

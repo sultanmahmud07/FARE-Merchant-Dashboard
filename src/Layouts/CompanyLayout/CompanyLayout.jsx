@@ -11,7 +11,7 @@ const CompanyLayout = () => {
     const bookingData = [
         {
             title: 'Information',
-            route: "/"
+            route: ""
         },
         {
             title: 'Banner',

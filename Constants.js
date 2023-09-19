@@ -1,4 +1,4 @@
-const BASEURL = "http://192.168.68.118:8000/api"
-// const BASEURL = "http://192.168.1.103:8000/api"
+const BASEURL = "http://office.ithostweb.com:8000/api"
+// const BASEURL = "http://10.10.0.114:8000/api"
 
 export default BASEURL

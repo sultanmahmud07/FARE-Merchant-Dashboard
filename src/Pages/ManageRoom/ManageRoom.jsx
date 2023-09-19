@@ -10,9 +10,11 @@ import BASEURL from '../../../Constants';
 import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected';
 import { useEffect } from 'react';
 
-const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
+const ManageRoom =  ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
     const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
+    const [oldImages, setOldImages] = useState([...room_image]);
+    const [updateImages, setUpdateImages] = useState([]);
     const [deleteingRoom, setDeleteingRoom] = useState(null);
     const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
@@ -33,8 +35,38 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
       setUpdateFacilities(oldFacilities);
     }
   }, [selectedFacilities, oldFacilities]);
-
   console.log("UpdateFacilities:", updateFacilities)
+
+// New select image convert to base64
+const ImageConvertBase64 = async () => {
+    try {
+        const fileDataPromises = selectedImages.map((file) => {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.readAsDataURL(file);
+                reader.onloadend = () => resolve(reader.result);
+                reader.onerror = (error) => reject(error);
+            });
+        });
+
+        const base64DataArray = await Promise.all(fileDataPromises);
+
+        setUpdateImages(base64DataArray);
+    } catch (error) {
+        console.error("Error sending images:", error);
+    }
+}
+ // When newImages array changes, update updateImages conditionally
+ useEffect(  () => {
+    if (selectedImages.length > 0) {
+        ImageConvertBase64()
+    } else {
+        setUpdateImages(oldImages);
+    }
+}, [selectedImages]);
+
+
+  console.log("UpdateImages:", updateImages)
 
     useEffect(() => {
         fetchFacilitiesData()
@@ -123,15 +155,15 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             adult: aduls,
             child: children,
             price: basePrice,
-            // discount: offerPrice,
+            images: updateImages,
             available: avaibleRooms,
             facilities: updateFacilities
         }
-        console.log("Update Data :", roomData)
+        console.log("New Room Data:", roomData)
     }
 
 
- 
+  
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }

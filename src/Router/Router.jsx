@@ -49,6 +49,7 @@ import Blogs from "../Pages/Blogs/Blogs";
 import Discount from "../Pages/Discount/Discount";
 import RecentBookings from "../Pages/Booking/RecentBooking/RecentBooking";
 import Paid from "../Pages/Booking/Paid/Paid";
+import BlogsDetailsPage from "../Pages/Blogs/BlogDetaile/BlogDetaile";
 
   
   
@@ -110,7 +111,7 @@ import Paid from "../Pages/Booking/Paid/Paid";
         },
         {
           path: "/blog/:slag",
-          element: <p>Blog DEtails</p>
+          element: <BlogsDetailsPage></BlogsDetailsPage>
         },
         {
           path: "/coupon",

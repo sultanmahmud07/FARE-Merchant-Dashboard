@@ -1,8 +1,11 @@
 import React, { useState } from 'react'
 import { ToastContainer, toast } from 'react-toastify';
+import { IoIosAddCircleOutline } from 'react-icons/io';
+import { handler } from 'daisyui';
 // import 'react-toastify/dist/ReactToastify.css';
 
 const Facilites = () => {
+  const [openNewBox, setOpenNewBox] = useState(false);
   const [addFacility, setAddFacility] = useState('');
 
   const facilities = [
@@ -64,8 +67,48 @@ const Facilites = () => {
     toast.success("Your Facility add request success!")
     // console.log(addFacility)
   }
+  const handlerAddFacilityOpen = () => {
+    setOpenNewBox(true)
+    console.log("add")
+  }
+  const handleCreateFacility = (event) => {
+    event.preventDefault()
+    const form = event.target;
+    const facilityName = form.facilityName.value;
+    const itemName = form.facilityItem.value;
+
+const data = {
+  facilityName,
+  itemName
+}
+console.log(data)
+
+    setOpenNewBox(false)
+  }
+
   return (
-    <div className="bg-white shadow-xl rounded-xl">
+    <div className="bg-white shadow-xl rounded-xl mt-1">
+      {
+        !openNewBox ?
+        <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-1 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-3"><IoIosAddCircleOutline /></label>
+     :
+<form onSubmit={handleCreateFacility} className='form flex flex-col gap-4 m-4 w-96 rounded-md shadow-md p-4'>
+            <div className="fild-container flex items-center">
+                <div className=" font-semibold  w-40 text-gray-600">Facility Name:</div>
+                <div className="input-fild w-full">
+                  <input name='facilityName' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
+                </div>
+              </div>
+            <div className="fild-container flex items-center">
+                <div className=" font-semibold  w-40 text-gray-600">Facility Item:</div>
+                <div className="input-fild w-full">
+                  <input name='facilityItem' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
+                </div>
+              </div>
+              <input  type='submit'  value="Create" className="btn btn-sm btn-primary mb-5 transition text-white font-bold w-full" />
+            </form>
+      }
+            
       <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Your Hotel Facilities</h5>
       <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
 
@@ -107,9 +150,6 @@ const Facilites = () => {
           })
         }
 
-      </div>
-      <div className="flex items-center justify-center w-full">
-        <button className='btn btn-primary my-6 px-20'>Add Facility</button>
       </div>
 
     </div>

@@ -10,7 +10,7 @@ import { useQuery } from '@tanstack/react-query';
 import Loader from '../../Shared/Loader/Loader';
 import { MdDelete } from 'react-icons/md';
 import { BsCheckCircleFill } from 'react-icons/bs';
-import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { GrPowerReset } from 'react-icons/gr';
 import { MdAutoDelete } from 'react-icons/md';
 import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
 // import 'react-toastify/dist/ReactToastify.css';
@@ -53,7 +53,7 @@ const hotelId = localStorage.getItem("hotelId")
     //===========================================================
     //       <<<< Single Hotel facilities data fatching here >>>>
     //============================================================
-    const { data: isHotelFacilites = [], } = useQuery({
+    const { data: isHotelFacilites = [], refetch: isRefetch } = useQuery({
         queryKey: ['is-otel-facilites'],
         queryFn: async () => {
             const response = await axios.get(`${BASEURL}/partner/partner-hotel-facility/${hotelId}`,
@@ -69,6 +69,8 @@ const hotelId = localStorage.getItem("hotelId")
         }
     })
     console.log(isHotelFacilites)
+
+    
     // =====================================================
     //         This code for Create New Facility And Items
     // =====================================================
@@ -152,6 +154,7 @@ const hotelId = localStorage.getItem("hotelId")
             hotel_id: hotelId,
             facilities: selectedFacilities
         }
+        
         try {
           const response = await axios.post(`${BASEURL}/partner/partner-hotel-facility`, data,
             {
@@ -160,12 +163,14 @@ const hotelId = localStorage.getItem("hotelId")
               }
             }
           )
+          isRefetch()
           refetch()
           Swal.fire(
             'Good job!',
             `${response.data.msg}`,
             'success'
           )
+          setSelectedFacilities([])
           setOpenNewBox(false)
           console.log(response.data)
           return response.data;
@@ -194,7 +199,8 @@ console.log(selectedFacilities)
     // console.log("HotelFacilites:",hotelFacilites)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
-            {
+          <div className="flex justify-between">
+          {
                 !openNewBox ?
                     <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-1 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-3"><IoIosAddCircleOutline /></label>
                     :
@@ -220,6 +226,8 @@ console.log(selectedFacilities)
                         </div>
                     </form>
             }
+            <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span>
+          </div>
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select facilites for your property</h5>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
                 {hotelFacilites?.map((facility, i) => {

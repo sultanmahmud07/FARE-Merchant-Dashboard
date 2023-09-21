@@ -4,7 +4,7 @@ import { IoIosAddCircleOutline } from 'react-icons/io';
 import { handler } from 'daisyui';
 // import 'react-toastify/dist/ReactToastify.css';
 
-const Facilites = () => {
+const PropertyRoomFacilities = () => {
   const [openNewBox, setOpenNewBox] = useState(false);
   const [addFacility, setAddFacility] = useState('');
 
@@ -156,4 +156,4 @@ console.log(data)
   )
 }
 
-export default Facilites
+export default PropertyRoomFacilities

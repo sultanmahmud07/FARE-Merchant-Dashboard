@@ -52,7 +52,7 @@ const ManageFacilites = ({setChangeFacilities, room_facility, facilitiesData }) 
     const facilityItemIds = room_facility.map(item => item.facility_item_id);
 
     // console.log("Globle Facilites",facilitiesData)
-    // console.log("Already Selected Facilites",facilityItemIds)
+    console.log("Already Selected Facilites",facilityItemIds)
     // console.log("Now Selected Data", selectedFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl">

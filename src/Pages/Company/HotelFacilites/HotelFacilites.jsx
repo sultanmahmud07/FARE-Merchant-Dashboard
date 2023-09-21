@@ -1,0 +1,266 @@
+import React, { useState } from 'react'
+import { ToastContainer, } from 'react-toastify';
+import { IoIosAddCircleOutline } from 'react-icons/io';
+import { handler } from 'daisyui';
+import BASEURL from '../../../../Constants';
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
+import Swal from 'sweetalert2'
+import { useQuery } from '@tanstack/react-query';
+import Loader from '../../Shared/Loader/Loader';
+import { MdDelete } from 'react-icons/md';
+import { BsCheckCircleFill } from 'react-icons/bs';
+import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { MdAutoDelete } from 'react-icons/md';
+import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
+// import 'react-toastify/dist/ReactToastify.css';
+
+const FacilitesForHotel = () => {
+    const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [openNewBox, setOpenNewBox] = useState(false);
+    const [deleteingFacility, setDeleteingFacility] = useState(null);
+
+
+const hotelId = localStorage.getItem("hotelId")
+    //<<<<<  This is confirm Modull Close function >>>>>
+    const cencelModal = () => {
+        setDeleteingFacility(null)
+    };
+    const handlerAddFacilityOpen = () => {
+        setOpenNewBox(true)
+    }
+    const handlerAddFacilityClose = () => {
+        setOpenNewBox(false)
+    }
+    //===========================================================
+    //       <<<< Globle Hotel facilities data fatching here >>>>
+    //============================================================
+    const { data: hotelFacilites = [], refetch, isLoading } = useQuery({
+        queryKey: ['hotel-facilites'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-hotel-facility`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+    })
+    //===========================================================
+    //       <<<< Single Hotel facilities data fatching here >>>>
+    //============================================================
+    const { data: isHotelFacilites = [], } = useQuery({
+        queryKey: ['is-otel-facilites'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-hotel-facility/${hotelId}`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+    })
+    console.log(isHotelFacilites)
+    // =====================================================
+    //         This code for Create New Facility And Items
+    // =====================================================
+    const handleCreateFacility = async (event) => {
+        event.preventDefault()
+        const form = event.target;
+        const facilityName = form.facilityName.value;
+        const itemName = form.facilityItem.value;
+
+        const data = {
+            type: "room",
+            facility_title: facilityName,
+            item_name: itemName
+        }
+        Swal.fire(
+            'Good job!',
+            `${"hello"}`,
+            'success'
+        )
+        // try {
+        //   const response = await axios.post(`${BASEURL}/admin/admin-facility`, data,
+        //     {
+        //       headers: {
+        //         Authorization: "Bearer " + localStorage.getItem("token")
+        //       }
+        //     }
+        //   )
+        //   refetch()
+        //   Swal.fire(
+        //     'Good job!',
+        //     `${response.data.msg}`,
+        //     'success'
+        //   )
+        //   setOpenNewBox(false)
+        //   console.log(response.data)
+        //   return response.data;
+        // }
+        // catch (error) {
+        //   toast.error(`${error.response.data.message}`, {
+        //     position: "top-center",
+        //     autoClose: 5000,
+        //     hideProgressBar: false,
+        //     closeOnClick: true,
+        //     pauseOnHover: true,
+        //     draggable: true,
+        //     progress: undefined,
+        //     theme: "light",
+        //   });
+        //   console.log(error.response.data)
+        //   throw new Error(error.response.data);
+        // }
+
+
+    }
+
+    // =====================================================
+    //  <<<<<<<<< This code for Facilites Data select  >>>>>>>>
+    // =====================================================
+    const handleFacilityAdd = (item) => {
+        const { id, facility_id } = item;
+
+        // Check if the selected item already exists in selectedFacilities
+        const isItemAlreadySelected = selectedFacilities.some(
+            (facility) =>
+                facility.facility_item_id === id && facility.facility_id === facility_id
+        );
+
+        if (!isItemAlreadySelected) {
+            const newSelectedFacilities = [
+                ...selectedFacilities,
+                { facility_item_id: id, facility_id },
+            ];
+            setSelectedFacilities(newSelectedFacilities);
+        }
+    };
+    // =====================================================
+    //    <<<<< This code for Hotel Facilites Save  >>>>>
+    // =====================================================
+    const handleFacilitesSave = async () => {
+        const data = {
+            hotel_id: hotelId,
+            facilities: selectedFacilities
+        }
+        try {
+          const response = await axios.post(`${BASEURL}/partner/partner-hotel-facility`, data,
+            {
+              headers: {
+                Authorization: "Bearer " + localStorage.getItem("token")
+              }
+            }
+          )
+          refetch()
+          Swal.fire(
+            'Good job!',
+            `${response.data.msg}`,
+            'success'
+          )
+          setOpenNewBox(false)
+          console.log(response.data)
+          return response.data;
+        }
+        catch (error) {
+          toast.error(`${error.response.data.msg}`, {
+            position: "top-center",
+            autoClose: 5000,
+            hideProgressBar: false,
+            closeOnClick: true,
+            pauseOnHover: true,
+            draggable: true,
+            progress: undefined,
+            theme: "light",
+          });
+          console.log(error.response.data)
+          throw new Error(error.response.data);
+        }
+    }
+
+    const facilityItemIds = isHotelFacilites?.map(item => item.facility_items_id);
+console.log(selectedFacilities)
+    if (isLoading) {
+        return <Loader></Loader>
+    }
+    // console.log("HotelFacilites:",hotelFacilites)
+    return (
+        <div className="bg-white shadow-xl rounded-xl mt-1">
+            {
+                !openNewBox ?
+                    <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-1 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-3"><IoIosAddCircleOutline /></label>
+                    :
+                    <form onSubmit={handleCreateFacility} className='form flex flex-col gap-4 m-4 w-96 rounded-md shadow-md p-4'>
+                        <div className="fild-container flex items-center">
+                            <div className=" font-semibold  w-40 text-gray-600">Facility Name:</div>
+                            <div className="input-fild w-full">
+                                <input name='facilityName' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
+                            </div>
+                        </div>
+                        <div className="fild-container flex items-center">
+                            <div className=" font-semibold  w-40 text-gray-600">Facility Item:</div>
+                            <div className="input-fild w-full">
+                                <input name='facilityItem' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
+                            </div>
+                        </div>
+                        <div className="fild-container flex items-center">
+                            <div className=" font-semibold  w-40 text-gray-600"></div>
+                            <div className=" flex items-center justify-end gap-5 w-full mb-5">
+                                <button onClick={handlerAddFacilityClose} className='btn btn-xs btn-warning btn-outline'>Close</button>
+                                <input type='submit' value="Create" className="btn btn-xs btn-primary  transition text-white font-bold " />
+                            </div>
+                        </div>
+                    </form>
+            }
+            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select facilites for your property</h5>
+            <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
+                {hotelFacilites?.map((facility, i) => {
+                    return (
+                        <div key={i} className="shadow-lg p-2  rounded-md">
+                            <p className="font-bold text-sm mt-2">{facility.title}</p>
+                            <div className="">
+                                {
+                                    facility.facility_items.map((item, i) => {
+                                        const isFacilityInRoom = facilityItemIds.includes(item.id);
+                                        return (
+                                           <div key={i} className="form-cont flex items-center justify-between w-full">
+                                                <label onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
+                                                    <input type="checkbox" className="toggle toggle-xs toggle-primary" />
+                                                    <span className="label-text">{item.name}</span>
+                                                </label>
+                                                <span className='text-xs text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
+                                            </div>
+                                        )
+                                    })
+                                }
+                            </div>
+                        </div>
+                    );
+                })}
+                <div className="button-tag flex items-center justify-center">
+                    <button onClick={handleFacilitesSave} className='btn bg-blue-500 hover:bg-blue-700 text-white btn-sm border-none'>Save Now</button>
+                </div>
+            </div>
+            {
+                deleteingFacility && <ConfirmationModal
+                    title={`Are you sure you want to delete?`}
+                    message={`If you delete ${deleteingFacility?.title} Facility. It cannot be undon`}
+                    closeModal={cencelModal}
+                    successAction={handleDeleteFacility}
+                    successButton={`Delete`}
+                    modalData={deleteingFacility}
+                ></ConfirmationModal>
+            }
+        </div>
+    )
+}
+
+export default FacilitesForHotel

@@ -30,7 +30,28 @@ const GalleryBanner = () => {
     const [imageURLs, setImageURLs] = useState([]);
     const [loading, setLoading] = useState(false);
 
-    // Banner Image Upload function here >>>>>>>>>>>>>>>>>>>>>>>>>
+
+    //   =========================================================
+    //    <<<< Banner Image Data Recived function here  >>>>>
+    //   =========================================================
+    const { data: bannerData = [], refetch, isLoading } = useQuery({
+        queryKey: ['bannerData'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-hotel-image`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+    })
+    //   =========================================================
+    //      <<<<<<<<< Banner Image Upload function here >>>>>>>
+    //   =========================================================
     const handleBannerImageUpload = async () => {
         try {
             setLoading(true)
@@ -89,43 +110,31 @@ const GalleryBanner = () => {
         }
     }
 
-    // <<<<<<<<< Banner Image Data Recived function here  >>>>>>>>>>
-    const { data: bannerData = [], refetch, isLoading } = useQuery({
-        queryKey: ['bannerData'],
-        queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-hotel-image`,
-                {
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
-                    }
-                }
-            )
-            return response.data;
-        }
-    })
 
+    //   =========================================================
+    //      <<<<<<<<< Banner Image Delete function here >>>>>>>
+    //   =========================================================
     const handleBannerImageDelete = async (images) => {
         const data = {
             hotel_id: images.hotel_id,
             id: images.id
         }
         console.log(data)
-        // try {
-        //     const response = await axios.delete(`${BASEURL}/partner/partner-hotel-image/${data}`, {
-        //         headers: {
-        //             Authorization: "Bearer " + localStorage.getItem("token")
-        //         }
-        //     });
-        //     toast.success(`${response.data.msg}`)
-        //     console.log(response.data);
-        //     return response.data;
-        // } catch (error) {
-        //     console.log(error);
-        //     toast.error(`${error?.response?.data?.message}`)
-        //     throw new Error(error?.response?.data?.message);
-        // }
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-hotel-image/${images?.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+            refetch()
+            toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
     }
 
 

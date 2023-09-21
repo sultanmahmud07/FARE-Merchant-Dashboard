@@ -28,7 +28,6 @@ import Promotion from "../Pages/Promotion/Promotion";
 import CompanyLayout from "../Layouts/CompanyLayout/CompanyLayout";
 import Information from "../Pages/Company/Information/Information";
 import GalleryBanner from "../Pages/Company/Banner/GalleryBanner";
-import Facilites from "../Pages/Company/Facilites/Facilites";
 import User from "../Pages/Users/User";
 // import Support from "../Pages/Support/Support";
 import Pertnership from "../Pages/Pertnership/Pertnership";
@@ -50,6 +49,8 @@ import Discount from "../Pages/Discount/Discount";
 import RecentBookings from "../Pages/Booking/RecentBooking/RecentBooking";
 import Paid from "../Pages/Booking/Paid/Paid";
 import BlogsDetailsPage from "../Pages/Blogs/BlogDetaile/BlogDetaile";
+import PropertyRoomFacilities from "../Pages/Company/RoomFacilites/RoomFacilities";
+import FacilitesForHotel from "../Pages/Company/HotelFacilites/HotelFacilites";
 
   
   
@@ -202,8 +203,12 @@ import BlogsDetailsPage from "../Pages/Blogs/BlogDetaile/BlogDetaile";
               element: <GalleryBanner></GalleryBanner>
             },
             {
-              path: "/company/facility",
-              element: <Facilites></Facilites>
+              path: "/company/hotel-facility",
+              element: <FacilitesForHotel></FacilitesForHotel>
+            },
+            {
+              path: "/company/room-facility",
+              element: <PropertyRoomFacilities></PropertyRoomFacilities>
             },
             {
               path: "/company/policy",

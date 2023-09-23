@@ -1,6 +1,6 @@
 import React, { useState } from 'react'
 import { LuImagePlus } from 'react-icons/lu';
-import { MdAddchart } from 'react-icons/md';
+import { AiOutlineClose } from 'react-icons/ai';
 import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
 import { toast } from 'react-hot-toast';
 import axios from 'axios';
@@ -19,48 +19,62 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     const handleImageChange = (e) => {
         const file = e.target.files[0];
         setSelectedImage(file);
-        setPreviewImage(URL.createObjectURL(file));
+
+        const reader = new FileReader();
+        reader.onload = () => {
+            setPreviewImage(reader.result);
+        };
+        reader.readAsDataURL(file);
     };
+    const handleCloseNewImage = () => {
+        setPreviewImage(null)
+    }
     const cencelModal = () => {
         setDeleteingSlider(null)
     };
     //============================================================
     // <<<<<<<<< Promotion slider Updated function here >>>>>>>>>>
     // ===========================================================
-    const handleUpdateSlider = async (event) => {
-        setEditImgActive(false)
-        event.preventDefault()
-        const form = event.target;
-        const title = form.title.value;
-        const disc = form.disc.value;
-        const link = form.link.value;
-        const deleteInfo = {
-            title,
-            disc,
-            link
+    const handleUpdateSlider = async (sliderInfo) => {
+       
+        const hotelId = localStorage.getItem("hotelId")
+        // Create the data object
+        let data = {
+            hotel_id: hotelId,
+            title: "",
+            description: "",
+            link: "",
+        };
+
+        // Check if previewImage is not null and add the image property
+        if (previewImage) {
+            data = {
+                ...data, // Spread the existing properties
+                image: previewImage, // Add the new property
+            };
         }
-        console.log("Delete Info:", deleteInfo)
-        // try {
-        //     const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${deleteInfo}`, {
-        //         headers: {
-        //             Authorization: "Bearer " + localStorage.getItem("token")
-        //         }
-        //     });
+        console.log("Delete Info:", sliderInfo)
+        try {
+            const response = await axios.put(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, data, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
 
-        //     toast.success(`${response.data.msg}`)
-        //     console.log(response.data);
-        //     setDeleteingSlider(null)
-        //     refetch()
-        //     return response.data;
-        // } catch (error) {
-        //     console.log(error);
-        //     toast.error(`${error?.response?.data?.message}`)
-        //     throw new Error(error?.response?.data?.message);
-        // }
+            toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            setPreviewImage(null)
+            refetch()
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
 
-    
+
     }
- 
+
 
     //============================================================
     // <<<<<<<<< Promotion slider Delete function here >>>>>>>>>>
@@ -80,8 +94,6 @@ const SliderCard = ({ refetch, sliderInfo }) => {
             return response.data;
         } catch (error) {
             console.log(error);
-            // toast.error(`${error?.response?.data?.message}`)
-            // throw new Error(error?.response?.data?.message);
         }
         // console.log(sliderInfo)
 
@@ -89,7 +101,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
 
 
     return (
-        <form onSubmit={handleUpdateSlider} className="form w-full flex  shadow-md rounded-md p-5">
+        <form  className="form w-full flex  shadow-md rounded-md p-5">
             <div className="md:w-1/4 w-full mt-3">
                 <div className="flex items-center justify-center">
                     {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}
@@ -128,13 +140,22 @@ const SliderCard = ({ refetch, sliderInfo }) => {
                                     }
                                 </div>
                                 :
-                                <div className="img p-2 mt-1">
+                                <div className="img p-2 relative w-full mt-1">
+                                    <span onClick={() => handleCloseNewImage()} className={`${previewImage ? "block" : "hidden"} absolute cursor-pointer right-0 top-4 w-5 h-5 rounded-full flex items-center justify-center bg-red-500 text-white`}><AiOutlineClose></AiOutlineClose></span>
                                     <button
                                         type="button"
-                                        className=" "
+                                        className="w-full "
                                         onClick={() => document.getElementById('image').click()}
                                     >
-                                        <img className='full' src={image} alt="" />
+                                        {previewImage ?
+                                        <img
+                                        src={previewImage}
+                                        alt="Selected Image"
+                                        className="w-full h-full shadow m-2 "
+                                    />
+                                            :
+                                            <img className='full' src={image} alt="" />
+                                        }
                                     </button>
                                     {/* <img className='full' src={image} alt="" />
                                     <div className="flex justify-center">
@@ -152,7 +173,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
                     <div className="w-full md:w-3/4">
                         <div className="form-control w-full">
                             <label className="label">
-                                <span className="label-text">Title</span>
+                                <span className="label-text">Title : {title} </span>
                             </label>
                             <input name="title" type="text" defaultValue={title} placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
                         </div>
@@ -174,7 +195,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
                     <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
                         {/* <button onClick={() => handleDeleteSlider(id)} type='button' className='btn btn-outline btn-error w-full btn-sm'>Remove</button> */}
                         <label onClick={() => setDeleteingSlider(sliderInfo)} htmlFor="confirmation-modal" className='btn btn-outline btn-error w-full btn-sm'>Remove</label>
-                        <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
+                        <button type="button" onClick={() => handleUpdateSlider(sliderInfo)} className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase'>Update</button>
                     </div>
                 </div>
             </div>

@@ -8,12 +8,13 @@ import Loader from '../../Shared/Loader/Loader';
 
 const BlogsDetailsPage = () => {
     const hotelId = localStorage.getItem("hotelId")
-    // console.log(id, slag)
+    const { slag } = useParams()
+    // console.log( slag)
     // <<<<<<<<<  Partner Blog Details Data Recived function here  >>>>>>>>>>
     const { data: singleBlogData = [], isLoading } = useQuery({
         queryKey: ['singleBlogData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner-blog-details/${hotelId}`,
+            const response = await axios.get(`${BASEURL}/partner/partner-blog-details/${slag}`,
                 {
                     headers: {
                         Accept: 'application/json',

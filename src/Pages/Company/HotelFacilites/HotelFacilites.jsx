@@ -18,13 +18,13 @@ import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal'
 const FacilitesForHotel = () => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [openNewBox, setOpenNewBox] = useState(false);
-    const [deleteingFacility, setDeleteingFacility] = useState(null);
+    const [resetingFacilities, setResetingFacilities] = useState(null);
 
 
 const hotelId = localStorage.getItem("hotelId")
     //<<<<<  This is confirm Modull Close function >>>>>
     const cencelModal = () => {
-        setDeleteingFacility(null)
+        setResetingFacilities(null)
     };
     const handlerAddFacilityOpen = () => {
         setOpenNewBox(true)
@@ -191,8 +191,32 @@ const hotelId = localStorage.getItem("hotelId")
         }
     }
 
+     // =====================================================
+    //    <<<<< This code for Hotel Facilites Delete  >>>>>
+    // =====================================================
+  const handleDeleteFacilities = async (hotelFacilites) => {
+// console.log(hotelFacilites)
+    try {
+      const response = await axios.delete(`${BASEURL}/partner/partner-hotel-facility/${hotelId}`, {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token")
+        }
+      });
+
+      toast.success(`${response.data.msg}`)
+      console.log(response.data);
+      isRefetch()
+      setResetingFacilities(null)
+      return response.data;
+    } catch (error) {
+      console.log(error);
+      toast.error(`${error?.response?.data?.message}`)
+      throw new Error(error?.response?.data?.message);
+    }
+  }
+
     const facilityItemIds = isHotelFacilites?.map(item => item.facility_items_id);
-console.log(selectedFacilities)
+
     if (isLoading) {
         return <Loader></Loader>
     }
@@ -221,12 +245,13 @@ console.log(selectedFacilities)
                             <div className=" font-semibold  w-40 text-gray-600"></div>
                             <div className=" flex items-center justify-end gap-5 w-full mb-5">
                                 <button onClick={handlerAddFacilityClose} className='btn btn-xs btn-warning btn-outline'>Close</button>
-                                <input type='submit' value="Create" className="btn btn-xs btn-primary  transition text-white font-bold " />
+                                <input type='submit' value="Request" className="btn btn-xs btn-primary  transition text-white font-bold " />
                             </div>
                         </div>
                     </form>
             }
-            <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span>
+            {/* <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span> */}
+            <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</label>
           </div>
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select facilites for your property</h5>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
@@ -258,13 +283,13 @@ console.log(selectedFacilities)
                 </div>
             </div>
             {
-                deleteingFacility && <ConfirmationModal
-                    title={`Are you sure you want to delete?`}
-                    message={`If you delete ${deleteingFacility?.title} Facility. It cannot be undon`}
+                resetingFacilities && <ConfirmationModal
+                    title={`Are you sure you want to Reset?`}
+                    message={`If you delete your property previous facilites. It cannot be undon`}
                     closeModal={cencelModal}
-                    successAction={handleDeleteFacility}
-                    successButton={`Delete`}
-                    modalData={deleteingFacility}
+                    successAction={handleDeleteFacilities}
+                    successButton={`Reset All`}
+                    modalData={resetingFacilities}
                 ></ConfirmationModal>
             }
         </div>

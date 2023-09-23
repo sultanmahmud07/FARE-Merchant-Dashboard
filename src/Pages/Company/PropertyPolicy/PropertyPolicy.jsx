@@ -14,12 +14,32 @@ import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal'
 
 const PropertyPolicy = () => {
   const [addActive, setAddActive] = useState(false);
-  const [selectedImage, setSelectedImage] = useState(null);
-  const [previewImage, setPreviewImage] = useState(null);
+  const [isEdit, setIsEdit] = useState(false);
+  const [polityData, setPolityData] = useState("");
   const hotelId = localStorage.getItem("hotelId");
   const [activeIndex, setActiveIndex] = useState(null);
   const [deleteingPolicy, setdeleteingPolicy] = useState(null);
 
+  const handleEditData = (policy) => {
+    setIsEdit(false);
+    setPolityData(null)
+      // Use setTimeout to set isEdit to true after 1 second
+  setTimeout(() => {
+    setIsEdit(true);
+  }, 1000);
+
+    setPolityData(policy)
+    setIsEdit(true);
+  }
+  const handleUpdateCancle = () => {
+    setIsEdit(false);
+  }
+  const handleAddSliderBtnActive = () => {
+    setAddActive(true);
+  }
+  const handleSliderCancle = () => {
+    setAddActive(false);
+  }
   const handleToggle = (index) => {
     if (activeIndex === index) {
       setActiveIndex(null);
@@ -28,25 +48,28 @@ const PropertyPolicy = () => {
     }
   };
 
-  const handleAddSliderBtnActive = () => {
-    setAddActive(true);
-  }
 
-  const handleImageChange = (e) => {
-    const file = e.target.files[0];
-    setSelectedImage(file);
-
-    const reader = new FileReader();
-    reader.onload = () => {
-      setPreviewImage(reader.result);
-    };
-    reader.readAsDataURL(file);
-  };
-
-  const handleSliderCancle = () => {
-    setAddActive(false);
-  }
-
+    //=====================================================
+  // <<<<<<<<< This code for policy Data Recived >>>>>>>>>>
+    //=====================================================
+  const { data: policyItems = [], refetch, isLoading } = useQuery({
+    queryKey: ['policyItems'],
+    queryFn: async () => {
+      const response = await axios.get(`${BASEURL}/partner/partner-hotel-policy`,
+        {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: "Bearer " + localStorage.getItem("token")
+          }
+        }
+      )
+      return response.data;
+    }
+  })
+  //=====================================================
+  //    <<<<< This code for new polity add >>>>>
+  //=====================================================
   const handleAddFacility = async (event) => {
     event.preventDefault();
     const form = event.target;
@@ -59,7 +82,6 @@ const PropertyPolicy = () => {
       description,
       hotel_id
     }
-    // console.log(policyItems)
     try {
       const response = await axios.post(`${BASEURL}/partner/partner-hotel-policy`, facilityData, {
         headers: {
@@ -79,25 +101,9 @@ const PropertyPolicy = () => {
       throw new Error(error.response.data.message);
     }
   }
-
-  // <<<<<<<<< Facility Data Recived >>>>>>>>>>
-  const { data: policyItems = [], refetch, isLoading } = useQuery({
-    queryKey: ['policyItems'],
-    queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/partner-hotel-policy`,
-        {
-          headers: {
-            Accept: 'application/json',
-            'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
-          }
-        }
-      )
-      return response.data;
-    }
-  })
-
-  //  <<<<<  This is Room Data Delete function >>>>>>>>>>>>>>>>>>
+  //=====================================================
+  //  <<<<<  This is Room Data Delete function >>>>>>>>>
+    //=====================================================
   const handleDeleteRoom = async (policy) => {
     // console.log(policy)
     try {
@@ -118,7 +124,40 @@ const PropertyPolicy = () => {
       throw new Error(error?.response?.data?.message);
     }
   }
+    //=====================================================
+  //    <<<<< This code for new polity add >>>>>
+  //=====================================================
+  const handleUpdateFacility = async (event) => {
+    event.preventDefault();
+    const form = event.target;
+    const title = form.title.value;
+    const description = form.description.value;
 
+    const data = {
+      title,
+      description,
+    }
+    console.log(data)
+    try {
+      const response = await axios.put(`${BASEURL}/partner/partner-hotel-policy/${polityData?.id}`, data, {
+        headers: {
+          Authorization: "Bearer " + localStorage.getItem("token")
+        }
+      });
+      refetch()
+      form.reset("")
+      setIsEdit(false);
+      toast.success(`${response.data.msg}`)
+      console.log(response);
+      // return response;
+    } catch (error) {
+      console.log(error);
+      console.log(error.response.data);
+      toast.error(`${error.response.data.message}`)
+      throw new Error(error.response.data.message);
+    }
+  }
+console.log(polityData)
 
   //  <<<<<  This is Modull Close function >>>>>>>>>>>>>>>>>>
   const cencelModal = () => {
@@ -127,9 +166,9 @@ const PropertyPolicy = () => {
 
 
   console.log(policyItems)
-  // if (isLoading) {
-  //     return <Loader></Loader>
-  // }
+  if (isLoading) {
+      return <Loader></Loader>
+  }
   return (
     <div className='bg-white shadow-md rounded-md p-5 mt-1 lg:pb-20'>
       {addActive ? (
@@ -160,6 +199,31 @@ const PropertyPolicy = () => {
           <span onClick={handleAddSliderBtnActive} className='text-4xl text-gray-600 font-bold cursor-pointer shadow-md p-2 rounded'><MdAddchart /> </span>
         </div>
       )}
+
+<form onSubmit={handleUpdateFacility} className={`form w-full shadow-md rounded-md p-5 ${isEdit ? "block" : "hidden"}`}>
+          <div className="w-full flex gap-4 items-center">
+            <div className="w-full md:w-3/4">
+              <div className="form-control w-full">
+                <label className="label">
+                  <span className="label-text">Title</span>
+                </label>
+                <input name="title" defaultValue={polityData.title} type="text" placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
+              </div>
+              <div className="form-control">
+                <label className="label">
+                  <span className="label-text">Discription</span>
+                </label>
+                <textarea name='description'  defaultValue={polityData.description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provide Your Link"></textarea>
+              </div>
+            </div>
+            <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
+              <button onClick={handleUpdateCancle} type='button' className='btn btn-outline btn-error w-full btn-sm'>Cancel</button>
+              <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
+            </div>
+          </div>
+        </form>
+
+
       {/* added slider container here  */}
       {
         policyItems &&
@@ -206,7 +270,7 @@ const PropertyPolicy = () => {
                     )}
 
                     <>
-                      <span className='text-xl cursor-pointer text-gray-400 hover:text-blue-400'><LuClipboardEdit /></span>
+                      <span onClick={() => handleEditData(policy)} className='text-xl cursor-pointer text-gray-400 hover:text-blue-400'><LuClipboardEdit /></span>
                       <label onClick={() => setdeleteingPolicy(policy)} htmlFor="confirmation-modal" className='text-xl cursor-pointer  text-gray-400 hover:text-red-400'><RiDeleteBin6Fill /></label>
                     </>
                   </span>

@@ -13,7 +13,7 @@ const ShowBlogs = () => {
     const hotelSlag = localStorage.getItem("hotel_slag")
 
         // <<<<<<<<<  Partner blogs Data Recived function here  >>>>>>>>>>
-        const { data: blogs = [], isLoading } = useQuery({
+        const { data: blogs = [], refetch, isLoading } = useQuery({
             queryKey: ['blogs'],
             queryFn: async () => {
                 const response = await axios.get(`${BASEURL}/partner/partner-blogs/${'Partner'}/${hotelSlag}`,
@@ -67,7 +67,8 @@ const ShowBlogs = () => {
                 blogs?.data.map((data, i) => <BlogCard
                     key={i}
                     index={i}
-                    data={data} >
+                    data={data}
+                    refetch={refetch} >
                 </BlogCard>)
             }
         </div>

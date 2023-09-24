@@ -1,13 +1,13 @@
 import React, { useState } from 'react';
 import { LuImagePlus } from 'react-icons/lu';
 import { MdAddchart } from 'react-icons/md';
-import SliderCard from '../SliderCard/SliderCard';
 import { toast } from 'react-hot-toast';
 import Swal from 'sweetalert2';
 import axios from 'axios';
 import BASEURL from '../../../../Constants';
 import { useQuery } from '@tanstack/react-query';
 import Loader from '../../Shared/Loader/Loader';
+import RightSliderCard from './RightSliderCard/RightSliderCard';
 
 const RightSlider = () => {
     const [addActive, setAddActive] = useState(false);
@@ -172,11 +172,11 @@ const RightSlider = () => {
                     <h3 className='text-xl font-semibold text-gray-600'>Already added Slider !!</h3>
                     <div className="flex flex-col gap-5">
                         {sliderData?.data.map((slider, i) => (
-                             <SliderCard
+                             <RightSliderCard
                              key={i}
                              sliderInfo={slider}
                              refetch={refetch}
-                         ></SliderCard>
+                         ></RightSliderCard>
                         ))}
                     </div>
                 </div>

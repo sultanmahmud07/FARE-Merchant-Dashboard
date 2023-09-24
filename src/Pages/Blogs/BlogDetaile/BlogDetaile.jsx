@@ -1,16 +1,55 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
+import { FiEdit } from 'react-icons/fi';
+import { MdDelete } from 'react-icons/md';
+import { MdAdd } from 'react-icons/md';
+import { BsListCheck } from 'react-icons/bs';
+import { FaHotel } from 'react-icons/fa';
 import { useQuery } from '@tanstack/react-query';
 import BASEURL from '../../../../Constants';
+import { useState } from 'react';
+import BlogImagesSelectBox from '../AddBlogs/BlogImagesSelectBox/BlogImagesSelectBox';
+import EditImagesSelectBox from './EditImageSelectBox/EditImageSelectBox';
 import Loader from '../../Shared/Loader/Loader';
 
 const BlogsDetailsPage = () => {
-    const hotelId = localStorage.getItem("hotelId")
     const { slag } = useParams()
-    // console.log( slag)
-    // <<<<<<<<<  Partner Blog Details Data Recived function here  >>>>>>>>>>
+    const [selectedImages, setSelectedImages] = useState([]);
+    const [name, setName] = useState('');
+    // const [slag, setSlag] = useState('');
+    const [status, setStatus] = useState(1);
+    const [previousTitle, setPreviousTitle] = useState("");
+    const [previousDescription, setPreviousDescription] = useState("");
+    const partnerId = localStorage.getItem("user_id")
+    const hotelSlag = localStorage.getItem("hotel_slag")
+
+
+    const handleNameChange = (event) => {
+        const newName = event.target.value;
+        const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
+        setName(formattedName);
+        setSlag(formattedName);
+    };
+
+    const handleSlagChange = (event) => {
+        const newName = event.target.value;
+        const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
+        setSlag(formattedName);
+    };
+    const handleTitleHidden = () => {
+        if (status === 1) {
+            setStatus(0)
+        }
+        else {
+            setStatus(1)
+        }
+    }
+
+    //==========================================================================
+    //       <<<<  Partner Blog Details Data Recived function here  >>>>
+    //==========================================================================
     const { data: singleBlogData = [], isLoading } = useQuery({
         queryKey: ['singleBlogData'],
         queryFn: async () => {
@@ -26,6 +65,92 @@ const BlogsDetailsPage = () => {
             return response.data;
         }
     })
+    useEffect(() => {
+        setPreviousTitle(singleBlogData?.data[0]?.title)
+        setPreviousDescription(singleBlogData?.data[0]?.description)
+        console.log(singleBlogData?.data)
+    }, [singleBlogData?.data[0]?.title, singleBlogData?.data[0]?.description])
+
+
+    //=================================================================
+    //       <<<<  Partner Blog Update function here  >>>>
+    //=================================================================
+    const handleAddBlog = async (event) => {
+        event.preventDefault()
+        const form = event.target;
+        const title = form.title.value;
+        const description = form.discription.value;
+
+        const blogData = {
+            title,
+            slag,
+            status,
+            description,
+            created_by: "Partner",
+            creator_id: partnerId,
+            hotel_slag: hotelSlag
+
+        }
+        try {
+            const fileDataPromises = selectedImages.map((file) => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = (error) => reject(error);
+                });
+            });
+
+            const base64DataArray = await Promise.all(fileDataPromises);
+
+            handlePostBlog(blogData, base64DataArray);
+        } catch (error) {
+            console.error("Error sending images:", error);
+        }
+    }
+
+
+    const handlePostBlog = async (blogData, base64DataArray) => {
+        try {
+            const newBlogData = {
+                ...blogData,
+                images: base64DataArray,
+            };
+            const response = await axios.put(`${BASEURL}/partner/partner-blog-update/${id}`, newBlogData,
+                {
+                    headers: {
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            // refetch()
+
+            Swal.fire(
+                'Good job!',
+                `${response.data.msg}`,
+                'success'
+            )
+            // form.reset("")
+            // setSelectedImages([])
+            console.log(response.data)
+            return response.data;
+        }
+        catch (error) {
+            toast.error(`${error.response.data.message}`, {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
+            console.log(error.response.data)
+            throw new Error(error.response.data);
+        }
+    }
+    const hotelId = localStorage.getItem("hotelId")
 
 
     if (isLoading) {
@@ -35,24 +160,73 @@ const BlogsDetailsPage = () => {
     const { images, title, description } = singleBlogData?.data[0]
     return (
         <div className=' bg-white shadow-md'>
-            <div className="p-5">
-                <div className="">
-                    <div className="top w-full">
-                        <img className='w-full' src={images[0].image} alt="" />
+            <div className='bg-white lg:w-full mx-auto'>
+                <div className='flex flex-row-reverse items-center justify-between gap-5 border-b py-1'>
+                    <div className="w-72 text-sm font-semibold px-5">
+                        <div className="flex items-center gap-3">
+
+                            <Link to="/blog" className={`w-full flex items-center justify-center text-gray-600 font-semibold}`}>
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl'><BsListCheck /></span>Blogs list</h2>
+                            </Link>
+                            <button className={`w-full flex items-center athor_items_active py-2 justify-center text-gray-600 font-semibold}`}>
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-lg'><FiEdit /></span>Edit Blog</h2>
+                            </button>
+                            {/* <Link  to="/blog" className={`w-full flex items-center justify-center text-gray-600 font-semibold}`}>
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl '><MdAdd /></span> Add Blog</h2>
+                            </Link> */}
+                        </div>
                     </div>
-                    <div className="flex items-center gap-5 py-5">
-                        {
-                            images?.map((imageData, i) => {
-                                return (
-                                    <div key={i} className="image w-32">
-                                        <img className='w-full' src={imageData?.image} alt="image" />
+                    <h2 className='text-2xl pl-5 font-semibold text-gray-600  capitalize flex items-center gap-2'><FaHotel /> <span>Manage Blogs</span></h2>
+                </div>
+                <div className="grid grid-cols-2 gap-5">
+                    <div className="p-5">
+                        <img src="https://cdn-icons-png.flaticon.com/512/6114/6114045.png" alt="" />
+                    </div>
+                    <form onSubmit={handleAddBlog} className='my-5'>
+                        <div className="bg-white rounded-xl shadow-xl relative">
+                            {/* <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#F9FAFD] text-gray-800 text-xl">Create a now property</h5> */}
+                            <div className="input_container p-5">
+                                <div className="">
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Title</span>
+                                        </label>
+                                        <input onChange={handleNameChange} defaultValue={previousTitle} name='title' type="text" placeholder="Write blog title" className="input input-sm   input-bordered w-full" />
                                     </div>
-                                )
-                            })
-                        }
-                    </div>
-                    <h1 className='text-black text-xl font-semibold'>{title}</h1>
-                    <p>{description}</p>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Unique Slag (not editable)</span>
+                                        </label>
+                                        <input
+                                            readOnly
+                                            defaultValue={name}
+                                            value={slag}
+                                            onChange={handleSlagChange}
+                                            name='slag' type="text" placeholder="Write blog slag" className="input input-sm   input-bordered w-full" />
+
+                                        {/* <label className="label">
+                                            <span className="label-text text-green-500 ">{slag}</span>
+                                        </label> */}
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Discription</span>
+                                        </label>
+                                        <textarea defaultValue={previousDescription} name='discription' className="textarea textarea-info" placeholder="Write blgo discription"></textarea>                                    </div>
+                                </div>
+                                <EditImagesSelectBox selectedImages={selectedImages} setSelectedImages={setSelectedImages}></EditImagesSelectBox>
+                                <div className="form-control w-full pt-4">
+                                    <label onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">
+                                        <span className="label-text">Status</span>
+                                        <input checked={status === 1} type="checkbox" className="checkbox checkbox-xs checkbox-primary" />
+                                    </label>
+                                </div>
+                            </div>
+                            <div className=" w-full flex justify-end top_border my-4 p-5">
+                                <input className="profile_save_btn px-6 py-2" type="submit" value="Update Now"></input>
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </div>
         </div>

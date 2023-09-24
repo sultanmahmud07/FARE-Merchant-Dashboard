@@ -1,5 +1,11 @@
 import React from 'react'
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
+import { FiEdit } from 'react-icons/fi';
+import { useQuery } from '@tanstack/react-query';
 import SingleUser from './SingleUser/SingleUser'
+import BASEURL from '../../../Constants';
+import Loader from '../Shared/Loader/Loader';
 
 const User = () => {
     const userData = [
@@ -116,8 +122,31 @@ const User = () => {
 
         },
     ]
+        //==========================================================================
+    //       <<<<  Partner Blog Details Data Recived function here  >>>>
+    //==========================================================================
+    const { data: usersData = [], isLoading, refetch } = useQuery({
+        queryKey: ['usersData'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-guests`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+
+            return response.data;
+        }
+    })
+    if (isLoading) {
+        return <Loader></Loader>
+    }
+    // console.log(usersData.data)
     return (
-        <div className='bg-white'>
+        <div className='bg-white pb-5'>
             <div className="bg-white px-5 p-2 flex items-center">
                 <h2 className="text-gray-600 text-xl font-bold w-1/4">Your Guest</h2>
                <div className="flex items-center justify-center w-full ">
@@ -138,7 +167,7 @@ const User = () => {
                     <h2 className='text-gray-600 text-sm font-bold'>Phone Number</h2>
                 </div>
                 <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>User Id</h2>
+                    <h2 className='text-gray-600 text-sm font-bold'>NID Number</h2>
                 </div>
                 <div className="">
                     <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
@@ -147,9 +176,9 @@ const User = () => {
                     <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
                 </div> */}
             </div>
-            <div className=' flex flex-col gap-2 px-5 mt-2'>
+            <div className=' flex flex-col gap-2 px-5 mt-2 '>
                 {
-                    userData.map((data, i) => <SingleUser
+                    usersData?.data?.map((data, i) => <SingleUser
                         key={i}
                         index={i}
                         data={data} >

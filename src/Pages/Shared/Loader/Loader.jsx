@@ -10,7 +10,7 @@ const Loader = () => {
                 width="80"
                 ariaLabel="dna-loading"
                 wrapperStyle={{}}
-                wrapperClass="dna-wrapper"
+                wrapperclassName="dna-wrapper"
             /> */}
             {/* <FallingLines
                 color="#4fa94d"
@@ -25,7 +25,7 @@ const Loader = () => {
                 width="80"
                 ariaLabel="radio-loading"
                 wrapperStyle={{}}
-                wrapperClass="radio-wrapper"
+                wrapperclassName="radio-wrapper"
             /> */}
             <Bars
                 height="80"
@@ -33,7 +33,7 @@ const Loader = () => {
                 color="#44A0D8"
                 ariaLabel="bars-loading"
                 wrapperStyle={{}}
-                wrapperClass=""
+                wrapperclassName=""
                 visible={true}
             />
         </div>

@@ -131,7 +131,7 @@ const BannerImageSelectBox = ({ handleBannerImageUpload, loading, selectedImages
                         //     color="#4fa94d"
                         //     ariaLabel="puff-loading"
                         //     wrapperStyle={{}}
-                        //     wrapperClass=""
+                        //     wrapperclassName=""
                         //     visible={true}
                         //   />
                            :

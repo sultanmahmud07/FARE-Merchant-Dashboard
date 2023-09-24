@@ -54,28 +54,28 @@ const Navber = () => {
 //   console.log(profileData)
 
     return (
-        <div class="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
-            <div class="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
-                <div class="">
-                    <Link to="/"><img src={logo} class=" w-24" alt="" /></Link>
+        <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
+            <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
+                <div className="">
+                    <Link to="/"><img src={logo} className=" w-24" alt="" /></Link>
                 </div>
-                <div class="form-control">
-                    <input type="text" placeholder="Search" class="input input-sm shadow" />
+                <div className="form-control">
+                    <input type="text" placeholder="Search" className="input input-sm shadow" />
                 </div>
-                <div class="">
-                    <div class="dropdown dropdown-end">
+                <div className="">
+                    <div className="dropdown dropdown-end">
                      
 
-                        <button class="btn btn-ghost btn-circle">
-                            <div class="indicator">
-                                <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
-                                <span class="badge badge-xs badge-primary indicator-item"></span>
+                        <button className="btn btn-ghost btn-circle">
+                            <div className="indicator">
+                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M15 17h5l-1.405-1.405A2.032 2.032 0 0118 14.158V11a6.002 6.002 0 00-4-5.659V5a2 2 0 10-4 0v.341C7.67 6.165 6 8.388 6 11v3.159c0 .538-.214 1.055-.595 1.436L4 17h5m6 0v1a3 3 0 11-6 0v-1m6 0H9" /></svg>
+                                <span className="badge badge-xs badge-primary indicator-item"></span>
                             </div>
                         </button>
                     </div>
-                    <div class="dropdown dropdown-end">
-                        <label tabIndex={0} class="btn btn-ghost btn-circle avatar">
-                            <div class="w-10 rounded-full">
+                    <div className="dropdown dropdown-end">
+                        <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
+                            <div className="w-10 rounded-full">
                                 {isLoading ? <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" /> : <> {
                                     profileData?.profile[0] ?  <img src={profileData?.profile[0].image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
                                 }</> }
@@ -83,11 +83,11 @@ const Navber = () => {
 
                               </div>
                         </label>
-                        <ul tabIndex={0} class="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
+                        <ul tabIndex={0} className="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
                             <li>
-                                <Link to="/profile" class="justify-between">
+                                <Link to="/profile" className="justify-between">
                                     Profile
-                                    <span class="badge">New</span>
+                                    <span className="badge">New</span>
                                 </Link>
                             </li>
                             <li><Link to="my-property">My Property</Link></li>

@@ -114,7 +114,7 @@ const Information = () => {
                 <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{propertyInfo?.data[0]?.admin_commission}</span></p>
               </div>
             </div>
-            <div class="divider">OR</div>
+            <div className="divider">OR</div>
             <form onSubmit={handleUpdateInfo} className="fomm  flex gap-5 flex-col px-16">
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Name:</div>

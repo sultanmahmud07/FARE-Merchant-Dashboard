@@ -17,7 +17,7 @@ const PrivateRoute = ({ children }) => {
         width="100"
         color="#4fa94d"
         wrapperStyle={{}}
-        wrapperClass=""
+        wrapperclassName=""
         visible={true}
         outerCircleColor=""
         innerCircleColor=""

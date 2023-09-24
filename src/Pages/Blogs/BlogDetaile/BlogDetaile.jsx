@@ -10,7 +10,6 @@ import { FaHotel } from 'react-icons/fa';
 import { useQuery } from '@tanstack/react-query';
 import BASEURL from '../../../../Constants';
 import { useState } from 'react';
-import BlogImagesSelectBox from '../AddBlogs/BlogImagesSelectBox/BlogImagesSelectBox';
 import EditImagesSelectBox from './EditImageSelectBox/EditImageSelectBox';
 import Loader from '../../Shared/Loader/Loader';
 
@@ -50,8 +49,8 @@ const BlogsDetailsPage = () => {
     //==========================================================================
     //       <<<<  Partner Blog Details Data Recived function here  >>>>
     //==========================================================================
-    const { data: singleBlogData = [], isLoading } = useQuery({
-        queryKey: ['singleBlogData'],
+    const { data: blogData = [], isLoading, refetch } = useQuery({
+        queryKey: ['blogData'],
         queryFn: async () => {
             const response = await axios.get(`${BASEURL}/partner/partner-blog-details/${slag}`,
                 {
@@ -62,33 +61,27 @@ const BlogsDetailsPage = () => {
                     }
                 }
             )
+
             return response.data;
         }
     })
     useEffect(() => {
-        setPreviousTitle(singleBlogData?.data[0]?.title)
-        setPreviousDescription(singleBlogData?.data[0]?.description)
-        console.log(singleBlogData?.data)
-    }, [singleBlogData?.data[0]?.title, singleBlogData?.data[0]?.description])
+        if (!isLoading) {
+            setPreviousTitle(blogData?.data[0]?.title)
+            setPreviousDescription(blogData?.data[0]?.description)
+        }
 
+    }, [blogData])
 
-    //=================================================================
-    //       <<<<  Partner Blog Update function here  >>>>
-    //=================================================================
-    const handleAddBlog = async (event) => {
+    const handleUpdateBlog = async (event) => {
         event.preventDefault()
         const form = event.target;
         const title = form.title.value;
         const description = form.discription.value;
 
-        const blogData = {
+        const data = {
             title,
-            slag,
-            status,
             description,
-            created_by: "Partner",
-            creator_id: partnerId,
-            hotel_slag: hotelSlag
 
         }
         try {
@@ -103,35 +96,35 @@ const BlogsDetailsPage = () => {
 
             const base64DataArray = await Promise.all(fileDataPromises);
 
-            handlePostBlog(blogData, base64DataArray);
+            handlePostBlog(data, base64DataArray);
         } catch (error) {
             console.error("Error sending images:", error);
         }
     }
 
-
-    const handlePostBlog = async (blogData, base64DataArray) => {
+    const handlePostBlog = async (data, base64DataArray) => {
         try {
-            const newBlogData = {
-                ...blogData,
-                images: base64DataArray,
+            // Use the base64DataArray directly in your roomData
+            let newData = {
+                ...data,
+
             };
-            const response = await axios.put(`${BASEURL}/partner/partner-blog-update/${id}`, newBlogData,
+            if (base64DataArray.length > 0) {
+                newData = {
+                    ...data,
+                    images: base64DataArray,
+                };
+            }
+            const response = await axios.put(`${BASEURL}/partner/partner-blog-update/${blogData.data[0].slag}`, newData,
                 {
                     headers: {
                         Authorization: "Bearer " + localStorage.getItem("token")
                     }
                 }
             )
-            // refetch()
-
-            Swal.fire(
-                'Good job!',
-                `${response.data.msg}`,
-                'success'
-            )
-            // form.reset("")
-            // setSelectedImages([])
+            toast.success(`${response.data.msg}`)
+            refetch()
+            setSelectedImages([])
             console.log(response.data)
             return response.data;
         }
@@ -150,14 +143,12 @@ const BlogsDetailsPage = () => {
             throw new Error(error.response.data);
         }
     }
-    const hotelId = localStorage.getItem("hotelId")
-
 
     if (isLoading) {
         return <Loader></Loader>
     }
-    console.log(singleBlogData?.data[0])
-    const { images, title, description } = singleBlogData?.data[0]
+    console.log(blogData.data[0].images)
+    // const { images, title, description } = blogData?.data[0]
     return (
         <div className=' bg-white shadow-md'>
             <div className='bg-white lg:w-full mx-auto'>
@@ -182,7 +173,7 @@ const BlogsDetailsPage = () => {
                     <div className="p-5">
                         <img src="https://cdn-icons-png.flaticon.com/512/6114/6114045.png" alt="" />
                     </div>
-                    <form onSubmit={handleAddBlog} className='my-5'>
+                    <form onSubmit={handleUpdateBlog} className='my-5'>
                         <div className="bg-white rounded-xl shadow-xl relative">
                             {/* <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#F9FAFD] text-gray-800 text-xl">Create a now property</h5> */}
                             <div className="input_container p-5">
@@ -214,6 +205,24 @@ const BlogsDetailsPage = () => {
                                         </label>
                                         <textarea defaultValue={previousDescription} name='discription' className="textarea textarea-info" placeholder="Write blgo discription"></textarea>                                    </div>
                                 </div>
+                                <label className="label">
+                                            <span className="label-text">Previous images</span>
+                                        </label>     
+                        {
+                        blogData?.data[0]?.images.length > 0 ?
+                            <div className="previous-image grid grid-cols-5  gap-3">
+                            {
+                              blogData?.data[0]?.images?.map((image, i) => {
+                                console.log(image)
+                                return(
+                                    <img key={i} className='w-full rounded-md' src={image.image} alt="image" />
+                                )
+                              })  
+                            }
+                        </div>
+                        :
+                        <p className='text-gray-400 '>No images available</p>
+                        }
                                 <EditImagesSelectBox selectedImages={selectedImages} setSelectedImages={setSelectedImages}></EditImagesSelectBox>
                                 <div className="form-control w-full pt-4">
                                     <label onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">

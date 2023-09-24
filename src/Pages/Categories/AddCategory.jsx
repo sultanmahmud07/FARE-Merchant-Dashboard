@@ -130,104 +130,104 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
         return <Loader></Loader>
     }
     return (
-        <div class="mb-16 p-5">
+        <div className="mb-16 p-5">
             <form onSubmit={handleAddToNewRoom}>
-                <h2 class="font-bold text-blue-400 text-lg"><span class="text-black font-semibold">Room type: </span>{sendCategory.name}</h2>
-                <div class=" w-full bg-white shadow-md  rounded-xl my-4">
-                    <h3 class="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span class="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
-                    <div class="grid grid-cols-2 px-5 pb-7">
-                        <div class="">
-                            <label class="label font-bold justify-start items-center gap-6">
-                                <span class="label-text">Hotel Title</span>
-                                <div class="form-control h-5">
-                                    <label class="label cursor-pointer gap-2 h-5">
-                                        <span onClick={handleTitleHidden} class="text-xs font-normal text-gray-400">Show title for your room</span>
-                                        <input checked={titleHiden === 1} type="checkbox" class="checkbox  checkbox-xs" />
+                <h2 className="font-bold text-blue-400 text-lg"><span className="text-black font-semibold">Room type: </span>{sendCategory.name}</h2>
+                <div className=" w-full bg-white shadow-md  rounded-xl my-4">
+                    <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
+                    <div className="grid grid-cols-2 px-5 pb-7">
+                        <div className="">
+                            <label className="label font-bold justify-start items-center gap-6">
+                                <span className="label-text">Hotel Title</span>
+                                <div className="form-control h-5">
+                                    <label className="label cursor-pointer gap-2 h-5">
+                                        <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
+                                        <input checked={titleHiden === 1} type="checkbox" className="checkbox  checkbox-xs" />
                                     </label>
                                 </div>
                             </label>
-                            <input name="title" type="text" placeholder="Enter room title name" class="input input-sm   input-bordered w-full  " />
+                            <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
                         </div>
-                        <div class="">
-                            <label class="label font-bold justify-start items-center gap-6">
-                                <span class="label-text">Order By</span>
+                        <div className="">
+                            <label className="label font-bold justify-start items-center gap-6">
+                                <span className="label-text">Order By</span>
                             </label>
-                            <input name="title_serial" type="text" placeholder="Enter room title name" class="input input-sm   input-bordered w-full  " />
+                            <input name="title_serial" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
                         </div>
                     </div>
                 </div>
                 {/* Room DEtails container box  */}
-                <div class="input-container grid grid-cols-1 lg:grid-cols-2 gap-5 ">
-                    <div class="bg-white rounded-xl shadow-xl relative">
-                        <h5 class="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
-                        <div class="input_container p-5">
-                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text">Room size (Optional)</span>
+                <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5 ">
+                    <div className="bg-white rounded-xl shadow-xl relative">
+                        <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
+                        <div className="input_container p-5">
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Room size (Optional)</span>
                                     </label>
-                                    <input name="size" type="text" placeholder="Square feet" class="input input-sm   input-bordered w-full" />
+                                    <input name="size" type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                 </div>
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text"> Foods</span>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text"> Foods</span>
                                     </label>
-                                    <select name="foods" class="select font-normal w-full select-sm input-bordered max-w-xs">
+                                    <select name="foods" className="select font-normal w-full select-sm input-bordered max-w-xs">
                                         <option>Breakfast Included</option>
                                         <option>Dinner Included</option>
 
                                     </select>
                                 </div>
-                                <div class="form-control  w-full">
-                                    <label class="label">
-                                        <span class="label-text">Smoking policy</span>
+                                <div className="form-control  w-full">
+                                    <label className="label">
+                                        <span className="label-text">Smoking policy</span>
                                     </label>
-                                    <select name="smok_policy" class="select font-normal w-full select-sm input-bordered max-w-xs">
+                                    <select name="smok_policy" className="select font-normal w-full select-sm input-bordered max-w-xs">
                                         <option>Non-Smoking Room</option>
                                         <option>Allow-Smoking Room</option>
 
                                     </select>
                                 </div>
-                                <div class="form-control  w-full">
-                                    <label class="label">
-                                        <span class="label-text">Languages Spken</span>
+                                <div className="form-control  w-full">
+                                    <label className="label">
+                                        <span className="label-text">Languages Spken</span>
 
                                     </label>
-                                    <select name="language" class="select font-normal w-full select-sm input-bordered max-w-xs">
+                                    <select name="language" className="select font-normal w-full select-sm input-bordered max-w-xs">
                                         <option>Bangla</option>
                                         <option>English</option>
                                         <option>Urdu</option>
                                         <option>Any language</option>
 
                                     </select>
-                                    <span class="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
+                                    <span className="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
                                 </div>
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text">Available Room</span>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Available Room</span>
                                     </label>
-                                    <input name="avaible_rooms" type="text" placeholder="Type here" class="input input-sm   input-bordered w-full" />
+                                    <input name="avaible_rooms" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
 
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text">Base price per night</span>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Base price per night</span>
                                     </label>
-                                    <input name="base_price" type="text" placeholder="Type here" class="input input-sm   input-bordered w-full" />
+                                    <input name="base_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
                             </div>
-                            <div class="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text">Aduls</span>
+                            <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Aduls</span>
                                     </label>
-                                    <input name="aduls" type="text" placeholder="Type here" class="input input-sm   input-bordered w-full" />
+                                    <input name="aduls" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
-                                <div class="form-control w-full">
-                                    <label class="label">
-                                        <span class="label-text">Children</span>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Children</span>
                                     </label>
-                                    <input name="children" type="text" placeholder="Type here" class="input input-sm   input-bordered w-full" />
+                                    <input name="children" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
                             </div>
                             {/* upload image input fild */}
@@ -236,8 +236,8 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                 setSelectedImages={setSelectedImages}
                             ></ImageSelectBox>
                         </div>
-                        <div class="  w-full flex justify-center items-center left-0">
-                            <input class="w-11/12  create_room_btn font-bold " type="submit" value={isLoading ? "Loading" : "Create a room"}></input>
+                        <div className="  w-full flex justify-center items-center left-0">
+                            <input className="w-11/12  create_room_btn font-bold " type="submit" value={isLoading ? "Loading" : "Create a room"}></input>
                         </div>
                     </div>
                     <RoomFacilites

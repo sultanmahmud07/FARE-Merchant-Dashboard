@@ -95,7 +95,7 @@ import FacilitesForHotel from "../Pages/Company/HotelFacilites/HotelFacilites";
           element: <PrivateRoute><Categories></Categories></PrivateRoute>
         },
         {
-          path: "/invoice/:orderId",
+          path: "/invoice/:transactionId",
           element: <PrivateRoute><Invoice></Invoice></PrivateRoute>
         },
         {

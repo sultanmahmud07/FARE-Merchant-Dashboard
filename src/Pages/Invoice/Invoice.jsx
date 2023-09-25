@@ -2,12 +2,16 @@ import React, { useRef } from 'react'
 import { BsDownload } from 'react-icons/bs';
 import { AiFillPrinter } from 'react-icons/ai';
 import logo from "../../assets/Logo/logo.png"
-
-// import React, { useRef } from 'react';
 import { useReactToPrint } from 'react-to-print';
 import InvoiceCard from './InvoiceCard/InvoiceCard';
+import Loader from '../Shared/Loader/Loader';
+import BASEURL from '../../../Constants';
+import axios from 'axios';
+import { useQuery } from '@tanstack/react-query';
+import { useParams } from 'react-router-dom';
 
 const Invoice = () => {
+  const { transactionId } = useParams()
   const componentRef = useRef();
 
   const handlePrint = useReactToPrint({
@@ -30,11 +34,35 @@ const Invoice = () => {
       id: 2
     },
   ]
+      //==========================================================================
+    //       <<<<  All Transaction Data Recived function here  >>>>
+    //==========================================================================
+    const { data: transaction = [], isLoading } = useQuery({
+      queryKey: ['transaction'],
+      queryFn: async () => {
+          const response = await axios.get(`${BASEURL}/partner/partner-transaction/${transactionId}`,
+              {
+                  headers: {
+                      Accept: 'application/json',
+                      'Content-Type': 'application/json',
+                      Authorization: "Bearer " + localStorage.getItem("token")
+                  }
+              }
+          )
+
+          return response.data;
+      }
+  })
+  if (isLoading) {
+    return <Loader></Loader>
+  }
+  console.log(transaction?.data[0])
+  const {account, amount, id, method, transaction_id, email, created_at, status, time, booking_id, user, } = transaction?.data[0]
   return (
     <div>
       <div className="grid grid-cols-1 md:grid-cols-2 bg-white text-gray-600 p-4 px-5 mb-4 rounded-md shadow-md">
         <div className="text-xl font-semibold">
-          Order #AD20294
+          Order #{transaction_id}
         </div>
         <div className="flex items-center justify-end gap-5">
           <div onClick={handlePrint} className="flex items-center shadow-md p-1 px-3 gap-2 rounded-md font-semibold hover:shadow-lg cursor-pointer text-sm">
@@ -67,10 +95,10 @@ const Invoice = () => {
           <div className="flex justify-between text-gray-600">
             <div className="ll">
               <p className=' font-bold text-gray-500'>Invoice to</p>
-              <h4 className='text-xl font-bold my-1'>Antonio Banderas</h4>
+              <h4 className='text-xl font-bold my-1'>{user}</h4>
               <p className='text-sm text-gray-500 md:w-2/3 text-start'>4th Floor, House: 04 Road: 15, Block: D Banani, Dhaka-1213 Bangladesh</p>
-              <p className='text-sm text-blue-500 mt-2'>example@gmail.com</p>
-              <p className='text-sm text-blue-500'>+8801889167351</p>
+              <p className='text-sm text-blue-500 mt-2'>{email}</p>
+              <p className='text-sm text-blue-500'>+88{account}</p>
             </div>
             <div className="rig">
               <p className='text-sm text-gray-500 font-semibold'>Invoice No: <span className='text-gray-700'>14</span></p>

@@ -122,7 +122,7 @@ const User = () => {
 
         },
     ]
-        //==========================================================================
+    //==========================================================================
     //       <<<<  Partner Blog Details Data Recived function here  >>>>
     //==========================================================================
     const { data: usersData = [], isLoading, refetch } = useQuery({
@@ -146,47 +146,53 @@ const User = () => {
     }
     // console.log(usersData.data)
     return (
-        <div className='bg-white pb-5'>
-            <div className="bg-white px-5 p-2 flex items-center">
+        <div className='bg-white pb-5 rounded-md'>
+            <div className="bg-white px-5 p-2 flex items-center rounded-md">
                 <h2 className="text-gray-600 text-xl font-bold w-1/4">Your Guest</h2>
-               <div className="flex items-center justify-center w-full ">
-               <div className="relative h-[24px]">
-                    <input type="text" placeholder="search" className="input p-3 shadow input-xs w-full pr-16" />
-                    {/* <button className="btn  absolute top-0 right-0 h-full rounded-l-none"></button> */}
+                <div className="flex items-center justify-center w-full ">
+                    <div className="relative h-[24px]">
+                        <input type="text" placeholder="search" className="input p-3 shadow input-xs w-full pr-16" />
+                        {/* <button className="btn  absolute top-0 right-0 h-full rounded-l-none"></button> */}
+                    </div>
                 </div>
-               </div>
             </div>
-            <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
-                <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>Name/Email</h2>
-                </div>
-                <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>Location</h2>
-                </div>
-                <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>Phone Number</h2>
-                </div>
-                <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>NID Number</h2>
-                </div>
-                <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
-                </div>
-                {/* <div className="">
-                    <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
-                </div> */}
-            </div>
-            <div className=' flex flex-col gap-2 px-5 mt-2 '>
-                {
-                    usersData?.data?.map((data, i) => <SingleUser
-                        key={i}
-                        index={i}
-                        data={data} >
-                    </SingleUser>)
-                }
-            </div>
+           {usersData?.data.length > 0 ?
+             <div className="main-container">
+             <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>Name/Email</h2>
+                 </div>
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>Location</h2>
+                 </div>
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>Phone Number</h2>
+                 </div>
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>NID Number</h2>
+                 </div>
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>Account Id</h2>
+                 </div>
+                 {/* <div className="">
+                 <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
+             </div> */}
+             </div>
+             <div className=' flex flex-col gap-2 px-5 mt-2 '>
+                 {
+                     usersData?.data?.map((data, i) => <SingleUser
+                         key={i}
+                         index={i}
+                         data={data} >
+                     </SingleUser>)
+                 }
+             </div>
+         </div>
+         :
+         <p className='flex items-center justify-center h-96 w-full text-3xl font-bold text-gray-300'>No guests available !</p>
+           }
         </div>
     )
 }
 
-export default User
+export default User;

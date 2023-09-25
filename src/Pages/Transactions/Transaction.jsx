@@ -1,121 +1,38 @@
 import React from 'react'
+import axios from 'axios';
+import { toast } from 'react-hot-toast';
+
+import { FaHotel } from 'react-icons/fa';
+import { useQuery } from '@tanstack/react-query';
 import TransactionCard from './TransactionCard/TransactionCard'
+import BASEURL from '../../../Constants';
+import Loader from '../Shared/Loader/Loader';
 
 const Transaction = () => {
-  const transctionData = [
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Details"
+    //==========================================================================
+    //       <<<<  All Transaction Data Recived function here  >>>>
+    //==========================================================================
+    const { data: transactions = [], isLoading } = useQuery({
+      queryKey: ['transactions'],
+      queryFn: async () => {
+          const response = await axios.get(`${BASEURL}/partner/partner-transaction`,
+              {
+                  headers: {
+                      Accept: 'application/json',
+                      'Content-Type': 'application/json',
+                      Authorization: "Bearer " + localStorage.getItem("token")
+                  }
+              }
+          )
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
-
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Payment"
-
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
-
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Payment"
-
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
-
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Payment"
-
-    },
-  ]
+          return response.data;
+      }
+  })
+  // console.log(transactions?.data)
+  if (isLoading) {
+    return <Loader></Loader>
+}
   return (
     <div className="bg-white">
       <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
@@ -143,7 +60,7 @@ const Transaction = () => {
       </div>
       <div className=' flex flex-col gap-2 px-5 mt-2'>
         {
-          transctionData.map((data, i) => <TransactionCard
+          transactions?.data.map((data, i) => <TransactionCard
             key={i}
             data={data} >
           </TransactionCard>)

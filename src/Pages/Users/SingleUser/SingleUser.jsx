@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom';
 
 const SingleUser = ({ data }) => {
-    const {  index,  email, id, name, image, nid, phone } = data;
+    const {  index,  email, id, name, image, nid, phone, account_id } = data;
     console.log(data)
     return (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-5 w-full bg-white p-2 shadow rounded-lg">
@@ -32,7 +32,7 @@ const SingleUser = ({ data }) => {
                 <span className='text-gray-600 text-sm font-semibold'>{nid}</span>
             </div>
             <div className="flex items-center">
-            <Link to={`/booking/${id}`}><h5 className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>#342539542</h5></Link>
+            <Link to={`/booking/${account_id}`}><h5 className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{account_id}</h5></Link>
             </div>
         </div>
     )

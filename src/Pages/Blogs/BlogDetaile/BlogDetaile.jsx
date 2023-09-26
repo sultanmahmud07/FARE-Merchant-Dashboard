@@ -4,7 +4,7 @@ import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import { FiEdit } from 'react-icons/fi';
 import { MdDelete } from 'react-icons/md';
-import { MdAdd } from 'react-icons/md';
+import { IoIosCloseCircleOutline } from 'react-icons/io';
 import { BsListCheck } from 'react-icons/bs';
 import { FaHotel } from 'react-icons/fa';
 import { useQuery } from '@tanstack/react-query';
@@ -72,18 +72,39 @@ const BlogsDetailsPage = () => {
         }
 
     }, [blogData])
+    //=================================================================
+    // <<<<<  Partner blogs category Data Recived function here  >>>>>>
+    //=================================================================
+    const { data: blogCategories = [] } = useQuery({
+        queryKey: ['blogCategories'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-blog-category`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+    })
 
     const handleUpdateBlog = async (event) => {
         event.preventDefault()
         const form = event.target;
         const title = form.title.value;
         const description = form.discription.value;
+        const category = form.category.value;
 
         const data = {
             title,
             description,
+            category_id: category
 
         }
+        console.log(data)
         try {
             const fileDataPromises = selectedImages.map((file) => {
                 return new Promise((resolve, reject) => {
@@ -144,10 +165,33 @@ const BlogsDetailsPage = () => {
         }
     }
 
+  //==========================================================================
+    //       <<<<  Partner Blog Image delete function here  >>>>
+    //==========================================================================
+    const handleDeleteImage = async (imageData) => {
+        console.log(imageData)
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-blog-image-delete/${imageData.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+
+            toast.success(`Remove image`)
+            // toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            refetch()
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
+    }
     if (isLoading) {
         return <Loader></Loader>
     }
-    console.log(blogData.data[0].images)
+    // console.log(blogData.data[0])
     // const { images, title, description } = blogData?.data[0]
     return (
         <div className=' bg-white shadow-md'>
@@ -178,6 +222,26 @@ const BlogsDetailsPage = () => {
                             {/* <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#F9FAFD] text-gray-800 text-xl">Create a now property</h5> */}
                             <div className="input_container p-5">
                                 <div className="">
+                                <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Category</span>
+                                        </label>
+                                        <select name='category' className="select select-sm  w-full input-bordered ">
+                                        <option value={blogData.data[0]?.category_id} selected >{blogData.data[0]?.category}</option>
+                                            {
+                                                blogCategories &&
+                                                <>
+                                                    {
+                                                        blogCategories.map((category, i) => {
+                                                            return (
+                                                                <option value={category.id}>{category.name}</option>
+                                                            )
+                                                        })
+                                                    }
+                                                </>
+                                            }
+                                        </select>
+                                    </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Title</span>
@@ -215,7 +279,10 @@ const BlogsDetailsPage = () => {
                               blogData?.data[0]?.images?.map((image, i) => {
                                 console.log(image)
                                 return(
-                                    <img key={i} className='w-full rounded-md' src={image.image} alt="image" />
+                                    <div className="image relative">
+                                        <span onClick={() => handleDeleteImage(image)} className='absolute top-0 right-0 text-2xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline/></span>
+                                        <img key={i} className='w-full rounded-md' src={image.image} alt="image" />
+                                    </div>
                                 )
                               })  
                             }

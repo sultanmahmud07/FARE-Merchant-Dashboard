@@ -5,30 +5,32 @@ import { BsPersonFillAdd } from 'react-icons/bs';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import Swal from 'sweetalert2'
+import { useQuery } from '@tanstack/react-query';
 import BlogImagesSelectBox from './BlogImagesSelectBox/BlogImagesSelectBox';
 import BASEURL from '../../../../Constants';
+import Loader from '../../Shared/Loader/Loader';
 
 
 const AddBlogs = () => {
-     const [selectedImages, setSelectedImages] = useState([]);
+    const [selectedImages, setSelectedImages] = useState([]);
     const [name, setName] = useState('');
     const [slag, setSlag] = useState('');
     const [status, setStatus] = useState(1);
     const { id } = useParams()
     const partnerId = localStorage.getItem("user_id")
     const hotelSlag = localStorage.getItem("hotel_slag")
-  
+
     const handleNameChange = (event) => {
-      const newName = event.target.value;
-      const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
-      setName(formattedName);
-      setSlag(formattedName);
+        const newName = event.target.value;
+        const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
+        setName(formattedName);
+        setSlag(formattedName);
     };
-  
+
     const handleSlagChange = (event) => {
-      const newName = event.target.value;
-      const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
-      setSlag(formattedName);
+        const newName = event.target.value;
+        const formattedName = newName.replace(/[ /,\\|{}[\]?><=+\-#$%!`~*&^._]/g, '-').toLowerCase(); // Replace spaces with underscores and convert to lowercase
+        setSlag(formattedName);
     };
     const handleTitleHidden = () => {
         if (status === 1) {
@@ -39,23 +41,45 @@ const AddBlogs = () => {
         }
         // console.log(status)
     }
-
+    //=================================================================
+    // <<<<<  Partner blogs category Data Recived function here  >>>>>>
+    //=================================================================
+    const { data: blogCategories = [], refetch, isLoading } = useQuery({
+        queryKey: ['blogCategories'],
+        queryFn: async () => {
+            const response = await axios.get(`${BASEURL}/partner/partner-blog-category`,
+                {
+                    headers: {
+                        Accept: 'application/json',
+                        'Content-Type': 'application/json',
+                        Authorization: "Bearer " + localStorage.getItem("token")
+                    }
+                }
+            )
+            return response.data;
+        }
+    })
+    //=================================================================
+    //      <<<<<  Partner blogs Create function here  >>>>>>
+    //=================================================================
     const handleAddBlog = async (event) => {
         event.preventDefault()
         const form = event.target;
         const title = form.title.value;
+        const caregory = form.category.value;
         const description = form.discription.value;
-
         const blogData = {
             title,
-           slag,
-           status,
-           description,
-           created_by: "Partner",
-           creator_id: partnerId,
-           hotel_slag: hotelSlag
+            slag,
+            status,
+            description,
+            category_id: caregory,
+            created_by: "Partner",
+            creator_id: partnerId,
+            hotel_slag: hotelSlag
 
         }
+        // console.log(blogData)
         try {
             const fileDataPromises = selectedImages.map((file) => {
                 return new Promise((resolve, reject) => {
@@ -89,7 +113,7 @@ const AddBlogs = () => {
                 }
             )
             // refetch()
-          
+
             Swal.fire(
                 'Good job!',
                 `${response.data.msg}`,
@@ -115,7 +139,10 @@ const AddBlogs = () => {
             throw new Error(error.response.data);
         }
     }
-
+    if (isLoading) {
+        return <Loader></Loader>
+    }
+    console.log(blogCategories)
     return (
         <div>
             <div className='bg-white lg:w-full mx-auto'>
@@ -130,9 +157,29 @@ const AddBlogs = () => {
                                 <div className="">
                                     <div className="form-control w-full">
                                         <label className="label">
+                                            <span className="label-text">Category</span>
+                                        </label>
+                                        <select name='category' className="select select-sm  w-full input-bordered ">
+                                            <option disabled selected>Blog Category</option>
+                                            {
+                                                blogCategories &&
+                                                <>
+                                                    {
+                                                        blogCategories.map((category, i) => {
+                                                            return (
+                                                                <option value={category.id}>{category.name}</option>
+                                                            )
+                                                        })
+                                                    }
+                                                </>
+                                            }
+                                        </select>
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
                                             <span className="label-text">Title</span>
                                         </label>
-                                        <input onChange={handleNameChange} name='title' type="text" placeholder="Write blog title" className="input input-sm   input-bordered w-full" />
+                                        <input onChange={handleNameChange} name='title' type="text" placeholder="Write blog title" className="input input-sm input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">
@@ -155,7 +202,7 @@ const AddBlogs = () => {
                                 </div>
                                 <BlogImagesSelectBox selectedImages={selectedImages} setSelectedImages={setSelectedImages}></BlogImagesSelectBox>
                                 <div className="form-control w-full pt-4">
-                                    <label  onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">
+                                    <label onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">
                                         <span className="label-text">Status</span>
                                         <input checked={status === 1} type="checkbox" className="checkbox checkbox-xs checkbox-primary" />
                                     </label>

@@ -6,6 +6,7 @@ import { MdAdd } from 'react-icons/md';
 import { BsListCheck } from 'react-icons/bs';
 import ShowBlogs from './ShowBlogs/ShowBlogs';
 import AddBlogs from './AddBlogs/AddBlogs';
+import AddBlogCategory from './AddBlogCategory/AddBlogCategory';
 
 const Blogs = () => {
   const [activeTab, setActiveTab] = useState(1);
@@ -17,11 +18,11 @@ const Blogs = () => {
   return (
     <div className='bg-white rounded-md shadow-md'>
             <div className="p-5">
-                <div className='flex flex-row-reverse items-center justify-between gap-5 border-b pb-2'>
-                    <div className="w-60 text-sm">
+                <div className='flex flex-row-reverse items-center justify-between gap-5 border-b '>
+                    <div className="w-96 text-sm">
                         <div className="flex ">
                             <button
-                                className={`w-1/2 flex items-center justify-center text-gray-600 font-semibold  ${activeTab === 1 ? 'athor_items_active bg-white' : 'bg-white'
+                                className={`w-full pb-2 flex items-center justify-center text-gray-600 font-semibold  ${activeTab === 1 ? 'athor_items_active bg-white' : 'bg-white'
                                     }`}
                                 onClick={() => handleTabChange(1)}
                             >
@@ -29,15 +30,22 @@ const Blogs = () => {
 
                             </button>
                             <button
-                                className={`w-1/2 flex items-center justify-center text-gray-600 font-semibold ${activeTab === 2 ? 'athor_items_active bg-white' : 'bg-white'
+                                className={`w-full pb-2 flex items-center justify-center text-gray-600 font-semibold ${activeTab === 2 ? 'athor_items_active bg-white' : 'bg-white'
                                     }`}
                                 onClick={() => handleTabChange(2)}
                             >
                                 <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl '><MdAdd /></span> Add Blog</h2>
                             </button>
+                            <button
+                                className={`w-full pb-2 flex items-center justify-center text-gray-600 font-semibold ${activeTab === 3 ? 'athor_items_active bg-white' : 'bg-white'
+                                    }`}
+                                onClick={() => handleTabChange(3)}
+                            >
+                                <h2 className='flex items-center gap-2'> <span className='text-blue-400 font-bold text-xl '><MdAdd /></span> Add Category</h2>
+                            </button>
                         </div>
                     </div>
-                    <h2 className='text-2xl font-semibold text-gray-600  capitalize flex items-center gap-2'><FaHotel /> <span>Manage Blogs</span></h2>
+                    <h2 className='text-2xl pb-2 font-semibold text-gray-600  capitalize flex items-center gap-2'><FaHotel /> <span>Manage Blogs</span></h2>
                 </div>
 
                 <div className="bg-white">
@@ -49,6 +57,11 @@ const Blogs = () => {
                     {activeTab === 2 &&
                         <div>
                          <AddBlogs></AddBlogs>
+                        </div>
+                    }
+                    {activeTab === 3 &&
+                        <div>
+                         <AddBlogCategory></AddBlogCategory>
                         </div>
                     }
                 </div>

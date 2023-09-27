@@ -5,12 +5,15 @@ import { useState } from 'react';
 import { toast } from 'react-hot-toast';
 import { MdDeleteSweep } from 'react-icons/md';
 import axios from 'axios';
+import { IoIosCloseCircleOutline } from 'react-icons/io';
 import ConfirmationModal from '../Shared/ConfirmationModal/ConfirmationModal';
 import BASEURL from '../../../Constants';
 import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected';
 import { useEffect } from 'react';
+import { PhotoProvider, PhotoView } from 'react-photo-view';
+import 'react-photo-view/dist/react-photo-view.css';
 
-const ManageRoom =  ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
+const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
     const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
     const [oldImages, setOldImages] = useState([...room_image]);
@@ -26,51 +29,55 @@ const ManageRoom =  ({ roomInfo, categoryData, sendCategory, ModifyCatergoryData
     // console.log("oldFacility:", oldFacilities)
     // console.log("NewFacilities:", selectedFacilities)
 
-
-  // When newFacilities array changes, update updateFacilities conditionally
-  useEffect(() => {
-    if (selectedFacilities.length > 0) {
-      setUpdateFacilities(selectedFacilities);
-    } else {
-      setUpdateFacilities(oldFacilities);
-    }
-  }, [selectedFacilities, oldFacilities]);
-  console.log("UpdateFacilities:", updateFacilities)
-
-// New select image convert to base64
-const ImageConvertBase64 = async () => {
-    try {
-        const fileDataPromises = selectedImages.map((file) => {
-            return new Promise((resolve, reject) => {
-                const reader = new FileReader();
-                reader.readAsDataURL(file);
-                reader.onloadend = () => resolve(reader.result);
-                reader.onerror = (error) => reject(error);
-            });
-        });
-
-        const base64DataArray = await Promise.all(fileDataPromises);
-
-        setUpdateImages(base64DataArray);
-    } catch (error) {
-        console.error("Error sending images:", error);
-    }
-}
- // When newImages array changes, update updateImages conditionally
- useEffect(  () => {
-    if (selectedImages.length > 0) {
-        ImageConvertBase64()
-    } else {
-        setUpdateImages(oldImages);
-    }
-}, [selectedImages]);
-
-
-  console.log("UpdateImages:", updateImages)
-
+    //<<<<<  This is confirm Modull Close function >>>>>
+    const cencelModal = () => {
+        setDeleteingRoom(null)
+    };
     useEffect(() => {
         fetchFacilitiesData()
     }, [])
+    // When newFacilities array changes, update updateFacilities conditionally
+    useEffect(() => {
+        if (selectedFacilities.length > 0) {
+            setUpdateFacilities(selectedFacilities);
+        } else {
+            setUpdateFacilities(oldFacilities);
+        }
+    }, [selectedFacilities, oldFacilities]);
+    console.log("UpdateFacilities:", updateFacilities)
+
+    // New select image convert to base64
+    const ImageConvertBase64 = async () => {
+        try {
+            const fileDataPromises = selectedImages.map((file) => {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.readAsDataURL(file);
+                    reader.onloadend = () => resolve(reader.result);
+                    reader.onerror = (error) => reject(error);
+                });
+            });
+
+            const base64DataArray = await Promise.all(fileDataPromises);
+
+            setUpdateImages(base64DataArray);
+        } catch (error) {
+            console.error("Error sending images:", error);
+        }
+    }
+    // When newImages array changes, update updateImages conditionally
+    useEffect(() => {
+        if (selectedImages.length > 0) {
+            ImageConvertBase64()
+        } else {
+            setUpdateImages([]);
+        }
+    }, [selectedImages]);
+
+
+    // console.log("UpdateImages:", updateImages)
+
+ 
     //==============================================================
     //   <<<<<<<<  This is Room Data Delete function >>>>>>>>>>>
     //==============================================================
@@ -110,10 +117,7 @@ const ImageConvertBase64 = async () => {
             throw new Error(error.response.data.message);
         }
     };
-    //<<<<<  This is confirm Modull Close function >>>>>
-    const cencelModal = () => {
-        setDeleteingRoom(null)
-    };
+
     //<<<<<  This code for title show/hide >>>>>
     const handleTitleHidden = () => {
         if (titleHiden === 1) {
@@ -123,6 +127,29 @@ const ImageConvertBase64 = async () => {
             setTitleHiden(1)
         }
         console.log(titleHiden)
+    }
+    //====================================================================
+    //  <<<<  This code for room Image delete function here  >>>>
+    //====================================================================
+    const handleDeleteImage = async (imageData) => {
+        console.log("hello", imageData)
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-room-image-details/${imageData.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+
+            toast.success(`Remove image`)
+            console.log(response.data);
+            // refetch room data >>>>>>>>>>>>>>
+            ModifyCatergoryDataFetch(sendCategory.id)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
     }
     //==============================================================
     //   <<<<<<<<  This code for Update room function >>>>>>>>>>>
@@ -141,7 +168,7 @@ const ImageConvertBase64 = async () => {
         const aduls = form.aduls.value;
         const children = form.children.value;
 
-        const roomData = {
+        let roomData = {
             title,
             hide: titleHiden,
             // showTitle: titleHiden,
@@ -155,15 +182,21 @@ const ImageConvertBase64 = async () => {
             adult: aduls,
             child: children,
             price: basePrice,
-            images: updateImages,
+            // images: updateImages,
             available: avaibleRooms,
             facilities: updateFacilities
         }
+        if (selectedImages.length > 0) {
+          roomData = {
+            ...roomData,
+            images: updateImages
+          } 
+        } 
         console.log("New Room Data:", roomData)
     }
 
 
-  
+
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
@@ -264,15 +297,32 @@ const ImageConvertBase64 = async () => {
                                         <input name="children" defaultValue={child} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                 </div>
-                                {/* upload image input fild */}
+                                {/*==================== This code for show previous Image ==================*/}
                                 <div className="ll">
                                     <h2 className="font-semibold my-4">Previous images</h2>
-                                    <div className="grid grid-cols-3 gap-3 mt-3">
-                                        {
-                                            room_image?.map(images => <img src={images.image} alt="" />)
-                                        }
+                                    {
+                                        room_image.length > 0 ?
+                                            <PhotoProvider>
+                                                <div className="grid grid-cols-5 gap-3 mt-3">
+                                                    {
+                                                        room_image?.map((images, i) => {
+                                                            return (
+                                                                <div key={i} className="image rounded relative">
+                                                                    <span onClick={() => handleDeleteImage(images)} className='absolute top-[-8px] right-[-8px] text-xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline /></span>
+                                                                    <PhotoView src={images.image}>
+                                                                        <img className='w-full rounded-md cursor-pointer' src={images.image} alt="image" />
+                                                                    </PhotoView>
+                                                                </div>
+                                                            )
+                                                        }
+                                                        )
+                                                    }
 
-                                    </div>
+                                                </div>
+                                            </PhotoProvider>
+                                            :
+                                            <p className='text-gray-400 '>No images available in this room</p>
+                                    }
                                 </div>
                                 <ImageChangeBox
                                     selectedImages={selectedImages}
@@ -283,6 +333,7 @@ const ImageConvertBase64 = async () => {
                                 <input className="w-11/12  create_room_btn font-bold " type="submit" value="Update Now"></input>
                             </div>
                         </div>
+                        {/*==================== This code for select room Facilites ==================*/}
                         {
                             changeFacilities ?
                                 <NewFacilitiesSelected
@@ -301,6 +352,7 @@ const ImageConvertBase64 = async () => {
                     </div>
                 </form>
             </div>
+            {/*==================== This code for Delete room confirmation ==================*/}
             {
                 deleteingRoom && <ConfirmationModal
                     title={`Are you sure you want to delete?`}

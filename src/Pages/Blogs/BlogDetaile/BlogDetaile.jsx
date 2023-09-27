@@ -165,7 +165,7 @@ const BlogsDetailsPage = () => {
         }
     }
 
-  //==========================================================================
+    //==========================================================================
     //       <<<<  Partner Blog Image delete function here  >>>>
     //==========================================================================
     const handleDeleteImage = async (imageData) => {
@@ -222,12 +222,12 @@ const BlogsDetailsPage = () => {
                             {/* <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#F9FAFD] text-gray-800 text-xl">Create a now property</h5> */}
                             <div className="input_container p-5">
                                 <div className="">
-                                <div className="form-control w-full">
+                                    <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Category</span>
                                         </label>
                                         <select name='category' className="select select-sm  w-full input-bordered ">
-                                        <option value={blogData.data[0]?.category_id} selected >{blogData.data[0]?.category}</option>
+                                            <option value={blogData.data[0]?.category_id} selected >{blogData.data[0]?.category}</option>
                                             {
                                                 blogCategories &&
                                                 <>
@@ -270,26 +270,26 @@ const BlogsDetailsPage = () => {
                                         <textarea defaultValue={previousDescription} name='discription' className="textarea textarea-info" placeholder="Write blgo discription"></textarea>                                    </div>
                                 </div>
                                 <label className="label">
-                                            <span className="label-text">Previous images</span>
-                                        </label>     
-                        {
-                        blogData?.data[0]?.images.length > 0 ?
-                            <div className="previous-image grid grid-cols-5  gap-3">
-                            {
-                              blogData?.data[0]?.images?.map((image, i) => {
-                                console.log(image)
-                                return(
-                                    <div className="image relative">
-                                        <span onClick={() => handleDeleteImage(image)} className='absolute top-0 right-0 text-2xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline/></span>
-                                        <img key={i} className='w-full rounded-md' src={image.image} alt="image" />
-                                    </div>
-                                )
-                              })  
-                            }
-                        </div>
-                        :
-                        <p className='text-gray-400 '>No images available</p>
-                        }
+                                    <span className="label-text">Previous images</span>
+                                </label>
+                                {
+                                    blogData?.data[0]?.images.length > 0 ?
+                                        <div className="previous-image grid grid-cols-5  gap-3">
+                                            {
+                                                blogData?.data[0]?.images?.map((image, i) => {
+                                                    console.log(image)
+                                                    return (
+                                                        <div key={i} className="image relative">
+                                                            <span onClick={() => handleDeleteImage(image)} className='absolute top-0 right-0 text-2xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline /></span>
+                                                            <img  className='w-full rounded-md' src={image.image} alt="image" />
+                                                        </div>
+                                                    )
+                                                })
+                                            }
+                                        </div>
+                                        :
+                                        <p className='text-gray-400 '>No images available</p>
+                                }
                                 <EditImagesSelectBox selectedImages={selectedImages} setSelectedImages={setSelectedImages}></EditImagesSelectBox>
                                 <div className="form-control w-full pt-4">
                                     <label onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">

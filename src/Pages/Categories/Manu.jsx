@@ -6,6 +6,7 @@ import AddCategory from './AddCategory';
 import ManageRoom from '../ManageRoom/ManageRoom';
 import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
+import { IoIosCloseCircleOutline } from 'react-icons/io';
 import { useQuery } from '@tanstack/react-query';
 
 const Menu = ({ sendCategory }) => {
@@ -17,6 +18,7 @@ const Menu = ({ sendCategory }) => {
   const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
   const categoryId = sendCategory.id
+  // console.log("hello",sendCategory)
 
 
 

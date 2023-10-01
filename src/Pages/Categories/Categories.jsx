@@ -154,25 +154,26 @@ const Categories = () => {
     // <<<<<<<<< Category name Delete function here >>>>>>>>>>
     // ===========================================================
     const handleDeleteCategory = async (categoryInfo) => {
-        toast.success(`We are still working on it `)
-        console.log(categoryInfo)
-        // try {
-        //     const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, {
-        //         headers: {
-        //             Authorization: "Bearer " + localStorage.getItem("token")
-        //         }
-        //     });
+        // toast.success(`We are still working on it `)
+        // console.log(categoryInfo)
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-room-category/${categoryInfo?.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
 
-        //     toast.success(`${response.data.msg}`)
-        //     console.log(response.data);
-        //     setDeleteingSlider(null)
-        //     refetch()
-        //     return response.data;
-        // } catch (error) {
-        //     console.log(error);
-        // }
+            toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            setDeleteingCategory(null)
+            refetch()
+            return response.data;
+        } catch (error) {
+            console.log(error);
+        }
     }
-    console.log(isLoading)
+
+
     if (isLoading) {
         return <Loader></Loader>
     }

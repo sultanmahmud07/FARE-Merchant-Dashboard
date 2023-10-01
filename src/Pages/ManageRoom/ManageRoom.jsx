@@ -27,7 +27,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     const [updateFacilities, setUpdateFacilities] = useState([]);
     const hotelId = localStorage.getItem("hotelId")
     // console.log("oldFacility:", oldFacilities)
-    // console.log("NewFacilities:", selectedFacilities)
+    console.log("room info:", roomInfo)
 
     //<<<<<  This is confirm Modull Close function >>>>>
     const cencelModal = () => {
@@ -37,14 +37,14 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         fetchFacilitiesData()
     }, [])
     // When newFacilities array changes, update updateFacilities conditionally
-    useEffect(() => {
-        if (selectedFacilities.length > 0) {
-            setUpdateFacilities(selectedFacilities);
-        } else {
-            setUpdateFacilities(oldFacilities);
-        }
-    }, [selectedFacilities, oldFacilities]);
-    console.log("UpdateFacilities:", updateFacilities)
+    // useEffect(() => {
+    //     if (selectedFacilities.length > 0) {
+    //         setUpdateFacilities(selectedFacilities);
+    //     } else {
+    //         setUpdateFacilities(oldFacilities);
+    //     }
+    // }, [selectedFacilities, oldFacilities]);
+    // console.log("UpdateFacilities:", updateFacilities)
 
     // New select image convert to base64
     const ImageConvertBase64 = async () => {
@@ -119,6 +119,9 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     };
 
     //<<<<<  This code for title show/hide >>>>>
+    useEffect(() => {
+        setTitleHiden(roomInfo?.hide)
+    }, [])
     const handleTitleHidden = () => {
         if (titleHiden === 1) {
             setTitleHiden(0)
@@ -126,8 +129,9 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         else {
             setTitleHiden(1)
         }
-        console.log(titleHiden)
+       
     }
+    console.log(titleHiden)
     //====================================================================
     //  <<<<  This code for room Image delete function here  >>>>
     //====================================================================
@@ -184,7 +188,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             price: basePrice,
             // images: updateImages,
             available: avaibleRooms,
-            facilities: updateFacilities
+            facilities: selectedFacilities
         }
         if (selectedImages.length > 0) {
           roomData = {
@@ -192,7 +196,22 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             images: updateImages
           } 
         } 
-        console.log("New Room Data:", roomData)
+        // console.log("New Room Data:", roomData)
+        try {
+            const response = await axios.put(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, roomData, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+            toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            ModifyCatergoryDataFetch(sendCategory?.id)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
     }
 
 
@@ -217,7 +236,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                 <div className="form-control h-5">
                                     <label className="label cursor-pointer gap-2 h-5">
                                         <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
-                                        <input checked={titleHiden === 1} type="checkbox" className="checkbox  checkbox-xs" />
+                                        <input defaultChecked={roomInfo.hide == 1} type="checkbox" className="checkbox  checkbox-xs" />
                                     </label>
                                 </div>
                             </label>
@@ -335,19 +354,26 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                         </div>
                         {/*==================== This code for select room Facilites ==================*/}
                         {
-                            changeFacilities ?
-                                <NewFacilitiesSelected
-                                    setChangeFacilities={setChangeFacilities}
-                                    selectedFacilities={selectedFacilities}
+                            // changeFacilities ?
+                            //     <NewFacilitiesSelected
+                            //         setChangeFacilities={setChangeFacilities}
+                            //         selectedFacilities={selectedFacilities}
+                            //         setSelectedFacilities={setSelectedFacilities}
+                            //         facilitiesData={facilitiesData}
+                            //     ></NewFacilitiesSelected>
+                            //     :
+                            //     <ManageFacilites
+                            //         setChangeFacilities={setChangeFacilities}
+                            //         room_facility={room_facility}
+                            //         facilitiesData={facilitiesData}
+                            //     ></ManageFacilites>
+                            <ManageFacilites
+                            setChangeFacilities={setChangeFacilities}
+                            room_facility={room_facility}
+                            facilitiesData={facilitiesData}
+                            selectedFacilities={selectedFacilities}
                                     setSelectedFacilities={setSelectedFacilities}
-                                    facilitiesData={facilitiesData}
-                                ></NewFacilitiesSelected>
-                                :
-                                <ManageFacilites
-                                    setChangeFacilities={setChangeFacilities}
-                                    room_facility={room_facility}
-                                    facilitiesData={facilitiesData}
-                                ></ManageFacilites>
+                        ></ManageFacilites>
                         }
                     </div>
                 </form>

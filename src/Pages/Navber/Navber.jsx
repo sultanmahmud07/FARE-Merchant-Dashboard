@@ -77,7 +77,7 @@ const Navber = () => {
                         <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                             <div className="w-10 rounded-full">
                                 {isLoading ? <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" /> : <> {
-                                    profileData?.profile[0] ?  <img src={profileData?.profile[0].image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
+                                    profileData?.profile[0] ?  <img src={profileData?.profile[0]?.image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
                                 }</> }
                                
 

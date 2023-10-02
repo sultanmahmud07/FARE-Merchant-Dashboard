@@ -1,10 +1,19 @@
 import { useState } from "react";
 import axios from 'axios';
 import BASEURL from "../../../../Constants";
+import { LuDatabaseBackup } from 'react-icons/lu';
 import { useEffect } from "react";
 
 const ManageFacilites = ({setChangeFacilities, room_facility, facilitiesData, selectedFacilities, setSelectedFacilities }) => {
     // const [selectedFacilities, setSelectedFacilities] = useState([...room_facility]);
+
+
+   //=====================================================
+    //       This code for Reset facilities   
+    //======================================================
+    const handleResetFacilities = () =>{
+        console.log(room_facility)
+    }
 
  useEffect(() => {
     setSelectedFacilities([...room_facility])
@@ -42,10 +51,10 @@ const ManageFacilites = ({setChangeFacilities, room_facility, facilitiesData, se
 
     const facilityItemIds = room_facility.map(item => item.facility_item_id);
 
-    console.log("Now Selected Data", selectedFacilities)
+    // console.log("Now Selected Data", selectedFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl">
-            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
+                       <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 flex justify-between items-center  text-lg"><span>Add Room Facilities</span> <span className="text-xl text-blue-400 cursor-pointer" onClick={() => handleResetFacilities()}><LuDatabaseBackup/></span></h5>
             {
                 facilitiesData &&
                 <div className="facilities-container grid grid-cols-1 md:grid-cols-2 gap-8 p-5">

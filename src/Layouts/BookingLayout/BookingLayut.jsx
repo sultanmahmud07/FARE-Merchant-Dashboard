@@ -17,8 +17,12 @@ const BookingLayout = () => {
             route: "/pending"
         },
         {
-            title: 'Paid',
-            route: "/paid"
+            title: 'Confirme',
+            route: "/confirme"
+        },
+        {
+            title: 'Check In',
+            route: "/check-in"
         },
         {
             title: 'Complete',
@@ -28,10 +32,10 @@ const BookingLayout = () => {
             title: 'Cancel',
             route: "/cancel"
         },
-        {
-            title: 'All',
-            route: "/all"
-        },
+        // {
+        //     title: 'All',
+        //     route: "/all"
+        // },
     ];
 
     const handleMenuClick = (name) => {
@@ -53,11 +57,11 @@ const BookingLayout = () => {
                                 <input onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="Search booking data" className="input p-3 shadow input-xs w-full pr-16" />
                             </div>
                         </div>
-                        <div className="flex items-center justify-end gap-1 shadow-lg">
+                        <div className="flex items-center justify-between shadow-lg">
                             {
                                 bookingData.map((category, i) => {
                                     return (
-                                        <div className="inline-block me-2" key={i}>
+                                        <div className="inline-block" key={i}>
                                             <Link to={`/booking${category.route}`}><h2 onClick={() => handleMenuClick(category.title)} className={`h-8 w-full p-2 text-[15px] text-gray-600  flex items-center justify-center font-semibold  ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2></Link>
                                             {/* <h2 onClick={() => handleMenuClick(category.title)} className={`h-12 flex items-center font-bold px-2 category_items ${activeMenu === category.title ? "category_items_active" : ""}`}> {category.title}</h2> */}
 

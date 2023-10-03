@@ -29,9 +29,11 @@ const Cancle = () => {
         console.log(bookings)
     return(
         <div>
+                       <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.cancelBookings.length }</span></h3>   
+
         {bookings?.cancelBookings.length > 0
             ?
-            <div className="grid grid-cols-1 gap-1 mt-4">
+            <div className="grid grid-cols-1 gap-1 ">
                 {
                     bookings?.cancelBookings.map((pending, index) => <BookingCard
                         key={index}

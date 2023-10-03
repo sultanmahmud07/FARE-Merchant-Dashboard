@@ -47,10 +47,12 @@ import UserTransactions from "../Pages/Users/UserTransactions/UserTransactions";
 import Blogs from "../Pages/Blogs/Blogs";
 import Discount from "../Pages/Discount/Discount";
 import RecentBookings from "../Pages/Booking/RecentBooking/RecentBooking";
-import Paid from "../Pages/Booking/Paid/Paid";
+import Paid from "../Pages/Booking/Confirme/Confirme";
 import BlogsDetailsPage from "../Pages/Blogs/BlogDetaile/BlogDetaile";
 import PropertyRoomFacilities from "../Pages/Company/RoomFacilites/RoomFacilities";
 import FacilitesForHotel from "../Pages/Company/HotelFacilites/HotelFacilites";
+import Confirmed from "../Pages/Booking/Confirme/Confirme";
+import CheckIn from "../Pages/Booking/CheckIn/CheckIn";
 
   
   
@@ -145,12 +147,16 @@ import FacilitesForHotel from "../Pages/Company/HotelFacilites/HotelFacilites";
               element: <Cancle></Cancle>
             },
             {
-              path: "/booking/paid",
-              element: <Paid></Paid>
+              path: "/booking/confirme",
+              element: <Confirmed></Confirmed>
             },
             {
               path: "/booking/complete",
               element: <BookingComplete></BookingComplete>
+            },
+            {
+              path: "/booking/check-in",
+              element: <CheckIn></CheckIn>
             },
             {
               path: "/booking/all",

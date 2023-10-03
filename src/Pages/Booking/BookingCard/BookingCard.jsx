@@ -2,10 +2,16 @@ import React from 'react'
 import { Link } from 'react-router-dom';
 import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
 import { HiOutlineArrowNarrowLeft } from 'react-icons/hi';
+import { toast } from 'react-toastify';
+import axios from 'axios';
+import BASEURL from '../../../../Constants';
 
-const BookingCard = ({ bookingData, index }) => {
-    console.log(bookingData)
+const BookingCard = ({ bookingData, index, actionFuntion }) => {
+    console.log(actionFuntion)
     const { user_id, user_name, booking_status, user_email, user_image, room_title, adult, booking_id, checkin, checkout, quantity, total_amount, contact, child, hotel, created_at, status } = bookingData;
+
+
+
     return (
         <div className="p-2 grid grid-cols-2 md:grid-cols-5 gap-3 bg-white shadow-md rounded-md">
             <div className='user-info flex  gap-2'>
@@ -41,21 +47,41 @@ const BookingCard = ({ bookingData, index }) => {
 
 
                 {
-                    booking_status === 0 ?
-                        <div className="flex justify-center flex-col items-center gap-1">
-                            <button className='btn btn-success btn-xs btn-outline w-full'>Confirm</button>
-                            <button className='btn btn-error btn-xs btn-outline w-full'>Cancel</button>
-                        </div>
-                        :
+                    booking_status === 1 &&
                         <>
+                            <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                            <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-green-400 hover:bg-green-500 border-none text-white font-bold '>Confirme</button>
+                        </>
+                    
+                       
+                }
+                {
+                    booking_status === 2 &&
+                    <>
+                    <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                    <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-blue-400 hover:bg-blue-500 border-none text-white font-bold '>Check In</button>
+                </>
+                }
+                {
+                    booking_status === 3 &&
+                    <>
+                    <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                    <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-yellow-400 hover:bg-yellow-500 border-none text-white font-bold'>Check Out</button>
+                </>
+                }
+                {
+                    booking_status === 4 &&
+                    <>
+                    <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                    <button disabled className='text-xs px-3 rounded-full p-[2px] shadow-md  transition bg-green-200 border-none text-green-600 font-bold '>Completed</button>
+                </>
+                }
+                {
+                    booking_status === 5 &&
+                    <>
                             <span className='text-gray-600 text-sm font-bold'>Status</span>
-                            <span className={`${booking_status === 3 ? " text-red-400 bg-red-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${booking_status === 2 ? "text-green-500 bg-green-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${booking_status === "Pending" ? "text-orange-400 bg-orange-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${booking_status === 1 ? " text-yellow-400 bg-yellow-100 px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>
-                                {
-                                    `${booking_status === 2 ? "Completed" : ""}
-                                     ${booking_status === 1 ? "Paid" : ""}
-                                     ${booking_status === 3 ? "Cancel" : ""}`
-                                }
-                            </span></>
+                            <span  disabled className='text-xs px-3 rounded-full p-[2px] shadow-md  transition bg-red-200 border-none text-red-600 font-bold '>Cancel</span>
+                        </>
                 }
             </div>
         </div>

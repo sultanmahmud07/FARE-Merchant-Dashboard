@@ -4,9 +4,10 @@ import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import BASEURL from "../../../../Constants";
 import Loader from "../../Shared/Loader/Loader";
+import toast from "react-hot-toast";
 
 
-const Paid = () => {
+const CheckIn = () => {
 
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
@@ -24,21 +25,47 @@ const Paid = () => {
                 return response?.data;
             }
         })
-        
+        const handleChckOutBooking = async (bookingData) => {
+            const data = {
+                booking_status: 4
+            }
+            try {
+                const response = await axios.put(`${BASEURL}/partner/partner-bookings-update/${bookingData?.booking_id}`, data,
+                    {
+                        headers: {
+                            Authorization: "Bearer " + localStorage.getItem("token")
+                        }
+                    }
+                )
+                refetch()
+                toast.success(`${response.data.msg}`)
+                console.log(response.data)
+                return response.data;
+            }
+            catch (error) {
+                toast.error(`${error.response.data.message}`);
+                console.log(error.response.data)
+                throw new Error(error.response.data);
+            }
+        }
+
         if (isLoading) {
             return <Loader></Loader>
         }
         console.log(bookings)
     return(
         <div>
-        {bookings?.confirmedBookings.length > 0
+                       <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.checkinBookings.length }</span></h3>   
+
+        {bookings?.checkinBookings.length > 0
             ?
-            <div className="grid grid-cols-1 gap-1 mt-4">
+            <div className="grid grid-cols-1 gap-1 ">
                 {
-                    bookings?.confirmedBookings.map((pending, index) => <BookingCard
+                    bookings?.checkinBookings.map((pending, index) => <BookingCard
                         key={index}
                         index={index}
                         bookingData={pending}
+                        actionFuntion={handleChckOutBooking}
                     ></BookingCard>)
                 }
             </div>
@@ -48,4 +75,4 @@ const Paid = () => {
     </div>
     )
 }
-export default Paid;
+export default CheckIn;

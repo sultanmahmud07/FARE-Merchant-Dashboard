@@ -30,9 +30,10 @@ const RecentBookings = () => {
         console.log(bookings)
     return(
         <div>
-        {bookings?.recentBookings.length > 0
+           <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.recentBookings.length }</span></h3>   
+            {bookings?.recentBookings.length > 0
             ?
-            <div className="grid grid-cols-1 gap-1 mt-4">
+            <div className="grid grid-cols-1 gap-1">
                 {
                     bookings?.recentBookings.map((pending, index) => <BookingCard
                         key={index}

@@ -28,10 +28,12 @@ const BookingComplete = () => {
     }
     console.log(bookings)
     return (
-        <div>
+        <div> 
+                      <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.completeBookings.length }</span></h3>   
+
             {bookings?.completeBookings.length > 0
                 ?
-                <div className="grid grid-cols-1 gap-1 mt-4">
+                <div className="grid grid-cols-1 gap-1 ">
                     {
                         bookings?.completeBookings.map((pending, index) => <BookingCard
                             key={index}

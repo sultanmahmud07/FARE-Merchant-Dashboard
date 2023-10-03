@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useEffect, useState } from 'react';
 import { LuImagePlus } from 'react-icons/lu';
 import { MdAddchart } from 'react-icons/md';
 import SliderCard from '../SliderCard/SliderCard';
@@ -94,9 +94,12 @@ const LeftSlider = () => {
 
 
 
+
+
     if (isLoading) {
         return <Loader></Loader>
     }
+    // console.log(sliderData.data)
     return (
         <div className=''>
             {addActive ? (

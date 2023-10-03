@@ -1,4 +1,4 @@
-import React, { useState } from 'react'
+import React, { useEffect, useState } from 'react'
 import { LuImagePlus } from 'react-icons/lu';
 import { AiOutlineClose } from 'react-icons/ai';
 import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
@@ -12,6 +12,10 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
     const [deleteingSlider, setDeleteingSlider] = useState(null);
+    const [newTitle, setNewTitle] = useState(title);
+    const [newDescription, setNewDescription] = useState(description);
+    const [newLink, setNewLink] = useState(link);
+
 
     const handleEdinImgActive = () => {
         setEditImgActive(true)
@@ -32,20 +36,19 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     const cencelModal = () => {
         setDeleteingSlider(null)
     };
+
     //============================================================
     // <<<<<<<<< Promotion slider Updated function here >>>>>>>>>>
     // ===========================================================
     const handleUpdateSlider = async (sliderInfo) => {
-       
-        const hotelId = localStorage.getItem("hotelId")
+       const hotelId = localStorage.getItem("hotelId")
         // Create the data object
         let data = {
             hotel_id: hotelId,
-            title: "",
-            description: "",
-            link: "",
+            title: newTitle,
+            description: newDescription,
+            link: newLink,
         };
-
         // Check if previewImage is not null and add the image property
         if (previewImage) {
             data = {
@@ -53,14 +56,13 @@ const SliderCard = ({ refetch, sliderInfo }) => {
                 image: previewImage, // Add the new property
             };
         }
-        console.log("Delete Info:", sliderInfo)
+        console.log(data)
         try {
             const response = await axios.put(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, data, {
                 headers: {
                     Authorization: "Bearer " + localStorage.getItem("token")
                 }
             });
-
             toast.success(`${response.data.msg}`)
             console.log(response.data);
             setPreviewImage(null)
@@ -71,9 +73,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
             toast.error(`${error?.response?.data?.message}`)
             throw new Error(error?.response?.data?.message);
         }
-
-
-    }
+     }
 
 
     //============================================================
@@ -99,6 +99,11 @@ const SliderCard = ({ refetch, sliderInfo }) => {
 
     }
 
+useEffect(() => {
+    setNewTitle(sliderInfo?.title)
+    setNewDescription(sliderInfo?.description)
+    setNewLink(sliderInfo?.link)
+},[sliderInfo])
 
     return (
         <form  className="form w-full flex  shadow-md rounded-md p-5">
@@ -173,22 +178,22 @@ const SliderCard = ({ refetch, sliderInfo }) => {
                     <div className="w-full md:w-3/4">
                         <div className="form-control w-full">
                             <label className="label">
-                                <span className="label-text">Title : {title} </span>
+                                <span className="label-text">Title</span>
                             </label>
-                            <input name="title" type="text" defaultValue={title} placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
+                            <input name="title" type="text" value={newTitle} onChange={(e) => setNewTitle(e.target.value)} placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
                         </div>
                         <div className="grid grid-cols-2 gap-2 w-full">
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">discripttion</span>
                                 </label>
-                                <textarea name='disc' defaultValue={description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
+                                <textarea name='disc' value={newDescription} onChange={(e) => setNewDescription(e.target.value)} className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
                             </div>
                             <div className="form-control">
                                 <label className="label">
                                     <span className="label-text">Link (optional)</span>
                                 </label>
-                                <textarea name='link' defaultValue={link} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provite Your Link"></textarea>
+                                <textarea name='link' value={newLink} onChange={(e) => setNewLink(e.target.value)} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provite Your Link"></textarea>
                             </div>
                         </div>
                     </div>

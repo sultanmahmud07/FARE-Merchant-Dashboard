@@ -31,11 +31,11 @@ const Paid = () => {
         console.log(bookings)
     return(
         <div>
-        {bookings?.paidBookings.length > 0
+        {bookings?.confirmedBookings.length > 0
             ?
             <div className="grid grid-cols-1 gap-1 mt-4">
                 {
-                    bookings?.paidBookings.map((pending, index) => <BookingCard
+                    bookings?.confirmedBookings.map((pending, index) => <BookingCard
                         key={index}
                         index={index}
                         bookingData={pending}

@@ -8,6 +8,7 @@ import { useQuery } from '@tanstack/react-query';
 import BASEURL from '../../../../Constants';
 import Loader from '../../Shared/Loader/Loader';
 import MiddleSliderCard from './MiddleSliderCard/MiddleSliderCard';
+import SliderCard from '../SliderCard/SliderCard';
 
 const MiddleSlider = () => {
     const [addActive, setAddActive] = useState(false);
@@ -171,12 +172,19 @@ const MiddleSlider = () => {
                 <div className="mt-8">
                     <h3 className='text-xl font-semibold text-gray-600'>Already added Slider !!</h3>
                     <div className="flex flex-col gap-5">
-                        {sliderData?.data.map((slider, i) => (
+                        {/* {sliderData?.data.map((slider, i) => (
                             <MiddleSliderCard
                             key={i}
                             sliderInfo={slider}
                             refetch={refetch}
                         ></MiddleSliderCard>
+                        ))} */}
+                          {sliderData?.data.map((slider, i) => (
+                            <SliderCard
+                            key={i}
+                            sliderInfo={slider}
+                            refetch={refetch}
+                        ></SliderCard>
                         ))}
                     </div>
                 </div>

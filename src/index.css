@@ -96,6 +96,21 @@ border-top-right-radius: 0.75rem;
   bottom:-40% ;
   left: 2% ;
 }
+.change-container{
+  transition: 0.5s;
+}
+.change-container:hover{
+ 
+  background-color: rgba(0, 0, 0, 0.384);
+}
+.change-image{
+  display: none;
+  transition: 0.5s;
+}
+.change-container:hover .change-image{
+  display: block;
+}
+
 .category_items{
   border-bottom: 2px solid rgba(80, 80, 250, 0);
   cursor: pointer;

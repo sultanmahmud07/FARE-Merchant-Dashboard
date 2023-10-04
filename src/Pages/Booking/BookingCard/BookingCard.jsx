@@ -49,8 +49,8 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                 {
                     booking_status === 1 &&
                         <>
-                            <span className='text-gray-600 text-sm font-semibold'>Status</span>
-                            <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-green-400 hover:bg-green-500 border-none text-white font-bold '>Confirme</button>
+                            <span className='text-gray-600 text-sm font-semibold'>Next</span>
+                            <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-green-400 hover:bg-green-500 border-none text-white font-bold '>Confirme</button>
                         </>
                     
                        
@@ -58,29 +58,29 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                 {
                     booking_status === 2 &&
                     <>
-                    <span className='text-gray-600 text-sm font-semibold'>Status</span>
-                    <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-blue-400 hover:bg-blue-500 border-none text-white font-bold '>Check In</button>
+                    <span className='text-gray-600 text-sm font-semibold'>Next</span>
+                    <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-blue-400 hover:bg-blue-500 border-none text-white font-bold '>Check In</button>
                 </>
                 }
                 {
                     booking_status === 3 &&
                     <>
-                    <span className='text-gray-600 text-sm font-semibold'>Status</span>
-                    <button onClick={() => actionFuntion(bookingData)} className='text-xs px-3 rounded-full p-[2px] shadow-md transition bg-yellow-400 hover:bg-yellow-500 border-none text-white font-bold'>Check Out</button>
+                    <span className='text-gray-600 text-sm font-semibold'>Next</span>
+                    <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-yellow-400 hover:bg-yellow-500 border-none text-white font-bold'>Check Out</button>
                 </>
                 }
                 {
                     booking_status === 4 &&
                     <>
                     <span className='text-gray-600 text-sm font-semibold'>Status</span>
-                    <button disabled className='text-xs px-3 rounded-full p-[2px] shadow-md  transition bg-green-200 border-none text-green-600 font-bold '>Completed</button>
+                    <button disabled className='text-xs px-3 rounded-full p-[2px] shadow-md w-[90px] flex items-center justify-center transition bg-green-50 border-none text-green-600 font-bold '>Completed</button>
                 </>
                 }
                 {
                     booking_status === 5 &&
                     <>
                             <span className='text-gray-600 text-sm font-bold'>Status</span>
-                            <span  disabled className='text-xs px-3 rounded-full p-[2px] shadow-md  transition bg-red-200 border-none text-red-600 font-bold '>Cancel</span>
+                            <span  disabled className='text-xs w-[90px] px-3 rounded-full p-[2px] flex items-center justify-center shadow-md  transition bg-red-50 border-none text-red-600 font-bold '>Cancel</span>
                         </>
                 }
             </div>

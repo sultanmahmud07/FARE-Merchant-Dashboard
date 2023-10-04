@@ -11,16 +11,16 @@ const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
     const handleClose = () => {
         setUpdate(true)
     }
-    const handleImageChange = (e) => {
-        const file = e.target.files[0];
-        setSelectedImage(file);
+    // const handleImageChange = (e) => {
+    //     const file = e.target.files[0];
+    //     setSelectedImage(file);
 
-        const reader = new FileReader();
-        reader.onload = () => {
-            setPreviewImage(reader.result);
-        };
-        reader.readAsDataURL(file);
-    };
+    //     const reader = new FileReader();
+    //     reader.onload = () => {
+    //         setPreviewImage(reader.result);
+    //     };
+    //     reader.readAsDataURL(file);
+    // };
 
     const handleProfileData = async (event) => {
         event.preventDefault()
@@ -39,7 +39,7 @@ const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
             gender,
             phone: parsonalNum,
             address: permanentAdd,
-            image: previewImage
+            // image: previewImage
         }
         handleProfileInfoAdd(partnerData)
 
@@ -89,40 +89,7 @@ const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
                         </label>
                         <input defaultValue={ProfileInfo?.profile[0].address}  name='permanentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
                     </div>
-                    <div className="form-control w-full">
-                        <div className="flex items-center justify-center">
-                            <input 
-                                type="file"
-                                id="image"
-                                name="image"
-                                accept="image/*"
-                                className="hidden input-fild w-full bg-white"
-                                onChange={handleImageChange}
-                            />
-                            <div className="flex items-center justify-start flex-col gap-1 w-full h-full rounded-md">
-                                {previewImage ? (
-                                    <img
-                                        src={previewImage}
-                                        alt="Selected Image"
-                                        className="w-full h-full shadow mr-2 "
-                                    />
-                                ) : (
-                                    <span className="mr-2 text-xs font-semibold text-green-600"></span>
-                                )}
-                                {previewImage ? (
-                                    <span className='text-xs bg-green-300 py-1 px-2 rounded-xl cursor-pointer' onClick={() => document.getElementById('image').click()}>Change image</span>
-                                ) : (
-                                    <button
-                                        type="button"
-                                        className="w-full rounded-md text-4xl md:mt-2 px-12 py-12 flex items-center justify-center text-gray-500 bg-[#F9FAFD] border-dashed p-3"
-                                        onClick={() => document.getElementById('image').click()}
-                                    >
-                                        <LuImagePlus />
-                                    </button>
-                                )}
-                            </div>
-                        </div>
-                    </div>
+                    
                 </div>
                 : 
                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 gap-x-8 ">

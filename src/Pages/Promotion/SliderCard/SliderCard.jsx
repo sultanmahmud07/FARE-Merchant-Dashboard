@@ -41,7 +41,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     // <<<<<<<<< Promotion slider Updated function here >>>>>>>>>>
     // ===========================================================
     const handleUpdateSlider = async (sliderInfo) => {
-       const hotelId = localStorage.getItem("hotelId")
+        const hotelId = localStorage.getItem("hotelId")
         // Create the data object
         let data = {
             hotel_id: hotelId,
@@ -73,7 +73,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
             toast.error(`${error?.response?.data?.message}`)
             throw new Error(error?.response?.data?.message);
         }
-     }
+    }
 
 
     //============================================================
@@ -99,14 +99,14 @@ const SliderCard = ({ refetch, sliderInfo }) => {
 
     }
 
-useEffect(() => {
-    setNewTitle(sliderInfo?.title)
-    setNewDescription(sliderInfo?.description)
-    setNewLink(sliderInfo?.link)
-},[sliderInfo])
+    useEffect(() => {
+        setNewTitle(sliderInfo?.title)
+        setNewDescription(sliderInfo?.description)
+        setNewLink(sliderInfo?.link)
+    }, [sliderInfo])
 
     return (
-        <form  className="form w-full flex  shadow-md rounded-md p-5">
+        <form className="form w-full flex  shadow-md rounded-md p-5">
             <div className="md:w-1/4 w-full mt-3">
                 <div className="flex items-center justify-center">
                     {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}
@@ -153,11 +153,11 @@ useEffect(() => {
                                         onClick={() => document.getElementById('image').click()}
                                     >
                                         {previewImage ?
-                                        <img
-                                        src={previewImage}
-                                        alt="Selected Image"
-                                        className="w-full h-full shadow m-2 "
-                                    />
+                                            <img
+                                                src={previewImage}
+                                                alt="Selected Image"
+                                                className="w-full h-full shadow m-2 "
+                                            />
                                             :
                                             <img className='full' src={image} alt="" />
                                         }

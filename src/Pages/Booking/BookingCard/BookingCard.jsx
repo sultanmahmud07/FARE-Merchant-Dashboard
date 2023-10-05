@@ -7,7 +7,7 @@ import axios from 'axios';
 import BASEURL from '../../../../Constants';
 
 const BookingCard = ({ bookingData, index, actionFuntion }) => {
-    console.log(actionFuntion)
+    console.log(bookingData)
     const { user_id, user_name, booking_status, user_email, user_image, room_title, adult, booking_id, checkin, checkout, quantity, total_amount, contact, child, hotel, created_at, status } = bookingData;
 
 
@@ -24,19 +24,19 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                 </div>
                 <div className="flex flex-col mt-1">
                     <Link to={`/user/details/${booking_id}`}>
-                        <p className='text-gray-600 text-sm hover:text-blue-500 font-bold'>{user_name}</p>
+                        <p className='text-gray-600 capitalize text-sm hover:text-blue-500 font-bold'>{user_name}</p>
                     </Link>
                     <span className='text-xs font-semibold'>{user_email}</span>
                 </div>
             </div>
             <div className="flex flex-col justify-center">
-                <h3 className='text-gray-600 text-sm font-bold'>{room_title}</h3>
-                <p className='text-sm font-semibold text-gray-500'>Total room: {quantity}</p>
+                <Link to={`/booking/${index + 1}`}><p className='text-gray-600 hover:text-blue-400 font-bold text-sm '>Order Id: <span className=' hover:text-blue-600 '>{booking_id}</span></p></Link>
+                <p className='text-sm text-gray-600 font-semibold'>Total Amount: BDT <span>{total_amount}</span></p>
 
             </div>
             <div className="flex flex-col justify-center">
-                <p className='text-sm text-gray-600 font-bold'>Total Amount: $<span>{total_amount}</span></p>
-                <Link to={`/booking/${index + 1}`}><p className='text-gray-600 font-semibold text-sm'>Order Id: <span className=' hover:text-blue-600 '>{booking_id}</span></p></Link>
+                <p className='text-sm font-semibold text-gray-500'>Total room: {quantity}</p>
+                <h3 className='text-gray-600 text-sm font-semibold'>{room_title}</h3>
 
             </div>
             <div className="flex flex-col justify-center gap-1">
@@ -50,7 +50,7 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                     booking_status === 1 &&
                         <>
                             <span className='text-gray-600 text-sm font-semibold'>Next</span>
-                            <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-green-400 hover:bg-green-500 border-none text-white font-bold '>Confirme</button>
+                            <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-green-400 hover:bg-green-500 border-none text-white font-bold '>Confirm</button>
                         </>
                     
                        

@@ -2,7 +2,7 @@
 import { Link } from "react-router-dom";
 import logo from "../../assets/Logo/logo.png";
 import { toast } from "react-toastify";
-import { useContext } from "react";
+import { useContext, useEffect } from "react";
 import { useNavigate } from "react-router-dom/dist";
 import BASEURL from "../../../Constants";
 import axios from "axios";
@@ -36,7 +36,7 @@ const Navber = () => {
     }
 
   // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
-  const { data: profileData = [], refetch, isLoading } = useQuery({
+  const { data: profileData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['profileData'],
     queryFn: async () => {
       const response = await axios.get(`${BASEURL}/partner/partner-profile`,
@@ -48,11 +48,20 @@ const Navber = () => {
           }
         }
       )
+     
       return response.data;
     }
   })
-//   console.log(profileData)
-
+// if(error?.response?.data?.message == "Unauthenticated"){
+//         console.log("LogOut")
+//     }
+// useEffect(() => {
+//     console.log(error?.response?.data?.message)
+//     // if(error?.response?.data?.message == "Unauthenticated"){
+//     //     console.log("LogOut")
+//     // }
+// },[])
+// console.log("Respons:", error?.response?.data?.message)
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
@@ -85,13 +94,16 @@ const Navber = () => {
                         </label>
                         <ul tabIndex={0} className="menu menu-compact dropdown-content mt-3 p-2 shadow bg-base-100 rounded-box w-52">
                             <li>
-                                <Link to="/profile" className="justify-between">
+                                <Link to="/profile" className="justify-between items-center">
                                     Profile
-                                    <span className="badge">New</span>
+                                    {
+                                       profileData?.name ?  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">{profileData?.name}</span> :  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">your name</span>
+                                    }
+                                    
                                 </Link>
                             </li>
-                            <li><Link to="my-property">My Property</Link></li>
-                            <li><Link>Settings</Link></li>
+                            <li><Link to="/company">My Property</Link></li>
+                            <li><Link to="/categories">Manage Room</Link></li>
                             {
                                 token ? <li onClick={handleSignOut}><Link>Logout</Link></li> : <li><Link to="/login">Sign In</Link></li>
                             }

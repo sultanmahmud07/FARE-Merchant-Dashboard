@@ -217,6 +217,28 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         }
     }
 
+   //=====================================================
+    //       This code for Reset facilities   
+    //======================================================
+    const handleResetFacilities = async () =>{
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/partner-room-facilities-delete/${roomInfo?.id}`, {
+                headers: {
+                    Authorization: "Bearer " + localStorage.getItem("token")
+                }
+            });
+            // toast.success(`${response.data.msg}`)
+            console.log(response.data);
+            ModifyCatergoryDataFetch(sendCategory?.id)
+            // setIsUpdate(false)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            // setIsUpdate(false)
+            throw new Error(error?.response?.data?.message);
+        }
+    }
 
 
     // if(isLoading) {
@@ -376,6 +398,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                             facilitiesData={facilitiesData}
                             selectedFacilities={selectedFacilities}
                                     setSelectedFacilities={setSelectedFacilities}
+                                    handleResetFacilities={handleResetFacilities}
                         ></ManageFacilites>
                         }
                     </div>

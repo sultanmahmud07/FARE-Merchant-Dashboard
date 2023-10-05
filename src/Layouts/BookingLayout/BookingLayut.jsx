@@ -17,7 +17,7 @@ const BookingLayout = () => {
             route: "/pending"
         },
         {
-            title: 'Confirme',
+            title: 'Confirm',
             route: "/confirme"
         },
         {

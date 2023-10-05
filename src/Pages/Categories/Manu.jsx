@@ -53,6 +53,9 @@ const Menu = ({ sendCategory }) => {
       throw new Error(error.response.data.message);
     }
   }
+  // useEffect(() => {
+  //   localStorage.setItem("activeManu", activeMenu)
+  // },[activeMenu])
   //===========================================================
   //        <<<< Room facilities data fatching here >>>>
   //============================================================
@@ -92,6 +95,7 @@ const Menu = ({ sendCategory }) => {
   if (hotelDataloading) {
     return <Loader></Loader>
   }
+  console.log(activeMenu)
   return (
     <div className="">
       <div className="bg-[#F9FAFD] pt-1">
@@ -134,7 +138,7 @@ const Menu = ({ sendCategory }) => {
 
       <div className="ll">
         {
-          hotelData?.room_details ?
+          hotelData?.room_details?.length > 0 ?
 
             <div className={`p-5 bg-white ${addHotel ? 'hidden' : 'block'}`}>
               {hotelData?.room_details?.map((menuItem) =>{

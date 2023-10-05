@@ -32,7 +32,7 @@ const TopItems = () => {
             color_2: "#ade8f4",
         },
     ]
-    console.log(items.color)
+    // console.log(items.color)
     return (
         // <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
         //     {

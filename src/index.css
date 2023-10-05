@@ -143,6 +143,7 @@ border-top-right-radius: 0.75rem;
   border-top-right-radius: 8px;
 }
 .cread_category_box{
+  width: 200px;
    box-shadow: 0 0 2px;
    padding-left: 2px;
 }

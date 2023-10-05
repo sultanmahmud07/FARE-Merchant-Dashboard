@@ -4,16 +4,10 @@ import BASEURL from "../../../../Constants";
 import { LuDatabaseBackup } from 'react-icons/lu';
 import { useEffect } from "react";
 
-const ManageFacilites = ({setChangeFacilities, room_facility, facilitiesData, selectedFacilities, setSelectedFacilities }) => {
+const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilities, facilitiesData, selectedFacilities, setSelectedFacilities }) => {
     // const [selectedFacilities, setSelectedFacilities] = useState([...room_facility]);
 
 
-   //=====================================================
-    //       This code for Reset facilities   
-    //======================================================
-    const handleResetFacilities = () =>{
-        console.log(room_facility)
-    }
 
  useEffect(() => {
     setSelectedFacilities([...room_facility])

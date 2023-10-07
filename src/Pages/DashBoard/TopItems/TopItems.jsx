@@ -1,7 +1,13 @@
+import React, {  useState } from 'react';
 import { FaHotel } from 'react-icons/fa';
 import { AiOutlineDollar } from 'react-icons/ai';
 import { BsCardChecklist } from 'react-icons/bs';
 import { FaUsers } from 'react-icons/fa';
+import { GiCarKey } from 'react-icons/gi';
+import { BsBookmarkCheck } from 'react-icons/bs';
+import { FaLaptopHouse } from 'react-icons/fa';
+import "./topItems.css";
+
 const TopItems = () => {
     const items = [
         {
@@ -34,25 +40,88 @@ const TopItems = () => {
     ]
     // console.log(items.color)
     return (
-        // <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
-        //     {
-        //         items.map(item => {
-        //             return (
-        //                 <div key={item.id} className={`flex text-gray-600 items-center bg-gradient-to-r from-[#84e7fdc5] to-[#2f6ebb91] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
-        //                     <div className=" text-gray-500 font-semibold text-5xl">
-        //                         {item.icon}
-        //                     </div>
-        //                     <div className="">
-        //                         <p className='text-sm font-semibold'>{item.title}</p>
-        //                         <span className='text-lg font-bold'>200 K</span>
-        //                     </div>
-        //                 </div>
-        //             )
-        //         })
-        //     }
-        // </div>
-        <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
-            {/* card - 1 */}
+           <>
+                <div className="grid grid-cols-4 gap-4 ">
+                    <div className="col-md-6 col-xl-3">
+                        <article className="stat-cards-item shadow-md">
+                            <div className="stat-cards-icon primary">
+                                <GiCarKey/>
+                            </div>
+                            <div className="stat-cards-info">
+                                <p className="stat-cards-info__num">2542</p>
+                                <p className="stat-cards-info__title">Total booking</p>
+                                <p className="stat-cards-info__progress">
+                          <span className="stat-cards-info__profit success"> 222500 </span>
+                                    <span className="text-xs">BD Taka</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div className="col-md-6 col-xl-3">
+                        <article className="stat-cards-item shadow-md">
+                            <div className="stat-cards-icon warning">
+                               <BsBookmarkCheck/>
+                            </div>
+                            <div className="stat-cards-info">
+                                <p className="stat-cards-info__num">24</p>
+                                <p className="stat-cards-info__title">Today's booking</p>
+                                <p className="stat-cards-info__progress">
+                                <span className="stat-cards-info__profit ">
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>32323</span>
+                                <span className="text-xs"> Yesterday</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    {/* <div className="col-md-6 col-xl-3">
+                        <article className="stat-cards-item shadow-md">
+                            <div className="stat-cards-icon purple">
+                                <i data-feather="file" aria-hidden="true"></i>
+                            </div>
+                            <div className="stat-cards-info">
+                                <p className="stat-cards-info__num">224</p>
+                                <p className="stat-cards-info__title">Monthly booking</p>
+                                <p className="stat-cards-info__progress">
+                                <span className="stat-cards-info__profit {{ $monthViewCount->increase ? 'success' : 'danger' }}">
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>16710</span>
+                                <span className="text-xs"> Last month</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div> */}
+                      <div className="col-md-6 col-xl-3">
+                        <article className="stat-cards-item shadow-md">
+                            <div className="stat-cards-icon purple">
+                                <FaLaptopHouse/>
+                            </div>
+                            <div className="stat-cards-info">
+                                <p className="stat-cards-info__num">224</p>
+                                <p className="stat-cards-info__title">Total rooms</p>
+                                <p className="stat-cards-info__progress">
+                                <span className="stat-cards-info__profit {{ $monthViewCount->increase ? 'success' : 'danger' }}">
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>25</span>
+                                <span className="text-xs">Category</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                    <div className="col-md-6 col-xl-3">
+                        <article className="stat-cards-item shadow-md">
+                            <div className="stat-cards-icon success">
+                            <FaUsers />
+                            </div>
+                            <div className="stat-cards-info">
+                                <p className="stat-cards-info__num">1600</p>
+                                <p className="stat-cards-info__title">Total guest</p>
+                                <p className="stat-cards-info__progress">
+                          <span className="stat-cards-info__profit warning">Last 17</span>
+                                    <span className="text-xs">Month</span>
+                                </p>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+        {/* <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
             <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#84e7fdb6] to-[#2f6ebb91] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
                 <div className=" text-gray-500 font-semibold text-5xl">
                 <FaHotel />
@@ -62,7 +131,6 @@ const TopItems = () => {
                     <span className='text-lg font-bold'>40 K</span>
                 </div>
             </div>
-            {/* card - 1 */}
             <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#baf2e9] to-[#bad7f2] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
                 <div className=" text-gray-500 font-semibold text-5xl">
                 <BsCardChecklist />
@@ -72,7 +140,6 @@ const TopItems = () => {
                     <span className='text-lg font-bold'>200 K</span>
                 </div>
             </div>
-            {/* card - 1 */}
             <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#29bf12b6] to-[#aaff4fa1] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
                 <div className=" text-gray-500 font-semibold text-5xl">
                 <AiOutlineDollar />
@@ -82,7 +149,6 @@ const TopItems = () => {
                     <span className='text-lg font-bold'>10 K</span>
                 </div>
             </div>
-            {/* card - 1 */}
             <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#f1c0e8] to-[#cfbaf0] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
                 <div className=" text-gray-500 font-semibold text-5xl">
                 <FaUsers />
@@ -92,7 +158,8 @@ const TopItems = () => {
                     <span className='text-lg font-bold'>5K</span>
                 </div>
             </div>
-        </div>
+        </div> */}
+        </>
     )
 }
 export default TopItems;

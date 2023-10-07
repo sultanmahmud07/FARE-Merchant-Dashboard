@@ -1,9 +1,33 @@
 import { useParams } from "react-router-dom";
 import { BsCheckLg } from 'react-icons/bs';
 import visa from "../../../assets/booking-img/visa.png"
+import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
 import SingleBookingCard from "./SingleBookingCard/SingleBookingCard";
+import BASEURL from "../../../../Constants";
+import Loader from "../../Shared/Loader/Loader";
 
 const BookingDetails = () => {
+    const { id } = useParams()
+      // <<<<<<<<< Booking Details info Data Recived >>>>>>>>>>
+  const { data: bookingDetails = [], isLoading } = useQuery({
+    queryKey: ['bookingDetails'],
+    queryFn: async () => {
+      try {
+        const response = await axios.get(`${BASEURL}/partner/partner-booking-details/${id}`, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + localStorage.getItem('token'),
+          },
+        });
+        return response.data;
+      } catch (error) {
+        console.log( error)
+        throw error;
+      }
+    },
+  });
     const order = [
         {
           id: 2
@@ -21,13 +45,16 @@ const BookingDetails = () => {
           id: 2
         },
       ]
-  
+      if (isLoading) {
+        return <Loader></Loader>
+      }
+      console.log(bookingDetails)
     return (
         <div className="main">
             <div className="bg-white">
                 <div className="bookin_details text-gray-600">
                     <div className="p-5  rounded-md shadow-xl my-3">
-                        <h2 className="font-bold text-xl">Order Details: #2737</h2>
+                        <h2 className="font-bold text-xl">Booking Id: #{id}</h2>
                         <span className="text-sm mb-2 text-gray-400">April 21, 2019, 5:33 PM</span>
                         <div className="flex items-center mt-2 gap-3">
                             <h6 className="font-semibold">Status: </h6><span className="bg-green-100 text-green-600 p-1 text-xs rounded-2xl px-2 font-semibold flex items-center gap-2">Completed <BsCheckLg /></span>
@@ -63,29 +90,20 @@ const BookingDetails = () => {
             </div> */}
             {/* User Booking list container  */}
             <div className="bg-white p-5">
-                <div className=" w-full bg-white shadow-md  mt-7 pb-5">
-                    <div className="px-5 py-2  bg-[#EDF2F9]">
-                        <div className="grid grid-cols-2 md:grid-cols-4">
-                            <div className="ll">
-                                Room
-                            </div>
-                            <div className="ll">
-                                Room
-                            </div>
-                            <div className="text-center">
-                                Date
-                            </div>
-                            <div className="text-center">
-                                Price
-                            </div>
-                        </div>
-                    </div>
-                    <div className="flex flex-col gap-1 mb-3">
+                <div className=" w-full  mt-7 pb-5">
+                   <div className="flex flex-col gap-4 mb-3">
                         {
-                            order.map((order, i) => <SingleBookingCard
-                                key={i}
-                                order={order}
-                            ></SingleBookingCard>)
+                            order.map((order, i) =>{
+                                return(
+                                    <SingleBookingCard
+                                    key={i}
+                                    index={i}
+                                    order={order}
+                                ></SingleBookingCard>
+                                )
+                            }
+                           
+                            )
                         }
                     </div>
                     <div className="caculation w-full flex flex-col items-end justify-end mb-8 mt-5">

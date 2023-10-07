@@ -1,15 +1,16 @@
 
 import { Link } from "react-router-dom";
 import logo from "../../assets/Logo/logo.png";
-import { toast } from "react-toastify";
-import { useContext, useEffect } from "react";
+import { useState } from "react";
 import { useNavigate } from "react-router-dom/dist";
 import BASEURL from "../../../Constants";
 import axios from "axios";
 import { useQuery } from "@tanstack/react-query";
+import toast from "react-hot-toast";
 
 
 const Navber = () => {
+    const [authenticated, setAuthenticated] = useState("")
     // const { user } = useContext(AuthContext)
     const token = localStorage.getItem("token")
     const navigate = useNavigate()
@@ -39,28 +40,31 @@ const Navber = () => {
   const { data: profileData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['profileData'],
     queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/partner-profile`,
-        {
+      try {
+        const response = await axios.get(`${BASEURL}/partner/partner-profile`, {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
-          }
-        }
-      )
-     
-      return response.data;
-    }
-  })
-// if(error?.response?.data?.message == "Unauthenticated"){
-//         console.log("LogOut")
-//     }
-// useEffect(() => {
-//     console.log(error?.response?.data?.message)
-//     // if(error?.response?.data?.message == "Unauthenticated"){
-//     //     console.log("LogOut")
-//     // }
-// },[])
+            Authorization: 'Bearer ' + localStorage.getItem('token'),
+          },
+        });
+        return response.data;
+      } catch (error) {
+        setAuthenticated(error?.response?.data?.message)
+        console.log("Respons:", error?.response?.data?.message)
+        throw error;
+      }
+    },
+  });
+
+//   Check Authentication 
+  if (authenticated === 'Unauthenticated.') {
+    localStorage.clear();
+    navigate('/')
+    console.log("LogOut")
+    toast.success("Unauthenticated. Please login again!")
+    setAuthenticated("")
+  }
 // console.log("Respons:", error?.response?.data?.message)
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
@@ -86,7 +90,7 @@ const Navber = () => {
                         <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                             <div className="w-10 rounded-full">
                                 {isLoading ? <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" /> : <> {
-                                    profileData?.profile[0] ?  <img src={profileData?.profile[0].image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
+                                    profileData?.profile[0]?.image ?  <img src={profileData?.profile[0]?.image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
                                 }</> }
                                
 

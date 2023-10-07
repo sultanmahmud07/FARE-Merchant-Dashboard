@@ -34,7 +34,7 @@ const Profile = () => {
 
 
   // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
-  const { data: profileData = [], refetch, isLoading } = useQuery({
+  const { data: profileData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['profileData'],
     queryFn: async () => {
       const response = await axios.get(`${BASEURL}/partner/partner-profile`,
@@ -46,9 +46,15 @@ const Profile = () => {
           }
         }
       )
+      console.log("Profile Error:", response)
       return response.data;
     }
   })
+
+  console.log("Profile Error:", error)
+  useEffect( () => {
+    // console.log("Profile Error:", error)
+  },[profileData, isLoading, error])
   // <<<<<<<<<<<< Profile information added function here >>>>>>>>>>>>>>>
   const handleProfileInfoAdd = async (partnerData) => {
     try {
@@ -80,7 +86,7 @@ const Profile = () => {
         }
       });
       refetch()
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response?.data?.msg}`)
       setPreviewImage(null)
       console.log(response.data);
       return response.data;

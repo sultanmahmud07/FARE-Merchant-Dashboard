@@ -99,6 +99,10 @@ border-top-right-radius: 0.75rem;
 .change-container{
   transition: 0.5s;
 }
+.facility-item-card{
+  max-height: 260px;
+  overflow-y: scroll;
+}
 .change-container:hover{
  
   background-color: rgba(0, 0, 0, 0.384);

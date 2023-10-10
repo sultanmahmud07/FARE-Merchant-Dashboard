@@ -24,7 +24,7 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
         }
     };
 
-    console.log(selectedFacilities);
+    console.log("Selected Facility:",selectedFacilities);
     return (
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
@@ -35,9 +35,9 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
                     {
                         facilitiesData?.map((facilite, i) => {
                             return (
-                                <div key={i} className="shadow-lg p-2  rounded-md">
+                                <div key={i} className="shadow-lg p-2  rounded-md pb-2">
                                     <p className="font-bold text-sm mt-2">{facilite.title}</p>
-                                    <div className="">
+                                    <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {
                                                 return (

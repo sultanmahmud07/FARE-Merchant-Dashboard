@@ -42,7 +42,7 @@ const handleFacilitiesClose = () => {
                             return (
                                 <div key={i} className="shadow-lg p-2  rounded-md">
                                     <p className="font-bold text-sm mt-2">{facilite.title}</p>
-                                    <div className="">
+                                    <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {
                                                 return (

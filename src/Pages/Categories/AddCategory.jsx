@@ -236,7 +236,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                 setSelectedImages={setSelectedImages}
                             ></ImageSelectBox>
                         </div>
-                        <div className="  w-full flex justify-center items-center left-0">
+                        <div className=" absolute w-full flex justify-center items-center bottom-2 left-0">
                             <input className="w-11/12  create_room_btn font-bold " type="submit" value={isLoading ? "Loading" : "Create a room"}></input>
                         </div>
                     </div>

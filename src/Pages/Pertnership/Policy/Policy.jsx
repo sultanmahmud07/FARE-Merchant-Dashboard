@@ -10,7 +10,7 @@ const Policy = () => {
                 <img className='w-full' src={policyImg} alt="" />
             </div>
             <div className="right-content">
-                <h1 className='text-4xl font-bold my-3'>Our Website Policy</h1>
+                <h1 className='text-4xl font-bold my-3'>Partner policy</h1>
                 <p>Lorem ipsum dolor sit, amet consectetur adipisicing elit. Tenetur aspernatur quod dolorem, repellendus architecto ex placeat iste sint fugit eligendi ea suscipit amet et quae molestias, doloremque itaque voluptatum in?</p>
                 <p className='text-md font-semibold my-2'>Download our website policy</p>
                 <button className='btn btn-outline btn-sm'>Download</button>

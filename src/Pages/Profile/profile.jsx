@@ -148,9 +148,9 @@ const Profile = () => {
                               <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
                             </div>
                             {
-                              profileData.profile[0].image
+                              profileData?.profile[0]?.image
                                 ?
-                                <img className="w-full h-full shadow " src={profileData.profile[0].image} alt="profile-img" />
+                                <img className="w-full h-full shadow " src={profileData?.profile[0]?.image} alt="profile-img" />
                                 :
                                 <img className="w-full h-full shadow " src="https://intranet.cares.cam.ac.uk/wp-content/uploads/2018/10/dummy-profile-pic-male.jpg" alt="profile-img" />
                             }

@@ -373,7 +373,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                     setSelectedImages={setSelectedImages}
                                 ></ImageChangeBox>
                             </div>
-                            <div className="  w-full flex justify-center items-center left-0">
+                            <div className="absolute bottom-2  w-full flex justify-center items-center left-0">
                                 <input className="w-11/12  create_room_btn font-bold " type="submit" disabled={isUpdate} value={isUpdate ? "Please wait" : "Update Now"}></input>
                             </div>
                         </div>

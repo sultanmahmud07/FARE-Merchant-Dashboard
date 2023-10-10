@@ -42,6 +42,7 @@ const Menu = ({ sendCategory }) => {
           }
         }
       )
+      console.log(response?.data?.data)
       setHotelData(response?.data?.data)
       // default 1st room selected >>>>>>>>>
       setActiveMenu(response?.data?.data?.room_details[0]?.title)

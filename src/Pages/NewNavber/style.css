@@ -20,7 +20,7 @@
   
 .navbar-section-main {
     height: 100vh;
-    background-color: #EEF3F9;
+    /* background-color: #EEF3F9; */
     overflow-y: scroll;
     position: fixed;
     width: 19%;

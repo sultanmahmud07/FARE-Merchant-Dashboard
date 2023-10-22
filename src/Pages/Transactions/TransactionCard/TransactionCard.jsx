@@ -2,7 +2,7 @@ import React from 'react'
 import { Link } from 'react-router-dom';
 
 const TransactionCard = ({ data }) => {
-    const {account, amount, id, method, transaction_id, email, created_at, status, time, booking_id, user, } = data;
+    const {account, amount, id, method, note,  transaction_id, email, created_at, status, time, booking_id, user, } = data;
     console.log(data)
     return (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 w-full bg-white p-2 shadow rounded-lg">
@@ -38,7 +38,8 @@ const TransactionCard = ({ data }) => {
                 <Link to={`/invoice/${id}`}><span className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{transaction_id}</span></Link>
             </div>
             <div className="flex flex-col justify-center">
-                <span className={`${status === "Recevie" ? " text-green-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Completed" ? "text-green-500 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Payment" ? "text-orange-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>{status}</span>
+               <span className='text-xs'>{note}</span>
+                {/* <span className={`${status === "Recevie" ? " text-green-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Completed" ? "text-green-500 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""} ${status === "Payment" ? "text-orange-400 shadow px-3 py-1 text-xs font-bold rounded-xl w-[100px] text-center" : ""}`}>{status}</span> */}
             </div>
         </div>
     )

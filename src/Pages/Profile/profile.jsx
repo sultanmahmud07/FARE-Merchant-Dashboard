@@ -168,9 +168,9 @@ const Profile = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-6 gap-4 pt-14">
               <div className="md:col-span-4">
-                <h2 className="text-xl font-bold ">{profileData.name}</h2>
-                <p className="font-semibold">{profileData.role}</p>
-                {profileData.profile[0] ? <span className="text-sm text-gray-500">{profileData.profile[0].address}</span> : null}
+                <h2 className="text-xl font-bold ">{profileData?.name}</h2>
+                <p className="font-semibold">{profileData?.role}</p>
+                {profileData?.profile[0] ? <span className="text-sm text-gray-500">{profileData?.profile[0]?.address}</span> : null}
                 <span className="w-full  flex items-center gap-5 mt-2">
 
 
@@ -180,8 +180,8 @@ const Profile = () => {
                 <span className="absolute top-[-50px] right-8">{
                   update && <button onClick={hendleEdit} className="btn btn-outline btn-info btn-sm"><LuEdit /></button>
                 }</span>
-                <p className="text-gray-600"><span className="font-semibold">Phone:</span>  {profileData.phone}</p>
-                <p className="text-gray-600"><span className="font-semibold">Email:</span> {profileData.email}</p>
+                <p className="text-gray-600"><span className="font-semibold">Phone:</span>  {profileData?.phone}</p>
+                <p className="text-gray-600"><span className="font-semibold">Email:</span> {profileData?.email}</p>
               </div>
             </div>
           </div>

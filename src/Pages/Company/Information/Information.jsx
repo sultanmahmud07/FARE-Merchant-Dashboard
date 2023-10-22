@@ -101,7 +101,7 @@ const Information = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  console.log(propertyInfo)
+  // console.log(propertyInfo)
   return (
     <div className=' shadow-md pt-4'>
 
@@ -109,7 +109,7 @@ const Information = () => {
         propertyInfo.data ?
           <div className="shadow-md bg-white rounded-md w-full mx-auto mb-4">
             <div className="add_h_d_heater text-gray-600 flex items-center gap-2 bg-[#F9FAFD] py-3 p-16 ">
-              <h2 className='font-bold text-lg'>{propertyInfo.data[0].name}</h2> <span>(4.5)</span><span className='text-yellow-500'><FaStar /></span>
+              <h2 className='font-bold text-lg'>{propertyInfo?.data[0]?.name}</h2> <span>(4.5)</span><span className='text-yellow-500'><FaStar /></span>
             </div>
             <div className="show_info grid grid-cols-2 text-gray-600 gap-2 mt-3 px-16">
               <div className="flex flex-col gap-2 text-sm">

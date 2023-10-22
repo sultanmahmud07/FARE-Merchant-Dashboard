@@ -1,40 +1,43 @@
-import React, { useContext } from 'react';
+import React, { useContext, useState, useEffect } from 'react';
 import { useNavigate, useRouteError } from 'react-router-dom';
-// import { AuthContext } from '../../../contexts/AuthProvider';
 import './Error.css';
-import errorImg from '../../assets/error/error-img.png'
-// import { AuthContext } from '../../../contexts/AuthProvider';
-
 
 const Error = () => {
-//   const {logOut} =useContext(AuthContext);
   const error = useRouteError();
   const navigate = useNavigate();
+  const [countdown, setCountdown] = useState(5); // Initialize countdown to 5 seconds
 
+  useEffect(() => {
+    // Create an interval to decrement the countdown every second
+    const countdownInterval = setInterval(() => {
+      setCountdown((prevCountdown) => prevCountdown - 1);
+    }, 1000);
 
-  const handleSignOut = () => {
-    logOut()
-    .then( () => {
-      navigate('/login')
-    })
-    .catch(error => console.error(error))
-    // console.log("clikd");
-  }
-  // console.log(error);
+    // After 5 seconds, navigate to the desired page
+    if (countdown === 0) {
+      navigate('/');
+    }
+
+    // Cleanup the interval when the component unmounts
+    return () => {
+      clearInterval(countdownInterval);
+    };
+  }, [countdown, navigate]);
+
   return (
-    <div className='container text-center h-screen'>
+    <div className='container text-center flex items-center justify-center h-screen'>
       <div className="">
-        <div>
-          <img className='w-1/4 mx-auto' src={errorImg} alt="" />
-        </div>
-        <h1><span className='ops'>Ops!!</span> An Error Ocurred !</h1>
+        <h1>
+          <span className='ops'>Ops!!</span> An Error Occurred!
+        </h1>
         {error && (
           <div>
-
             <span className='not-f'>{error.statusText || error.message}</span>
-            <br>
-            </br><span className='num '>{error.status}</span>
-            <h4 className='text-xl text-primary'>Please <button onClick={handleSignOut} className='btn btn-outline btn-primary '>Sign Out</button> and log back in</h4>
+            <br></br>
+            <span className='num'>{error.status}</span>
+            <h4 className='font-semibold text-blue-400'>
+              Please wait, page will redirect in <span className='text-red-500 font-bold'>{countdown}</span> seconds.
+            </h4>
           </div>
         )}
       </div>

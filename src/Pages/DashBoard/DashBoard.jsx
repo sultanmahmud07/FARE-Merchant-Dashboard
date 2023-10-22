@@ -271,9 +271,9 @@ const DashBoard = () => {
 
     return (
         <>
-            <div className="p-3 text-gray-600">
+            <div className="mt-4 text-gray-600">
                 <TopItems></TopItems>
-                <div className="grid grid-cols-2 my-7 gap-4">
+                <div className="grid grid-cols-2 my-5 gap-4">
                     <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
                         <div>
                             <span className="text-sm font-semibold">Weekly Sales</span>
@@ -374,7 +374,7 @@ const DashBoard = () => {
 
 
                 {/*<<<<<<<< Yearly Calculate charte here >>>>>>>>>> */}
-                <div className="bg-white my-8 rounded-md shadow-md ">
+                <div className="bg-white my-5 rounded-md shadow-md ">
                     <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-sm text-gray-700 font-bold">Last 1 Year Orders</span></h3>
                     <div className="grid grid-cols-1 p-5 gap-4 h-96 w-full">
                         <YearlyChartDesign></YearlyChartDesign>
@@ -383,7 +383,7 @@ const DashBoard = () => {
 
 
                 {/*<<<<<<<< Bottom tow  charte here >>>>>>>>>> */}
-                <div className="grid grid-cols-1 md:grid-cols-2 my-6 gap-4">
+                <div className="grid grid-cols-1 md:grid-cols-2 my-5 gap-5">
 
                     {/* bottom big chart  */}
                     <div className="bg-white  p-4 rounded-xl">

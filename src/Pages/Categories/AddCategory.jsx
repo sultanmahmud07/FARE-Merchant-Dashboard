@@ -158,7 +158,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 </div>
                 {/* Room DEtails container box  */}
                 <div className="input-container grid grid-cols-1 lg:grid-cols-2 gap-5 ">
-                    <div className="bg-white rounded-xl shadow-xl relative">
+                    <div className="bg-white pb-[90px] rounded-xl shadow-xl relative">
                         <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">

@@ -34,8 +34,8 @@ const Transaction = () => {
     return <Loader></Loader>
 }
   return (
-    <div className="bg-white">
-      <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+    <div className="">
+      <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 ">
         <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>
@@ -55,10 +55,13 @@ const Transaction = () => {
           <h2 className='text-gray-600 text-sm font-bold'>Transaction Id</h2>
         </div>
         <div className="">
-          <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Note</h2>
         </div>
       </div>
-      <div className=' flex flex-col gap-2 px-5 mt-2'>
+      {
+        transactions?.data.length > 0 
+        ?
+        <div className=' flex flex-col gap-2  mt-2'>
         {
           transactions?.data.map((data, i) => <TransactionCard
             key={i}
@@ -66,6 +69,9 @@ const Transaction = () => {
           </TransactionCard>)
         }
       </div>
+      :
+      <p className='font-bold text-xl text-center py-12 text-gray-400'>No transactions available!</p>
+      }
     </div>
   )
 }

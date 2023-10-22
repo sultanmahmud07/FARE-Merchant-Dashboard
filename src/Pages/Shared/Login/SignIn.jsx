@@ -11,6 +11,7 @@ import BASEURL from '../../../../Constants';
 
 const SignIn = () => {
     const [showPassword, setShowPassword] = useState(false);
+    const [loginLoading, setLoginLoading] = useState(false);
     const [error, setError] = useState('')
     const { register, handleSubmit, formState: { errors } } = useForm();
     const { setLoading } = useContext(AuthContext)
@@ -21,6 +22,7 @@ const SignIn = () => {
     };
 
     const handleSignIn = async (data) => {
+        setLoginLoading(true)
         setLoading(false)
         const pertnerData = {
             partnerEmail: data.email,
@@ -56,8 +58,10 @@ const SignIn = () => {
                 // setToken(data.accessToken);
                 //   window.location.reload();
                 navigate('/')
+
             }
             // navigate('/')
+            setLoginLoading(false)
             return response.data;
         }
         catch (error) {
@@ -73,7 +77,7 @@ const SignIn = () => {
             });
 
             console.log(error.response.data)
-
+            setLoginLoading(false)
             throw new Error(error.response.data.message);
         }
 
@@ -125,7 +129,7 @@ const SignIn = () => {
                             <span><Link to='/forget-password' className='text-[#346FB7] font-semibold'>Forget Password</Link></span>
                         </div>
                         <div className="form-control mt-6">
-                            <input type="submit" className="btn btn-sm border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white" value="Sign In" />
+                            <input  type="submit" className="btn btn-sm border-none bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2] transition text-white" value={loginLoading ? "Loading.." : "Sign In"} />
                         </div>
                     </form>
                     <div>

@@ -167,7 +167,7 @@ const AddBlogs = () => {
                                                     {
                                                         blogCategories.map((category, i) => {
                                                             return (
-                                                                <option value={category.id}>{category.name}</option>
+                                                                <option value={category?.id}>{category.name}</option>
                                                             )
                                                         })
                                                     }

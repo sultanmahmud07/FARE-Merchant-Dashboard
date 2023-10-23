@@ -29,7 +29,17 @@ const RecentBookings = () => {
         }
         console.log(bookings)
     return(
-        <div>
+        <>
+        {
+            isLoading ?
+            <>
+            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.recentBookings.length }</span></h3>   
+            <div className="grid grid-cols-1 gap-1">
+              
+            </div>
+            </>
+            :
+            <div>
            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.recentBookings.length }</span></h3>   
             {bookings?.recentBookings.length > 0
             ?
@@ -46,6 +56,8 @@ const RecentBookings = () => {
             <p className="text-gray-400 font-bold text-center pt-36 bg-white h-screen mt-1 shadow-md rounded-md text-xl">No Booking available!</p>
         }
     </div>
+        }
+        </>
     )
 }
 export default RecentBookings;

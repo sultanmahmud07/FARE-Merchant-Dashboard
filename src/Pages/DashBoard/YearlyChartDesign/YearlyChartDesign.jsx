@@ -99,7 +99,7 @@ const YearlyChartDesign = () => {
                     <Tooltip />
                     <Legend />
                     <CartesianGrid strokeDasharray="3 3" />
-                    <Bar dataKey="TK" fill="#16db65" background={{ fill: '#eee' }} />
+                    <Bar dataKey="TK" fill="#44A0D8" background={{ fill: '#eee' }} />
                 </BarChart>
             </ResponsiveContainer>
         </div>

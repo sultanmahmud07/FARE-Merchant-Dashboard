@@ -277,7 +277,7 @@ const DashBoard = () => {
                     <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
                         <div>
                             <span className="text-sm font-semibold">Weekly Sales</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>44K</span> <span className='text-sm'>BDT</span></h6>
+                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
                         </div>
                         <div className="h-24 w-48">
                             <ResponsiveContainer width="100%" height="100%">
@@ -290,7 +290,7 @@ const DashBoard = () => {
                     <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
                         <div>
                             <span className="text-sm font-semibold">Monthly seles</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>120K</span> <span className='text-sm'>BDT</span></h6>
+                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
                         </div>
                         <div className="h-24 w-48">
                             <ResponsiveContainer width="100%" height="100%">

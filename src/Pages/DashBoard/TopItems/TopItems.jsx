@@ -7,6 +7,13 @@ import { GiCarKey } from 'react-icons/gi';
 import { BsBookmarkCheck } from 'react-icons/bs';
 import { FaLaptopHouse } from 'react-icons/fa';
 import "./topItems.css";
+import axios from "axios";
+import { useQuery } from "@tanstack/react-query";
+import toast from "react-hot-toast";
+import BASEURL from '../../../../Constants';
+import Loader from '../../Shared/Loader/Loader';
+import TopItemsLoader from '../../Shared/AllPagesLoader/DashboardLoader/TopItemsLoader/TopItemsLoader';
+
 
 const TopItems = () => {
     const items = [
@@ -38,20 +45,50 @@ const TopItems = () => {
             color_2: "#ade8f4",
         },
     ]
-    // console.log(items.color)
+      // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
+  const { data: dashboardTopData = [], refetch, isLoading, error } = useQuery({
+    queryKey: ['dashboardTopData'],
+    queryFn: async () => {
+      try {
+        const response = await axios.get(`${BASEURL}/partner/partner-dashboard`, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: 'Bearer ' + localStorage.getItem('token'),
+          },
+        });
+        return response.data;
+      } catch (error) {
+        console.log("Respons:", error?.response)
+        throw error;
+      }
+    },
+  });
+
+    console.log(dashboardTopData)
     return (
            <>
-                <div className="grid grid-cols-4 gap-4 ">
+           {
+            isLoading
+            ?
+            <div  className="grid grid-cols-4 gap-4">
+                <TopItemsLoader></TopItemsLoader>
+                <TopItemsLoader></TopItemsLoader>
+                <TopItemsLoader></TopItemsLoader>
+                <TopItemsLoader></TopItemsLoader>
+            </div>
+            :
+            <div className="grid grid-cols-4 gap-4 ">
                     <div className="col-md-6 col-xl-3">
                         <article className="stat-cards-item shadow-md">
                             <div className="stat-cards-icon primary">
                                 <GiCarKey/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">2542</p>
+                                <p className="stat-cards-info__num">0.00</p>
                                 <p className="stat-cards-info__title">Total booking</p>
                                 <p className="stat-cards-info__progress">
-                          <span className="stat-cards-info__profit success"> 222500 </span>
+                          <span className="stat-cards-info__profit success"> 0.00 </span>
                                     <span className="text-xs">BD Taka</span>
                                 </p>
                             </div>
@@ -63,12 +100,12 @@ const TopItems = () => {
                                <BsBookmarkCheck/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">24</p>
+                                <p className="stat-cards-info__num">0.00</p>
                                 <p className="stat-cards-info__title">Today's booking</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit ">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>32323</span>
-                                <span className="text-xs"> Yesterday</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>0.00</span>
+                                <span className="text-xs"> BD Taka</span>
                                 </p>
                             </div>
                         </article>
@@ -95,11 +132,11 @@ const TopItems = () => {
                                 <FaLaptopHouse/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">224</p>
+                                <p className="stat-cards-info__num">0.00</p>
                                 <p className="stat-cards-info__title">Total rooms</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit {{ $monthViewCount->increase ? 'success' : 'danger' }}">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>25</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>0.00</span>
                                 <span className="text-xs">Category</span>
                                 </p>
                             </div>
@@ -111,7 +148,7 @@ const TopItems = () => {
                             <FaUsers />
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">1600</p>
+                                <p className="stat-cards-info__num">0.00</p>
                                 <p className="stat-cards-info__title">Total guest</p>
                                 <p className="stat-cards-info__progress">
                           <span className="stat-cards-info__profit warning">Last 17</span>
@@ -121,6 +158,8 @@ const TopItems = () => {
                         </article>
                     </div>
                 </div>
+           }
+                
         {/* <div className='grid grid-cols-2 md:grid-cols-4 gap-5 my-5'>
             <div className={`flex text-gray-600 items-center bg-gradient-to-r from-[#84e7fdb6] to-[#2f6ebb91] hover:bg-gradient-to-r shadow gap-5 rounded-md p-4 `}>
                 <div className=" text-gray-500 font-semibold text-5xl">

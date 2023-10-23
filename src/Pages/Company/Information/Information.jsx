@@ -116,7 +116,10 @@ const Information = () => {
                 <p className='font-semibold flex items-center gap-4'><span>Name : </span><span className='capitalize'>{propertyInfo?.data[0]?.name}</span></p>
                 <p className='font-semibold flex items-center gap-4'><span>Email : </span><span className='capitalize'>{propertyInfo?.data[0]?.email}</span></p>
                 <p className='font-semibold flex items-center gap-4'><span>Account No : </span><span className='capitalize'>{propertyInfo?.data[0]?.account_id}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{propertyInfo?.data[0]?.admin_commission}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Total Floor : </span><span className='capitalize'>{propertyInfo?.data[0]?.total_floor}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Total Rooms : </span><span className='capitalize'>{propertyInfo?.data[0]?.total_room}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Construction Year: </span><span className='capitalize'>{propertyInfo?.data[0]?.construction_year}</span></p>
+                {/* <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{propertyInfo?.data[0]?.admin_commission}</span></p> */}
               </div>
               {/* Hotel Logo update  */}
               <div className="flex justify-end">
@@ -151,7 +154,7 @@ const Information = () => {
                                 ?
                                 <img className="w-full h-full shadow " src={propertyInfo?.data[0]?.logo} alt="profile-img" />
                                 :
-                                <img className="w-full h-full shadow " src="https://intranet.cares.cam.ac.uk/wp-content/uploads/2018/10/dummy-profile-pic-male.jpg" alt="profile-img" />
+                                <img className="w-full h-full shadow " src="https://assets.hongkiat.com/uploads/psd-text-svg/logo-example.jpg" alt="logo-img" />
                             }
                           </div>
                         )}

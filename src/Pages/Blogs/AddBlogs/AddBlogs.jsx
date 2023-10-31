@@ -33,7 +33,7 @@ const AddBlogs = () => {
         setSlag(formattedName);
     };
     const handleTitleHidden = () => {
-        if (status === 1) {
+        if (status == 1) {
             setStatus(0)
         }
         else {
@@ -204,7 +204,7 @@ const AddBlogs = () => {
                                 <div className="form-control w-full pt-4">
                                     <label onClick={handleTitleHidden} className="cursor-pointer label flex items-center justify-start gap-3">
                                         <span className="label-text">Status</span>
-                                        <input checked={status === 1} type="checkbox" className="checkbox checkbox-xs checkbox-primary" />
+                                        <input checked={status == 1} type="checkbox" className="checkbox checkbox-xs checkbox-primary" />
                                     </label>
                                 </div>
                             </div>

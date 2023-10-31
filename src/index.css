@@ -175,6 +175,18 @@ border-top-right-radius: 0.75rem;
   border-top-right-radius: 8px;
   border-bottom-right-radius: 8px;
 }
+.room_create_btn{
+  background-color: rgba(72, 72, 247, 0.021);
+  border: 2px solid rgb(89, 89, 248);
+  color: rgb(89, 89, 248);
+  border-radius: 50px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+.room_create_btn:hover{
+ background-color: rgb(89, 89, 248);
+ color: white;
+}
 .create_room_btn{
   background-color: rgba(72, 72, 247, 0.021);
   border: 2px solid rgb(89, 89, 248);

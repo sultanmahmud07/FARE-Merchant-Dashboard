@@ -181,7 +181,7 @@ const Categories = () => {
     return (
         <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">
-                <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage your property rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
+                <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
                 <div className="flex gap-3 items-center   border_radian ">
                     {
                         categoryData &&

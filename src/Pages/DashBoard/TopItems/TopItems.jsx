@@ -85,10 +85,10 @@ const TopItems = () => {
                                 <GiCarKey/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">0.00</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.totalBooking}</p>
                                 <p className="stat-cards-info__title">Total booking</p>
                                 <p className="stat-cards-info__progress">
-                          <span className="stat-cards-info__profit success"> 0.00 </span>
+                          <span className="stat-cards-info__profit success"> {dashboardTopData?.totalBookingPrice} </span>
                                     <span className="text-xs">BD Taka</span>
                                 </p>
                             </div>
@@ -100,11 +100,11 @@ const TopItems = () => {
                                <BsBookmarkCheck/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">0.00</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.totalBookingToday}</p>
                                 <p className="stat-cards-info__title">Today's booking</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit ">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>0.00</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{dashboardTopData?.totalBookingPriceToday}</span>
                                 <span className="text-xs"> BD Taka</span>
                                 </p>
                             </div>
@@ -132,11 +132,11 @@ const TopItems = () => {
                                 <FaLaptopHouse/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">0.00</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.totalRoom}</p>
                                 <p className="stat-cards-info__title">Total rooms</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit {{ $monthViewCount->increase ? 'success' : 'danger' }}">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>0.00</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{dashboardTopData?.totalCategory}</span>
                                 <span className="text-xs">Category</span>
                                 </p>
                             </div>
@@ -148,7 +148,7 @@ const TopItems = () => {
                             <FaUsers />
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">0.00</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.totalGuest}</p>
                                 <p className="stat-cards-info__title">Total guest</p>
                                 <p className="stat-cards-info__progress">
                           <span className="stat-cards-info__profit warning">Last 17</span>

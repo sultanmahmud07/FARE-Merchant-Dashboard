@@ -215,12 +215,13 @@ const hotelId = localStorage.getItem("hotelId")
     }
   }
 
-    const facilityItemIds = isHotelFacilites?.map(item => item.facility_items_id);
+    const alreadyFacilityItemIds = isHotelFacilites?.map(item => item.facility_items_id);
+    const facilityItemIds = alreadyFacilityItemIds.map(id => parseInt(id, 10));
 
     if (isLoading) {
         return <Loader></Loader>
     }
-    // console.log("HotelFacilites:",hotelFacilites)
+    console.log("HotelFacilites:",facilityItemIds)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
           <div className="flex justify-between">
@@ -258,8 +259,8 @@ const hotelId = localStorage.getItem("hotelId")
                 {hotelFacilites?.map((facility, i) => {
                     return (
                         <div key={i} className="shadow-lg p-2  rounded-md">
-                            <p className="font-bold text-sm mt-2">{facility.title}</p>
-                            <div className="">
+                            <p className="font-bold text-sm py-2">{facility.title}</p>
+                            <div className="facility-item-card">
                                 {
                                     facility.facility_items.map((item, i) => {
                                         const isFacilityInRoom = facilityItemIds.includes(item.id);
@@ -269,7 +270,7 @@ const hotelId = localStorage.getItem("hotelId")
                                                     <input type="checkbox" className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>
-                                                <span className='text-xs text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
+                                                <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
                                             </div>
                                         )
                                     })

@@ -12,6 +12,7 @@ import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected
 import { useEffect } from 'react';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
+import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
 
 const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
     const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
@@ -25,7 +26,9 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     const [oldFacilities, setOldFacilities] = useState([...room_facility]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [updateFacilities, setUpdateFacilities] = useState([]);
+    const [roomStatus, setRoomStatus] = useState(roomInfo?.status);  //For Room status active.....
     const hotelId = localStorage.getItem("hotelId")
+    const [loader, setLoader] = useState(false);  //For Room status active.....
     // console.log("oldFacility:", oldFacilities)
     // console.log("room info:", roomInfo)
 
@@ -77,7 +80,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
 
     // console.log("UpdateImages:", updateImages)
 
- 
+
     //==============================================================
     //   <<<<<<<<  This is Room Data Delete function >>>>>>>>>>>
     //==============================================================
@@ -129,7 +132,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         else {
             setTitleHiden(1)
         }
-       
+
     }
     // console.log(titleHiden)
     //====================================================================
@@ -183,6 +186,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             food_package: foods,
             smoking: smokPolicy,
             language: language,
+            status: roomStatus,
             parking: 1,
             adult: aduls,
             child: children,
@@ -192,11 +196,11 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             facilities: selectedFacilities
         }
         if (selectedImages.length > 0) {
-          roomData = {
-            ...roomData,
-            images: updateImages
-          } 
-        } 
+            roomData = {
+                ...roomData,
+                images: updateImages
+            }
+        }
         // console.log("New Room Data:", roomData)
         try {
             const response = await axios.put(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, roomData, {
@@ -217,10 +221,10 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         }
     }
 
-   //=====================================================
+    //=====================================================
     //       This code for Reset facilities   
     //======================================================
-    const handleResetFacilities = async () =>{
+    const handleResetFacilities = async () => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-room-facilities-delete/${roomInfo?.id}`, {
                 headers: {
@@ -240,18 +244,30 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         }
     }
 
+    //=====================================================
+    //    This code for Room statuse active or deactive   
+    //======================================================
+    const handleActiveRoom = async (status, id) => {
+        if (status == 1) {
+            setRoomStatus(0)
+            toast("Plese! Save this change.")
+        } else {
+            setRoomStatus(1)
+            toast("Plese! Save this change.")
+        }
+    }
 
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
     return (
         <div>
-            <div className="mb-16 p">
+            <div className="">
                 <form onSubmit={handleRoomUpdated}>
                     <div className='flex justify-between items-center'>
                         <h2 className="font-bold text-blue-400 text-lg"><span className="text-black font-semibold">Room type: </span>{categoryData.name}</h2>
                         {/* <button onClick={handleDeleteRoom} type='button' className='btn btn-xs btn-error btn-outline'>Remove Room</button> */}
-                        <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='text-3xl text-blue-400 hover:text-red-500 cursor-pointer'><MdDeleteSweep /></label>
+
                     </div>
                     <div className=" w-full bg-white shadow rounded-xl my-4">
                         <h3 className="px-5 py-2 add_h_d_heater bg-[#EDF2F9]"><span className="text-xs text-gray-700 font-semibold">This is the name guests will see on the Fare.com website</span></h3>
@@ -373,9 +389,9 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                     setSelectedImages={setSelectedImages}
                                 ></ImageChangeBox>
                             </div>
-                            <div className="absolute bottom-2  w-full flex justify-center items-center left-0">
+                            {/* <div className="absolute bottom-2  w-full flex justify-center items-center left-0">
                                 <input className="w-11/12  create_room_btn font-bold " type="submit" disabled={isUpdate} value={isUpdate ? "Please wait" : "Update Now"}></input>
-                            </div>
+                            </div> */}
                         </div>
                         {/*==================== This code for select room Facilites ==================*/}
                         {
@@ -393,14 +409,47 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                             //         facilitiesData={facilitiesData}
                             //     ></ManageFacilites>
                             <ManageFacilites
-                            setChangeFacilities={setChangeFacilities}
-                            room_facility={room_facility}
-                            facilitiesData={facilitiesData}
-                            selectedFacilities={selectedFacilities}
-                                    setSelectedFacilities={setSelectedFacilities}
-                                    handleResetFacilities={handleResetFacilities}
-                        ></ManageFacilites>
+                                setChangeFacilities={setChangeFacilities}
+                                room_facility={room_facility}
+                                facilitiesData={facilitiesData}
+                                selectedFacilities={selectedFacilities}
+                                setSelectedFacilities={setSelectedFacilities}
+                                handleResetFacilities={handleResetFacilities}
+                            ></ManageFacilites>
                         }
+                    </div>
+                    <div className="p-5 w-full shadow-md rounded-md mt-5 gap-6  flex justify-end items-center">
+                        
+                    <div className="flex justify-end items-center gap-5">
+                    <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='text-3xl text-blue-400 hover:text-red-500 cursor-pointer'><MdDeleteSweep /></label>
+                            <div className="flex items-center gap-2 justify-around">
+                                {
+                                    roomInfo?.status == 1 ? <span className='text-xs font-semibold text-green-500'>Active</span> : <span className='text-xs font-semibold text-red-500'>Inactive</span>
+                                }
+                                {
+                                    loader
+                                        ?
+                                        <span className='w-7 h-7'> <Puff
+                                            height="25"
+                                            width="25"
+                                            radius={1}
+                                            color="#4fa94d"
+                                            ariaLabel="puff-loading"
+                                            wrapperStyle={{}}
+                                            wrapperClass=""
+                                            visible={true}
+                                        /></span>
+
+                                        :
+
+                                        <input onClick={() => handleActiveRoom(roomInfo?.status, roomInfo?.id)} type="checkbox" className="toggle toggle-sm toggle-info" defaultChecked={roomInfo?.status == 1 ? true : false} />
+                                }
+
+                            </div>
+                           
+
+                        </div>
+                        <input className="px-7 p-1 text-sm room_create_btn font-bold " type="submit" disabled={isUpdate} value={isUpdate ? "Please wait" : "Update Now"}></input>
                     </div>
                 </form>
             </div>

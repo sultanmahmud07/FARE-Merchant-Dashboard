@@ -44,6 +44,7 @@ const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilit
     };
 
     const facilityItemIds = room_facility.map(item => item.facility_item_id);
+    const alreadySelectIds = facilityItemIds.map(id => parseInt(id, 10));
 
     // console.log("Now Selected Data", selectedFacilities)
     return (
@@ -60,7 +61,7 @@ const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilit
                                     <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {
-                                                const isFacilityInRoom = facilityItemIds.includes(item.id);
+                                                const isFacilityInRoom = alreadySelectIds.includes(item.id);
                                                 // console.log('hello imran  ', isFacilityInRoom)
                                                 return (
                                                     <div key={i} className="form-control w-full">

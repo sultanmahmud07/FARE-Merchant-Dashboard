@@ -16,7 +16,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
     const [isLoading, setIsLoading] = useState(false);
     const hotelId = localStorage.getItem("hotelId")
     const handleTitleHidden = () => {
-        if (titleHiden === 1) {
+        if (titleHiden == 1) {
             setTitleHiden(0)
         }
         else {

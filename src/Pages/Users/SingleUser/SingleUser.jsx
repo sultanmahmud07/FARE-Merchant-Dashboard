@@ -13,7 +13,15 @@ const SingleUser = ({ data }) => {
                 </div> */}
                 <div className="flex items-center gap-2">
                     <div className="w-12 h-12">
-                        <img src={image} alt="" />
+                        {
+                            image ?
+                            <img src={image}   onError={(e) => {
+                                e.target.src = "https://img.freepik.com/free-icon/user_318-159711.jpg";
+                            }} alt="user image" />
+                            :
+                            <img src="https://img.freepik.com/free-icon/user_318-159711.jpg"  alt="user image" />
+
+                        }
                     </div>
                     <div className="">
                         <Link to={`/user/details/${id}`}><h5 className='text-gray-600 hover:text-blue-500 text-sm font-semibold'>{name}</h5></Link>

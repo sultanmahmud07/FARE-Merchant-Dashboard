@@ -16,35 +16,7 @@ import TopItemsLoader from '../../Shared/AllPagesLoader/DashboardLoader/TopItems
 
 
 const TopItems = () => {
-    const items = [
-        {
-            id: 1,
-            title: 'Daily Sell',
-            icon: <FaHotel />,
-            color_1: "#ade8f4",
-            color_2: "#ade8f4",
-        },
-        {
-            id: 2,
-            title: 'Daily Profit',
-            icon: <AiOutlineDollar />,
-            color: "#4ADF97"
-        },
-        {
-            id: 3,
-            title: 'Total Order',
-            icon: <BsCardChecklist />,
-            color_1: "#ade8f4",
-            color_2: "#ade8f4",
-        },
-        {
-            id: 4,
-            title: 'All Customer',
-            icon: <FaUsers />,
-            color_1: "#ade8f4",
-            color_2: "#ade8f4",
-        },
-    ]
+  
       // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
   const { data: dashboardTopData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['dashboardTopData'],
@@ -65,7 +37,7 @@ const TopItems = () => {
     },
   });
 
-    console.log(dashboardTopData)
+    // console.log(dashboardTopData)
     return (
            <>
            {

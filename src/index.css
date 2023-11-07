@@ -26,7 +26,10 @@ body {
   outline: none;
    
  }
-
+.calender_modul_box{
+  max-width: 42rem !important;
+  max-height: none !important;
+}
 .navber_main_bg{
   /* background-color: #EEF3F9; */
   background: rgb(225,254,252);

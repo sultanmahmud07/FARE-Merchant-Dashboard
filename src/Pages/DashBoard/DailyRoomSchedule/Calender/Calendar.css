@@ -1,0 +1,49 @@
+.calendar {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    margin: 0 auto;
+    /* max-width: 300px; */
+    padding: 20px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    background-color: #fff;
+  }
+  
+  .calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  
+  .calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-gap: 5px;
+    margin-top: 10px;
+  }
+  
+  .calendar-day-of-week {
+    font-weight: bold;
+  }
+  
+  .calendar-day {
+    background-color: #f2f2f2;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .calendar-empty {
+    visibility: hidden;
+  }
+  
+  /* Add these styles to your CSS file */
+.selected {
+    background-color: #007bff;
+    color: #fff;
+  }
+  
+  .hovered {
+    background-color: #007bff;
+    cursor: pointer;
+  }

@@ -1,9 +1,10 @@
 import React, { PureComponent } from 'react';
 
 import { Link } from 'react-router-dom';
-import { BarChart, Bar,  XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, PieChart, Pie, LineChart, ComposedChart, Scatter, Line } from 'recharts';
+import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, AreaChart, Area, PieChart, Pie, LineChart, ComposedChart, Scatter, Line } from 'recharts';
 import TopItems from './TopItems/TopItems';
 import YearlyChartDesign from './YearlyChartDesign/YearlyChartDesign';
+import DailyRoomSchedule from './DailyRoomSchedule/DailyRoomSchedule';
 
 
 const DashBoard = () => {
@@ -219,7 +220,7 @@ const DashBoard = () => {
 
 
 
-    
+
 
 
     // multipol data 
@@ -272,143 +273,34 @@ const DashBoard = () => {
     return (
         <>
             <div className="mt-4 text-gray-600">
+                 {/*<<<<<<<< Top section calculate here >>>>>>>>>> */}
                 <TopItems></TopItems>
+                {/*<<<<<<<< Weekly sell charte here >>>>>>>>>> */}
                 <div className="grid grid-cols-2 my-5 gap-4">
-                    <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
-                        <div>
-                            <span className="text-sm font-semibold">Weekly Sales</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
-                        </div>
-                        <div className="h-24 w-48">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart width={150} height={40} data={weeklySelData}>
-                                    <Bar dataKey="uv" fill="#246a73" />
-                                </BarChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div>
-                    <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
-                        <div>
-                            <span className="text-sm font-semibold">Monthly seles</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
-                        </div>
-                        <div className="h-24 w-48">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart width={150} height={40} data={weeklyProfitData}>
-                                    <Bar dataKey="uv" fill="#368f8b" />
-                                </BarChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div>
-                    {/* <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
-                        <div>
-                            <span className="text-sm font-semibold">Total Order</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>44K</span> <span className='text-sm'>BDT</span></h6>
-                        </div>
-                        <div className="h-24 w-64">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <AreaChart
-                                    width={500}
-                                    height={400}
-                                    data={data}
-                                    margin={{
-                                        top: 10,
-                                        right: 30,
-                                        left: 0,
-                                        bottom: 0,
-                                    }}
-                                >
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="name" />
-                                    <YAxis />
-                                    <Tooltip />
-                                    <Area type="monotone" dataKey="uv" stroke="#8884d8" fill="#8884d8" />
-                                </AreaChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div> */}
-                    {/* <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
-                        <div>
-                            <span className="text-sm font-semibold">Total Order</span>
-                            <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>44K</span> <span className='text-sm'>BDT</span></h6>
-                        </div>
-                        <div className="h-24 w-64">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <LineChart width={300} height={100} data={optiondata}>
-                                    <Line type="monotone" dataKey="pv" stroke="#8884d8" strokeWidth={2} />
-                                </LineChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div> */}
-                    {/* <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-sm">
-                        <div>
-                            <span className="text-sm font-semibold">Total Order</span>
-                            <h6 className="font-bold text-gray-600 text-4xl py-2">58.4K</h6>
-                        </div>
-                        <div className="h-24 w-64">
-                            <ResponsiveContainer width="100%" height="100%">
-                                <BarChart
-                                    width={500}
-                                    height={300}
-                                    data={data}
-                                    margin={{
-                                        top: 5,
-                                        right: 30,
-                                        left: 20,
-                                        bottom: 5,
-                                    }}
-                                >
-                                    <CartesianGrid strokeDasharray="3 3" />
-                                    <XAxis dataKey="name" />
-                                    <YAxis />
-                                    <Tooltip />
-                                    <Legend />
-                                    <Bar dataKey="pv" fill="#8884d8" />
-                                    <Bar dataKey="uv" fill="#82ca9d" />
-                                </BarChart>
-                            </ResponsiveContainer>
-                        </div>
-                    </div> */}
-                </div>
-
-
-
-                {/*<<<<<<<< Yearly Calculate charte here >>>>>>>>>> */}
-                <div className="bg-white my-5 rounded-md shadow-md ">
-                    <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-sm text-gray-700 font-bold">Last 1 Year Orders</span></h3>
-                    <div className="grid grid-cols-1 p-5 gap-4 h-96 w-full">
-                        <YearlyChartDesign></YearlyChartDesign>
-                    </div>
-                </div>
-
-
-                {/*<<<<<<<< Bottom tow  charte here >>>>>>>>>> */}
-                <div className="grid grid-cols-1 md:grid-cols-2 my-5 gap-5">
-
-                    {/* bottom big chart  */}
-                    <div className="bg-white  p-4 rounded-xl">
-                        <div className=" w-full">
-                            <span className="text-sm">Market Share</span>
-                            {/* <h6 className="font-bold text-black text-4xl py-2">58.4K</h6> */}
-                        </div>
-                        <div className="flex w-full justify-center items-center">
-                            <span></span>
-                            <div className="h-64 w-full">
+                    <div className="flex flex-col gap-5">
+                        <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
+                            <div>
+                                <span className="text-sm font-semibold">Weekly Sales</span>
+                                <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
+                            </div>
+                            <div className="h-24 w-48">
                                 <ResponsiveContainer width="100%" height="100%">
-                                    <PieChart width="100%" height="100%">
-                                        <Pie width="100%" height="100%"
-                                            dataKey="value"
-                                            isAnimationActive={false}
-                                            data={data01}
-                                            cx="50%"
-                                            cy="50%"
-                                            outerRadius={80}
-                                            fill="#8884d8"
-                                            label
-                                        />
-                                        <Pie dataKey="value" data={data02} cx={500} cy={200} innerRadius={40} outerRadius={80} fill="#82ca9d" />
-                                        <Tooltip />
-                                    </PieChart>
+                                    <BarChart width={150} height={40} data={weeklySelData}>
+                                        <Bar dataKey="uv" fill="#246a73" />
+                                    </BarChart>
+                                </ResponsiveContainer>
+                            </div>
+                        </div>
+                        <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
+                            <div>
+                                <span className="text-sm font-semibold">Monthly seles</span>
+                                <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
+                            </div>
+                            <div className="h-24 w-48">
+                                <ResponsiveContainer width="100%" height="100%">
+                                    <BarChart width={150} height={40} data={weeklyProfitData}>
+                                        <Bar dataKey="uv" fill="#368f8b" />
+                                    </BarChart>
                                 </ResponsiveContainer>
                             </div>
                         </div>
@@ -421,8 +313,7 @@ const DashBoard = () => {
                         </div>
                         <div className="flex w-full justify-center items-center">
                             <span></span>
-                            <div className="h-64 w-full">
-
+                            <div className="h-52 w-full">
                                 <ResponsiveContainer width="100%" height="100%">
                                     <ComposedChart
                                         width={500}
@@ -448,6 +339,20 @@ const DashBoard = () => {
                                 </ResponsiveContainer>
                             </div>
                         </div>
+                    </div>
+                </div>
+                {/*<<<<<<<< Daily room schedule component here >>>>>>>>>> */}
+                <div className="bg-white my-5 rounded-md shadow-md ">
+                    <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-xl text-gray-700 font-bold">Rooms Schedule</span></h3>
+                    <div className="grid grid-cols-1 p-5   w-full">
+                       <DailyRoomSchedule></DailyRoomSchedule>
+                    </div>
+                </div>
+                {/*<<<<<<<< Yearly Calculate charte here >>>>>>>>>> */}
+                <div className="bg-white my-5 rounded-md shadow-md ">
+                    <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-sm text-gray-700 font-bold">Last 1 Year Orders</span></h3>
+                    <div className="grid grid-cols-1 p-5 gap-4 h-96 w-full">
+                        <YearlyChartDesign></YearlyChartDesign>
                     </div>
                 </div>
             </div>

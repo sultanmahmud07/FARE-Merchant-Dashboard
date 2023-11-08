@@ -14,7 +14,6 @@ const AvailableRoomSetModul = ({ title, message, closeModal, successAction, succ
                     <div className="flex justify-center items-center font-bold text-6xl"><MdRoomPreferences/></div>
                     {/* calander calculate hare  */}
                     <div className="containt">
-                        hello
                         <Calendar></Calendar>
                     </div>
                     <div className='flex justify-end items-center py-4 gap-4 w-full'>

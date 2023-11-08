@@ -39,11 +39,12 @@
   
   /* Add these styles to your CSS file */
 .selected {
-    background-color: #007bff;
+    background-color: #9bd3d0;
     color: #fff;
   }
   
   .hovered {
-    background-color: #007bff;
+    background-color: #f2f2f256;
+    color: black;
     cursor: pointer;
   }

@@ -4,8 +4,8 @@ import FAQComponent from './PolicyBox/POlicyBox'
 
 const Policy = () => {
   return (
-    <div className='mt-1 bg-white'>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-gray-600 bg-white">
+    <div className='mt-1 shadow-md'>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 text-gray-600 ">
             <div className="left-img w-full">
                 <img className='w-full' src={policyImg} alt="" />
             </div>
@@ -17,7 +17,7 @@ const Policy = () => {
             </div>
         </div>
         {/* Company all policy here  */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 bg-white p-5 rounded-md shadow-md my-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5  p-5 rounded-md  my-6">
           <FAQComponent></FAQComponent>
           <div className="left-img w-full">
                 <img className='w-full md:p-12' src="https://cdn.iconscout.com/icon/free/png-256/free-policies-1817263-1538135.png" alt="" />

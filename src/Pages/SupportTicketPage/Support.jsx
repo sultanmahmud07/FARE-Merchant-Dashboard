@@ -41,10 +41,8 @@ const Support = () => {
       </div>
       <div className="bg-white shadow-xl rounded-xl mt-4">
         <h5 className="add_h_d_heater font-bold bg-[#F9FAFD] py-3 p-5  text-lg">Support Ticket</h5>
-        <div className="facilities-container  p-5 h-screen">
-
-          dfdfdf
-
+        <div className="facilities-container  p-5 ">
+          <h2 className='text-xl font-bold text-gray-300 text-center py-20'>No Ticket Available</h2>
         </div>
 
       </div>

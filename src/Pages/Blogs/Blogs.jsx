@@ -16,9 +16,9 @@ const Blogs = () => {
   };
   
   return (
-    <div className='bg-white rounded-md shadow-md'>
-            <div className="p-5">
-                <div className='flex flex-row-reverse items-center justify-between gap-5 border-b '>
+    <div className=' rounded-md shadow-md'>
+            <div className="">
+                <div className='flex p-2 px-5 rounded-md bg-white flex-row-reverse items-center justify-between gap-5 border-b '>
                     <div className="w-96 text-sm">
                         <div className="flex ">
                             <button
@@ -48,7 +48,7 @@ const Blogs = () => {
                     <h2 className='text-2xl pb-2 font-semibold text-gray-600  capitalize flex items-center gap-2'><FaHotel /> <span>Manage Blogs</span></h2>
                 </div>
 
-                <div className="bg-white">
+                <div className="">
                     {activeTab === 1 &&
                         <div>
                          <ShowBlogs></ShowBlogs>

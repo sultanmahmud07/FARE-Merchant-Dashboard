@@ -129,7 +129,7 @@ const CompanyTransaction = () => {
   return (
     <div className='pt-5'>
       <h1 className='text-gray-500 font-bold text-xl'>Transaction</h1>
-      <div className="bg-white mt-2">
+      <div className=" mt-2">
         <div className="w-full">
           <div className="flex bg-gray-200">
             <button
@@ -154,20 +154,21 @@ const CompanyTransaction = () => {
               All History
             </button>
           </div>
-          <div className="bg-white p-5">
+          <div className=" p-5">
             {activeTab === 1 &&
               <div>
-                <TransactionPending></TransactionPending>
+                {/* <TransactionPending></TransactionPending> */}
+                <h2 className='text-center font-bold text-gray-400 text-2xl pt-32'>Not available!</h2>
               </div>
             }
             {activeTab === 2 &&
               <div>
-                dada
+                <h2 className='text-center font-bold text-gray-400 text-2xl pt-32'>Not available!</h2>
               </div>
             }
             {activeTab === 3 &&
               <div>
-                ssdsd
+                 <h2 className='text-center font-bold text-gray-400 text-2xl pt-32'>Not available!</h2>
               </div>
             }
           </div>

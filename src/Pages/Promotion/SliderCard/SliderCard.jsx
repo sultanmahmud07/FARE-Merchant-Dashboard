@@ -106,7 +106,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     }, [sliderInfo])
 
     return (
-        <form className="form w-full flex  shadow-md rounded-md p-5">
+        <form className="form w-full flex  bg-white shadow-md rounded-md p-5">
             <div className="md:w-1/4 w-full mt-3">
                 <div className="flex items-center justify-center">
                     {/* <label htmlFor="image" className="mr-2">Select an image:</label> */}

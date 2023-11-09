@@ -2,7 +2,9 @@ import React from 'react'
 
 const Withdraw = () => {
   return (
-    <div>Withdraw</div>
+    <div>
+      <h2 className='text-center font-bold text-gray-400 text-2xl pt-32'>Not available!</h2>
+    </div>
   )
 }
 

@@ -39,8 +39,8 @@ const ShowBlogs = () => {
        <>
        {
         blogs?.data?.length > 0 ?
-        <div className='bg-white h-screen my-4'>
-        <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+        <div className=''>
+        <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-1">
             <div className="flex items-center gap-6">
                 <h2 className='text-gray-600 text-sm font-bold'>SL No:</h2>
                 <h2 className='text-gray-600 text-sm font-bold'>Images</h2>

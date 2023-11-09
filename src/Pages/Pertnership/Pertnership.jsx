@@ -46,7 +46,7 @@ const Pertnership = () => {
             <FaUsers />
           </div>
           <div className="">
-            <p className='text-sm font-semibold'>Comition 15%</p>
+            <p className='text-sm font-semibold'>Commission 9%</p>
             <span className='text-lg font-bold flex items-end gap-2'>5400 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>

@@ -45,7 +45,7 @@ const data = [
         amt: 2100,
     },
     {
-        name: 'Ago',
+        name: 'Aug',
         uv: 3490,
         TK: 8300,
         amt: 2100,

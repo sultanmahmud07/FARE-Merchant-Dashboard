@@ -35,21 +35,21 @@ const Transaction = () => {
 }
   return (
     <div className="">
-      <div className="grid grid-cols-2 lg:grid-cols-7 w-full bg-[#EDF2F9] px-5 shadow-md py-2 ">
+      <div className="grid grid-cols-2 lg:grid-cols-6 w-full bg-[#EDF2F9] px-5 shadow-md py-2 ">
         <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>
         <div className="">
-          <h2 className='text-gray-600 text-sm font-bold'>Date</h2>
+          <h2 className='text-gray-600 text-sm font-bold text-center'>Date</h2>
         </div>
-        <div className="">
+        {/* <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>
-        </div>
+        </div> */}
         <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Amount</h2>
         </div>
         <div className="">
-          <h2 className='text-gray-600 text-sm font-bold'>Mathod</h2>
+          <h2 className='text-gray-600 text-sm font-bold'>Method</h2>
         </div>
         <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Transaction Id</h2>

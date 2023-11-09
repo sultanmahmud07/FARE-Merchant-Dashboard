@@ -146,9 +146,9 @@ const User = () => {
     }
     // console.log(usersData.data)
     return (
-        <div className='bg-white pb-5 rounded-md'>
+        <div className=' pb-5 rounded-md'>
             <div className="bg-white px-5 p-2 flex items-center rounded-md">
-                <h2 className="text-gray-600 text-xl font-bold w-1/4">Your Guest</h2>
+                <h2 className="text-gray-600 text-xl font-bold w-1/4">Our Client</h2>
                 <div className="flex items-center justify-center w-full ">
                     <div className="relative h-[24px]">
                         <input type="text" placeholder="search" className="input p-3 shadow input-xs w-full pr-16" />
@@ -158,12 +158,15 @@ const User = () => {
             </div>
            {usersData?.data.length > 0 ?
              <div className="main-container">
-             <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
+             <div className="grid grid-cols-2 lg:grid-cols-6 w-full bg-[#EDF2F9] px-5 shadow-md py-2">
                  <div className="">
                      <h2 className='text-gray-600 text-sm font-bold'>Name/Email</h2>
                  </div>
                  <div className="">
-                     <h2 className='text-gray-600 text-sm font-bold'>Location</h2>
+                     <h2 className='text-gray-600 text-sm font-bold'></h2>
+                 </div>
+                 <div className="">
+                     <h2 className='text-gray-600 text-sm font-bold'>Create date</h2>
                  </div>
                  <div className="">
                      <h2 className='text-gray-600 text-sm font-bold'>Phone Number</h2>
@@ -178,7 +181,7 @@ const User = () => {
                  <h2 className='text-gray-600 text-sm font-bold'>Status</h2>
              </div> */}
              </div>
-             <div className=' flex flex-col gap-2 px-5 mt-2 '>
+             <div className=' flex flex-col gap-2 mt-2 '>
                  {
                      usersData?.data?.map((data, i) => <SingleUser
                          key={i}

@@ -5,7 +5,7 @@ const TransactionCard = ({ data }) => {
     const {account, amount, id, method, note,  transaction_id, email, created_at, status, time, booking_id, user, } = data;
     console.log(data)
     return (
-        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 w-full bg-white p-2 shadow rounded-lg">
+        <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-6 w-full bg-white p-2 shadow rounded-lg">
             <div className="">
                 <div className="df">
                     <h5 className='text-gray-600 text-sm font-semibold'>{user}</h5>
@@ -21,13 +21,13 @@ const TransactionCard = ({ data }) => {
                     </div>
                 </div> */}
             </div>
-            <div className="flex flex-col justify-center">
+            <div className="flex flex-col justify-center items-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{created_at}</h5>
                 <span className='text-xs font-semibold'>{time}</span>
             </div>
-            <div className="flex flex-col justify-center">
+            {/* <div className="flex flex-col justify-center">
             <Link to={`/booking/${booking_id}`}><p className='text-gray-600 font-semibold text-sm'><span className=' hover:text-blue-600 '>#7677677s{booking_id}</span></p></Link>
-            </div>
+            </div> */}
             <div className="flex flex-col justify-center">
                 <h5 className='text-gray-600 text-sm font-semibold'>{amount} BDT</h5>
             </div>

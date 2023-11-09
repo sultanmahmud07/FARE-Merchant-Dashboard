@@ -33,7 +33,7 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                     <Link to={`/user/details/${booking_id}`}>
                         <p className='text-gray-600 capitalize text-sm hover:text-blue-500 font-bold'>{user_name}</p>
                     </Link>
-                    <span className='text-xs font-semibold'>{user_email}</span>
+                    <span className='text-xs font-semibold'>{user_email.slice(0, 20)}</span>
                 </div>
             </div>
             <div className="flex flex-col justify-center">

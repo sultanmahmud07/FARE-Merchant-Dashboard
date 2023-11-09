@@ -11,7 +11,7 @@ const Promotion = () => {
   };
 
   return (
-    <div className="bg-white mt-2">
+    <div className=" mt-2">
       <div className="w-full">
         <div className="flex bg-gray-200">
           <button
@@ -36,7 +36,7 @@ const Promotion = () => {
             Right Slider
           </button>
         </div>
-        <div className="bg-white p-5">
+        <div className="">
           {activeTab === 1 &&
             <div>
               <LeftSlider></LeftSlider>

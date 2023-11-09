@@ -317,7 +317,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                     </div>
                                     <div className="form-control  w-full">
                                         <label className="label">
-                                            <span className="label-text">Languages Spken</span>
+                                            <span className="label-text">Languages Spoken</span>
 
                                         </label>
                                         <select name="language" defaultValue={language} className="select font-normal w-full select-sm input-bordered max-w-xs">
@@ -329,18 +329,24 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                         </select>
                                         <span className="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
                                     </div>
+
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Rack Rate</span>
+                                        </label>
+                                        <input name="rack_price"  type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Best Rate per night</span>
+                                        </label>
+                                        <input name="base_price" defaultValue={price} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Available Room</span>
                                         </label>
                                         <input name="avaible_rooms" defaultValue={available} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                    </div>
-
-                                    <div className="form-control w-full">
-                                        <label className="label">
-                                            <span className="label-text">Base price per night</span>
-                                        </label>
-                                        <input name="base_price" defaultValue={price} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>
                                 </div>
                                 <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">

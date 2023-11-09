@@ -232,7 +232,7 @@ const DashBoard = () => {
                         </div>
                         <div className="bg-white flex justify-between items-center p-4 shadow-md rounded-xl">
                             <div>
-                                <span className="text-sm font-semibold">Monthly seles</span>
+                                <span className="text-sm font-semibold">Monthly Sales</span>
                                 <h6 className="font-bold flex items-end gap-3 text-gray-600 text-4xl py-3"><span>0.00 </span> <span className='text-sm'>BDT</span></h6>
                             </div>
                             <div className="h-24 w-48">
@@ -247,7 +247,7 @@ const DashBoard = () => {
                     {/* bottom big chart  */}
                     <div className="bg-white  p-4 rounded-xl">
                         <div className=" w-full">
-                            <span className="text-sm">Total Order</span>
+                            <span className="text-sm">Total Booking</span>
                             {/* <h6 className="font-bold text-black text-4xl py-2">58.4K</h6> */}
                         </div>
                         <div className="flex w-full justify-center items-center">
@@ -301,7 +301,7 @@ const DashBoard = () => {
 
                 {/*<<<<<<<< Yearly Calculate charte here >>>>>>>>>> */}
                 <div className="bg-white my-5 rounded-md shadow-md ">
-                    <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-sm text-gray-700 font-bold">Last 1 Year Orders</span></h3>
+                    <h3 className="px-5 py-4 mb-5 add_h_d_heater bg-[#F9FAFD]"><span className="text-sm text-gray-700 font-bold">Last 01 Year Booking</span></h3>
                     <div className="grid grid-cols-1 p-5 gap-4 h-96 w-full">
                         <YearlyChartDesign></YearlyChartDesign>
                     </div>

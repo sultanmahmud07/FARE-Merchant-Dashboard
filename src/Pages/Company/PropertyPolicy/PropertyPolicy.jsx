@@ -23,10 +23,10 @@ const PropertyPolicy = () => {
   const handleEditData = (policy) => {
     setIsEdit(false);
     setPolityData(null)
-      // Use setTimeout to set isEdit to true after 1 second
-  setTimeout(() => {
-    setIsEdit(true);
-  }, 1000);
+    // Use setTimeout to set isEdit to true after 1 second
+    setTimeout(() => {
+      setIsEdit(true);
+    }, 1000);
 
     setPolityData(policy)
     setIsEdit(true);
@@ -49,9 +49,9 @@ const PropertyPolicy = () => {
   };
 
 
-    //=====================================================
+  //=====================================================
   // <<<<<<<<< This code for policy Data Recived >>>>>>>>>>
-    //=====================================================
+  //=====================================================
   const { data: policyItems = [], refetch, isLoading } = useQuery({
     queryKey: ['policyItems'],
     queryFn: async () => {
@@ -103,7 +103,7 @@ const PropertyPolicy = () => {
   }
   //=====================================================
   //  <<<<<  This is Room Data Delete function >>>>>>>>>
-    //=====================================================
+  //=====================================================
   const handleDeleteRoom = async (policy) => {
     // console.log(policy)
     try {
@@ -124,7 +124,7 @@ const PropertyPolicy = () => {
       throw new Error(error?.response?.data?.message);
     }
   }
-    //=====================================================
+  //=====================================================
   //    <<<<< This code for new polity add >>>>>
   //=====================================================
   const handleUpdateFacility = async (event) => {
@@ -157,7 +157,7 @@ const PropertyPolicy = () => {
       throw new Error(error.response.data.message);
     }
   }
-console.log(polityData)
+  console.log(polityData)
 
   //  <<<<<  This is Modull Close function >>>>>>>>>>>>>>>>>>
   const cencelModal = () => {
@@ -167,12 +167,12 @@ console.log(polityData)
 
   console.log(policyItems)
   if (isLoading) {
-      return <Loader></Loader>
+    return <Loader></Loader>
   }
   return (
-    <div className='bg-white shadow-md rounded-md p-5 mt-1 lg:pb-20'>
+    <div className=' mt-1 lg:pb-20'>
       {addActive ? (
-        <form onSubmit={handleAddFacility} className="form w-full shadow-md rounded-md p-5">
+        <form onSubmit={handleAddFacility} className="form bg-white w-full shadow-md rounded-md p-5">
           <div className="w-full flex gap-4 items-center">
             <div className="w-full md:w-3/4">
               <div className="form-control w-full">
@@ -200,40 +200,40 @@ console.log(polityData)
         </div>
       )}
 
-<form onSubmit={handleUpdateFacility} className={`form w-full shadow-md rounded-md p-5 ${isEdit ? "block" : "hidden"}`}>
-          <div className="w-full flex gap-4 items-center">
-            <div className="w-full md:w-3/4">
-              <div className="form-control w-full">
-                <label className="label">
-                  <span className="label-text">Title</span>
-                </label>
-                <input name="title" defaultValue={polityData.title} type="text" placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
-              </div>
-              <div className="form-control">
-                <label className="label">
-                  <span className="label-text">Discription</span>
-                </label>
-                <textarea name='description'  defaultValue={polityData.description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provide Your Link"></textarea>
-              </div>
+      <form onSubmit={handleUpdateFacility} className={`form bg-white w-full shadow-md rounded-md p-5 ${isEdit ? "block" : "hidden"}`}>
+        <div className="w-full flex gap-4 items-center">
+          <div className="w-full md:w-3/4">
+            <div className="form-control w-full">
+              <label className="label">
+                <span className="label-text">Title</span>
+              </label>
+              <input name="title" defaultValue={polityData.title} type="text" placeholder="Enter your slider title" className="input input-sm   input-bordered w-full" />
             </div>
-            <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
-              <button onClick={handleUpdateCancle} type='button' className='btn btn-outline btn-error w-full btn-sm'>Cancel</button>
-              <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
+            <div className="form-control">
+              <label className="label">
+                <span className="label-text">Discription</span>
+              </label>
+              <textarea name='description' defaultValue={polityData.description} className="textarea textarea-bordered w-full textarea-xs" placeholder="Provide Your Link"></textarea>
             </div>
           </div>
-        </form>
+          <div className="w-1/4 md:px-8 flex flex-col gap-2 mt-2 items-center justify-center">
+            <button onClick={handleUpdateCancle} type='button' className='btn btn-outline btn-error w-full btn-sm'>Cancel</button>
+            <input type="submit" value="Update" className='company_inf_add_btn bg-gradient-to-r from-[#65CBE2] to-[#346FB7] hover:bg-gradient-to-r hover:from-[#346FB7] hover:to-[#65CBE2]  w-full py-2 uppercase' />
+          </div>
+        </div>
+      </form>
 
 
       {/* added slider container here  */}
       {
         policyItems &&
         <div className="mt-8">
-          <h3 className='text-xl font-semibold text-gray-600'>Already added Policy !!</h3>
-          <div className="flex flex-col gap-5">
+          {/* <h3 className='text-xl font-semibold text-gray-600'>Already added Policy !!</h3> */}
+          <div className="flex flex-col gap-2">
             {policyItems.map((policy, index) => (
               <div
                 key={index}
-                className="border-b relative border-gray-300 py-2 transition duration-300 ease-in-out"
+                className="border-b bg-white relative border-gray-300 py-1 rounded-md transition duration-300 ease-in-out"
               >
                 <button
                   className="flex items-center justify-between w-full px-4 py-2 focus:outline-none text-left font-medium text-lg text-gray-800 hover:bg-gray-100"

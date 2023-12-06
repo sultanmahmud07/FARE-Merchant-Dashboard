@@ -2,6 +2,7 @@ import { useEffect, useState } from "react";
 import { IoIosAddCircleOutline } from 'react-icons/io';
 import { BsThreeDotsVertical } from 'react-icons/bs';
 import { AiOutlineCloseCircle } from 'react-icons/ai';
+import { MdOutlineDeleteSweep } from "react-icons/md";
 import { GiHouseKeys } from 'react-icons/gi';
 import { useQuery } from "@tanstack/react-query";
 import { toast } from "react-hot-toast";
@@ -11,6 +12,7 @@ import BASEURL from "../../../Constants";
 import Loader from "../Shared/Loader/Loader";
 import ConfirmationModal from "../Shared/ConfirmationModal/ConfirmationModal";
 import SaveConfirmationModal from "../Shared/SaveConfirmationModal/SaveConfirmationModal";
+import CategoryDeleteConfirmation from "../ManageRoom/CategoryDeleteConfirmation/CategoryDeleteConfirmation";
 
 const Categories = () => {
     const [deleteingCategory, setDeleteingCategory] = useState(null);
@@ -19,6 +21,7 @@ const Categories = () => {
     const [updateCategory, setUpdateCategory] = useState("");
     const [sendCategory, setSendCategory] = useState({});
     const [activeMenu, setActiveMenu] = useState('');
+    const [updateCategoryOrderby, setUpdateCategoryOrderby] = useState(0);
     const [addClick, setAddClick] = useState(false);
     const [CategiryBtnActive, setCategiryBtnActive] = useState(true);
     const [addHotel, setAddHotel] = useState(false);
@@ -181,32 +184,40 @@ const Categories = () => {
     return (
         <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">
-                <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
+                <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage Rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
                 <div className="flex gap-3 items-center   border_radian ">
                     {
                         categoryData &&
-                        <div onClick={hendleCategory} className="flex items-center gap-2 gap-y-1 flex-wrap category_title_container">
+                        <div onClick={hendleCategory} className="flex items-center gap-0 flex-wrap  category_title_container">
+                            <span className=" px-3 font-bold uppercase text-blue-600">Type :</span>
                             {
                                 categoryData.map((category, i) => {
                                     return (
                                         <div key={i} className="flex items-center gap-1">
-                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center font-bold px-4 category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>
-                                                {/* <span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400" : ""}  text-[10px] mr-1`}>{category.id}</span> */}
+                                            <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center gap-1 font-bold px-3  category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>
+                                                <span className={`border rounded-full w-4 h-4 text-center flex items-center justify-center ${activeMenu === category.name ? "bg-blue-400 text-white" : ""}  text-[10px] mr-1`}>{i + 1}</span>
                                                 {category.name}
                                             </h3>
+
+                                            {/*<<<<<<<<<<< Room Category Update from here >>>>>>>>>>> */}
                                             <div className="dropdown dropdown-end">
-                                                <label tabIndex={0} className="">
+                                                <label tabIndex={0} className="cursor-pointer">
                                                     <BsThreeDotsVertical />
                                                 </label>
-                                                <div tabIndex={0} className="mt-3 z-[1] card card-compact dropdown-content w-64  bg-base-100 shadow">
+                                                <div tabIndex={0} className="mt-3 z-[1] card card-compact dropdown-content w-64 bg-white  shadow">
                                                     <div className="p-5 flex flex-col gap-4">
-                                                        {/* <button className="btn btn-sm btn-primary btn-outline">Edit</button> */}
-                                                        <div className="relative w-full">
-                                                            <input defaultValue={category?.name} onChange={(e) => setUpdateCategory(e.target.value)} type="text" placeholder="username@site.com" className="input input-sm input-bordered w-full pl-2 pr-10" />
-                                                            {/* <button onClick={() => handleCategoryUpdate(category)} type="button" className="btn btn-sm btn-primary absolute top-0 right-0 rounded-l-none">Save</button> */}
-                                                            <label onClick={() => setEditCategoryName(category)} htmlFor="confirmation-modal" className='btn btn-sm h-full btn-primary absolute top-0 right-0 rounded-l-none'>Save</label>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="w-14 text-xs font-semibold">Type:</span>
+                                                            <input defaultValue={category?.name} onChange={(e) => setUpdateCategory(e.target.value)} type="text" placeholder="Room type" className="input input-xs input-bordered w-full pl-2" />
                                                         </div>
-                                                        <label onClick={() => setDeleteingCategory(category)} htmlFor="confirmation-modal" className='btn btn-outline btn-error w-full btn-xs'>Delete</label>
+                                                        <div className="flex items-center gap-2">
+                                                            <span className="w-14 text-xs font-semibold">SL No:</span>
+                                                            <input defaultValue={category?.oreder} value={updateCategoryOrderby} onChange={(e) => setUpdateCategoryOrderby(e.target.value)} type="number" placeholder="sl no" className="input input-xs input-bordered w-full pl-2 " />
+                                                        </div>
+                                                        <div className="flex items-center justify-between gap-2 border-t-2 pt-2">
+                                                            <label onClick={() => setDeleteingCategory(category)} htmlFor="confirmation-modal" className='text-2xl cursor-pointer hover:text-blue-400'><MdOutlineDeleteSweep /></label>
+                                                            <label onClick={() => setEditCategoryName(category)} htmlFor="confirmation-modal" className='bg-green-500 text-white font-bold rounded-md shadow-md text-xs p-[3px] px-2 hover:bg-green-600 cursor-pointer transition hover:shadow-xl'>Update</label>
+                                                        </div>
 
                                                     </div>
                                                 </div>
@@ -218,7 +229,7 @@ const Categories = () => {
 
                             {
                                 CategiryBtnActive ?
-                                    <label onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-1 text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl block ml-3 "><IoIosAddCircleOutline /></label>
+                                    <label title="Create a new room type" onClick={handleCategoryBtnActive} htmlFor="my-modal-3" className="p-1 text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl block ml-3 "><IoIosAddCircleOutline /></label>
                                     :
                                     <div className="relative w-52 cread_category_box shadow-md rounded-xl">
                                         <input value={category} required onChange={(e) => setCategory(e.target.value)} name="facility" type="text" placeholder="Category Name" className="input input-xs input-bordered outline-none f_input w-full pr-16" />
@@ -249,14 +260,14 @@ const Categories = () => {
                 </div>
             </div>
             {
-                deleteingCategory && <ConfirmationModal
+                deleteingCategory && <CategoryDeleteConfirmation
                     title={`Are you sure you want to delete?`}
                     message={`If you delete ${deleteingCategory?.name} Category and This category all rooms. It cannot be undon`}
                     closeModal={cencelModal}
                     successAction={handleDeleteCategory}
                     successButton={`Delete`}
                     modalData={deleteingCategory}
-                ></ConfirmationModal>
+                ></CategoryDeleteConfirmation>
             }
             {/* This modul for category name update  */}
             {

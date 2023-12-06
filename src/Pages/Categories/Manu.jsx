@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { GoDiffAdded } from 'react-icons/go';
 import { CgRemoveR } from 'react-icons/cg';
+import { AiOutlineCrown } from 'react-icons/ai';
 import axios from 'axios';
 import AddCategory from './AddCategory';
 import ManageRoom from '../ManageRoom/ManageRoom';
@@ -99,19 +100,23 @@ const Menu = ({ sendCategory }) => {
   console.log(activeMenu)
   return (
     <div className="">
-      <div className="bg-[#F9FAFD] pt-1">
+      <div className="bg-[#ddf3f9] pt-1">
         <ul className="flex items-center">
+        <span className=" px-3 font-bold uppercase text-black">ROOMS :</span>
           {
             hotelData?.room_details && <>
               {hotelData.room_details.map((menuItem) => (
                 <li
+                title="This is room title!"
                   key={menuItem.title}
-                  className={`p-3  items  font-semibold ${activeMenu === menuItem.title ? 'items_active' : ''
+                  className={`p-3 flex items-center gap-1 cursor-pointer  font-semibold ${activeMenu === menuItem.title ? 'items_active' : ''
                     }`}
                   onClick={() => handleMenuClick(menuItem.title)}
                 >
+                  <span className={`  text-center flex items-center justify-center text-black  text-[16px] mr-1`}><AiOutlineCrown/></span>
                   {menuItem.title}
                 </li>
+                
               ))
               }
             </>
@@ -120,12 +125,13 @@ const Menu = ({ sendCategory }) => {
             {addHotel ? (
               <span
                 onClick={handleAddHotel}
-                className="p-4 px-7 text-gray-400 bg-white  font-semibold text-xl cursor-pointer rounded-md rounded-b-none  block ml-3"
+                className="p-4 pt-3 px-7 text-blue-500 bg-white  font-bold text-xl cursor-pointer rounded-md rounded-b-none  block ml-3"
               >
                 <CgRemoveR />
               </span>
             ) : (
               <span
+              title="Create a new room"
                 onClick={handleAddHotel}
                 className="p-2 bg-gray-50 text-gray-400 font-semibold text-xl cursor-pointer rounded-md shadow-xl block ml-3"
               >

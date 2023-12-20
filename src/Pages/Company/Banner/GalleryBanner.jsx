@@ -29,20 +29,21 @@ const GalleryBanner = () => {
     const [selectedImages, setSelectedImages] = useState([]);
     const [imageURLs, setImageURLs] = useState([]);
     const [loading, setLoading] = useState(false);
+    const hotelId = localStorage.getItem("hotelId")
 
-
+// const bannerData = []
     //   =========================================================
     //    <<<< Banner Image Data Recived function here  >>>>>
     //   =========================================================
     const { data: bannerData = [], refetch, isLoading } = useQuery({
         queryKey: ['bannerData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-hotel-image`,
+            const response = await axios.get(`${BASEURL}/partner/hotel-images/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -65,26 +66,30 @@ const GalleryBanner = () => {
             });
 
             const base64DataArray = await Promise.all(fileDataPromises);
+            const arrayOfObjects = base64DataArray.map((base64String, index) => {
+                return { order: index + 1, imageUrl: base64String };
+              });
+              
+            //   console.log(arrayOfObjects);
             const hotelId = localStorage.getItem("hotelId")
             const bannerData = {
                 hotel_id: hotelId,
-                order: 1,
-                images: base64DataArray
+                images: arrayOfObjects
             }
-            // console.log(bannerData)
-            const response = await axios.post(`${BASEURL}/partner/partner-hotel-image`, bannerData,
+            console.log(bannerData)
+            const response = await axios.post(`${BASEURL}/partner/hotel-images`, bannerData,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
             setLoading(true)
             console.log(response.data)
-            if (response?.data?.msg) {
+            if (response?.data?.message) {
                 Swal.fire(
                     'Good job!',
-                    `${response.data.msg}`,
+                    `${response.data.message}`,
                     'success'
                 )
             }
@@ -116,18 +121,19 @@ const GalleryBanner = () => {
     //   =========================================================
     const handleBannerImageDelete = async (images) => {
         const data = {
-            hotel_id: images.hotel_id,
-            id: images.id
+            hotel_id: hotelId,
+            image_id : images?._id
+
         }
         console.log(data)
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-hotel-image/${images?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/hotel-images`, {data},{
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
             refetch()
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             return response.data;
         } catch (error) {
@@ -142,7 +148,7 @@ const GalleryBanner = () => {
     if (isLoading) {
         return <Loader></Loader>
     }
-    console.log(bannerData.data)
+    // console.log(bannerData?.data[0]?.images)
     return (
         <div className="main">
             {/* <div className="">
@@ -199,19 +205,19 @@ const GalleryBanner = () => {
                     modules={[Pagination, Navigation]}
                     className="mySwiper"
                 >
-                    {bannerData.data.length >= 1
+                    {bannerData?.data[0]?.images?.length > 0
                         ?
                         <>
                             {
-                                bannerData.data.map((images, index) => {
+                                bannerData?.data[0]?.images.map((image, index) => {
                                     // console.log(images.image)
                                     return (
                                         <SwiperSlide key={index}>
                                             <div className="relative">
-                                                <span onClick={() => handleBannerImageDelete(images)} className="delete absolute top-3 right-4 text-white font-bold text-3xl cursor-pointer">
+                                                <span onClick={() => handleBannerImageDelete(image)} className="delete absolute top-3 right-4 text-white font-bold text-3xl cursor-pointer">
                                                     <MdDelete></MdDelete>
                                                 </span>
-                                                <img className='w-full h-80' src={images.image} alt="" />
+                                                <img className='w-full h-80' src={image?.imageUrl} alt="" />
                                             </div>
                                         </SwiperSlide>
                                     )

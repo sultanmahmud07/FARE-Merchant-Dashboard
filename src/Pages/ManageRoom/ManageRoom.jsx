@@ -15,7 +15,7 @@ import 'react-photo-view/dist/react-photo-view.css';
 import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
 
 const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
-    const { title, adult, available, room_image, room_facility, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
+    const { title, adult, available, room_image,  roomFacilities, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
     const [isUpdate, setIsUpdate] = useState(false);
     const [updateImages, setUpdateImages] = useState([]);
@@ -23,7 +23,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
     const [titleHiden, setTitleHiden] = useState(1);
-    const [oldFacilities, setOldFacilities] = useState([...room_facility]);
+    const [oldFacilities, setOldFacilities] = useState([...roomFacilities]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [updateFacilities, setUpdateFacilities] = useState([]);
     const [roomStatus, setRoomStatus] = useState(roomInfo?.status);  //For Room status active.....
@@ -88,13 +88,13 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             setDeleteingRoom(null)
-            ModifyCatergoryDataFetch(sendCategory.id)
+            ModifyCatergoryDataFetch(sendCategory._id)
             return response.data;
         } catch (error) {
             console.log(error);
@@ -107,11 +107,11 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     //============================================================
     const fetchFacilitiesData = async () => {
         try {
-            const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
+            const response = await axios.get(`${BASEURL}/partner/room-facilities`, {
                 headers: {
                     Accept: 'application/json',
                     'Content-Type': 'application/json',
-                    Authorization: 'Bearer ' + localStorage.getItem('token'),
+                    Authorization: localStorage.getItem('token'),
                 },
             });
             setFacilitiesData(response.data);
@@ -143,7 +143,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-room-image-details/${imageData.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
@@ -181,7 +181,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             hide: titleHiden,
             // showTitle: titleHiden,
             hotel_id: hotelId,
-            room_category_id: sendCategory.id,
+            room_category_id: sendCategory._id,
             size,
             food_package: foods,
             smoking: smokPolicy,
@@ -203,14 +203,14 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         }
         // console.log("New Room Data:", roomData)
         try {
-            const response = await axios.put(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, roomData, {
+            const response = await axios.patch(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, roomData, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
-            ModifyCatergoryDataFetch(sendCategory?.id)
+            ModifyCatergoryDataFetch(sendCategory?._id)
             setIsUpdate(false)
             return response.data;
         } catch (error) {
@@ -228,12 +228,12 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-room-facilities-delete/${roomInfo?.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
-            // toast.success(`${response.data.msg}`)
+            // toast.success(`${response.data.message}`)
             console.log(response.data);
-            ModifyCatergoryDataFetch(sendCategory?.id)
+            ModifyCatergoryDataFetch(sendCategory?._id)
             // setIsUpdate(false)
             return response.data;
         } catch (error) {
@@ -367,7 +367,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                 <div className="ll">
                                     <h2 className="font-semibold my-4">Previous images</h2>
                                     {
-                                        room_image.length > 0 ?
+                                        images.length > 0 ?
                                             <PhotoProvider>
                                                 <div className="grid grid-cols-5 gap-3 mt-3">
                                                     {
@@ -416,7 +416,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                             //     ></ManageFacilites>
                             <ManageFacilites
                                 setChangeFacilities={setChangeFacilities}
-                                room_facility={room_facility}
+                                room_facility={roomFacilities}
                                 facilitiesData={facilitiesData}
                                 selectedFacilities={selectedFacilities}
                                 setSelectedFacilities={setSelectedFacilities}

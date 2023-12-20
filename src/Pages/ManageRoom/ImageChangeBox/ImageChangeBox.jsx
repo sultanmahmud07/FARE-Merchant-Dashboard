@@ -55,8 +55,8 @@ const ImageChangeBox = ({selectedImages, setSelectedImages}) => {
     }
   };
 
-// <<<<<=========== Input Drag and drop funtion here =========>>>>>
-  const handleDropOnInput = (e) => {
+// <<<<<=========== input Drag and drop funtion here =========>>>>>
+  const handleDropOninput = (e) => {
     e.preventDefault();
     const droppedFiles = Array.from(e.dataTransfer.files);
     const imageFiles = droppedFiles.filter(file => file.type.startsWith('image/'));
@@ -106,7 +106,7 @@ const ImageChangeBox = ({selectedImages, setSelectedImages}) => {
               htmlFor="image-input"
               className="flex items-center justify-center gap-5 w-full rounded-lg cursor-pointer border-2 border-dashed border-gray-300 hover:bg-gray-100 px-4 py-2 transition duration-300"
               onDragOver={handleDragOver}
-              onDrop={(e) => handleDropOnInput(e)}
+              onDrop={(e) => handleDropOninput(e)}
             >
               <span className="text-blue-400 font-bold text-5xl">{ selectedImages.length > 0 ? <ImDownload/> :<BiDownload/> }</span>
               <span className="text-gray-600">
@@ -131,7 +131,7 @@ const ImageChangeBox = ({selectedImages, setSelectedImages}) => {
                 className="sr-only"
                 onChange={handleImageChange}
                 onDragOver={handleDragOver}
-                onDrop={(e) => handleDropOnInput(e)}
+                onDrop={(e) => handleDropOninput(e)}
               />
             </label>
           </div>

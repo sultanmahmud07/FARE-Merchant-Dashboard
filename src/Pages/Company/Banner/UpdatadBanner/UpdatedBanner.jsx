@@ -53,16 +53,16 @@ const UpdatedBanner = () => {
             const response = await axios.post(`${BASEURL}/partner/partner-hotel-image`, bannerData,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
             setLoading(true)
             console.log(response.data)
-            if (response?.data?.msg) {
+            if (response?.data?.message) {
                 Swal.fire(
                     'Good job!',
-                    `${response.data.msg}`,
+                    `${response.data.message}`,
                     'success'
                 )
             }
@@ -97,7 +97,7 @@ const UpdatedBanner = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )

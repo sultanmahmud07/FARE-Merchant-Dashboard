@@ -18,7 +18,7 @@ const CheckIn = () => {
                         headers: {
                             Accept: 'application/json',
                             'Content-Type': 'application/json',
-                            Authorization: "Bearer " + localStorage.getItem("token")
+                            Authorization:  localStorage.getItem("token")
                         }
                     }
                 )
@@ -30,15 +30,15 @@ const CheckIn = () => {
                 booking_status: 4
             }
             try {
-                const response = await axios.put(`${BASEURL}/partner/partner-bookings-update/${bookingData?.booking_id}`, data,
+                const response = await axios.patch(`${BASEURL}/partner/partner-bookings-update/${bookingData?.booking_id}`, data,
                     {
                         headers: {
-                            Authorization: "Bearer " + localStorage.getItem("token")
+                            Authorization:  localStorage.getItem("token")
                         }
                     }
                 )
                 refetch()
-                toast.success(`${response.data.msg}`)
+                toast.success(`${response.data.message}`)
                 console.log(response.data)
                 return response.data;
             }

@@ -4,24 +4,25 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
     // const [selectedFacilities, setSelectedFacilities] = useState([]);
 
     const handleFacilityAdd = (item) => {
-        const { id, facility_id } = item;
+        const { _id, roomFacility_id } = item;
+        // console.log(item)
 
         // Check if the selected item already exists in selectedFacilities
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item_id === id && facility.facility_id === facility_id
+                facility.facility_item_id === _id && facility.roomFacility_id === roomFacility_id
         );
 
         if (!isItemAlreadySelected) {
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_item_id: id, facility_id },
+                { facility_items_id: _id, facilities_id:roomFacility_id },
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
     };
 
-    console.log("Selected Facility:", selectedFacilities);
+    // console.log("Selected Facility:", selectedFacilities);
     return ( 
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>

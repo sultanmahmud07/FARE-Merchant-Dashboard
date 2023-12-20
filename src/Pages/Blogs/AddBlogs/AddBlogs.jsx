@@ -52,7 +52,7 @@ const AddBlogs = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -108,7 +108,7 @@ const AddBlogs = () => {
             const response = await axios.post(`${BASEURL}/partner/partner-blogs`, newBlogData,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -116,7 +116,7 @@ const AddBlogs = () => {
 
             Swal.fire(
                 'Good job!',
-                `${response.data.msg}`,
+                `${response.data.message}`,
                 'success'
             )
             // form.reset("")

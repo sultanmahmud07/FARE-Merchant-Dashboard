@@ -13,6 +13,7 @@ const Information = () => {
   const [previewImage, setPreviewImage] = useState(null);
   const [selectedImage, setSelectedImage] = useState(null);
   const [updateImage, setUpdateImage] = useState(null);
+  const hotelId = localStorage.getItem("hotelId")
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -30,12 +31,12 @@ const Information = () => {
   const { data: propertyInfo = [], refetch, isLoading } = useQuery({
     queryKey: ['propertyInfo'],
     queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/partner-hotel`,
+      const response = await axios.get(`${BASEURL}/partner/hotel-info/${hotelId}`,
         {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
+            Authorization:  localStorage.getItem("token")
           }
         }
       )
@@ -49,8 +50,8 @@ const Information = () => {
       setUpdateImage(selectedImage)
     }
     else {
-      // console.log("Old Image:", propertyInfo?.data[0]?.logo)
-      setUpdateImage(propertyInfo.data ? propertyInfo?.data[0]?.logo : null)
+      // console.log("Old Image:", logo)
+      setUpdateImage(propertyInfo.data ? logo : null)
       // setUpdateImage(null)
     }
   }, [selectedImage])
@@ -80,13 +81,13 @@ const Information = () => {
     }
     console.log(data)
     try {
-      const response = await axios.put(`${BASEURL}/partner/partner-update-hotel/${propertyInfo?.data[0]?.id}`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, data, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
       refetch()
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       console.log(response.data);
       return response.data;
     } catch (error) {
@@ -101,7 +102,8 @@ const Information = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  // console.log(propertyInfo)
+  // console.log("propertyInfo:",propertyInfo?.data)
+  const {name, address,admin_commission, category, logo, construction_year, contact, createdAt, description, email, total_floor, total_room} = propertyInfo?.data;
   return (
     <div className=' shadow-md pt-4'>
 
@@ -109,17 +111,17 @@ const Information = () => {
         propertyInfo.data ?
           <div className="shadow-md bg-white rounded-md w-full mx-auto mb-4">
             <div className="add_h_d_heater text-gray-600 flex items-center gap-2 bg-[#F9FAFD] py-3 p-16 ">
-              <h2 className='font-bold text-lg'>{propertyInfo?.data[0]?.name}</h2> <span>(4.5)</span><span className='text-yellow-500'><FaStar /></span>
+              <h2 className='font-bold text-lg'>{name}</h2> <span>(4.5)</span><span className='text-yellow-500'><FaStar /></span>
             </div>
             <div className="show_info grid grid-cols-2 text-gray-600 gap-2 mt-3 px-16">
               <div className="flex flex-col gap-2 text-sm">
-                <p className='font-semibold flex items-center gap-4'><span>Name : </span><span className='capitalize'>{propertyInfo?.data[0]?.name}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Email : </span><span className='capitalize'>{propertyInfo?.data[0]?.email}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Account No : </span><span className='capitalize'>{propertyInfo?.data[0]?.account_id}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Total Floor : </span><span className='capitalize'>{propertyInfo?.data[0]?.total_floor}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Total Rooms : </span><span className='capitalize'>{propertyInfo?.data[0]?.total_room}</span></p>
-                <p className='font-semibold flex items-center gap-4'><span>Construction Year: </span><span className='capitalize'>{propertyInfo?.data[0]?.construction_year}</span></p>
-                {/* <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{propertyInfo?.data[0]?.admin_commission}</span></p> */}
+                <p className='font-semibold flex items-center gap-4'><span>Name : </span><span className='capitalize'>{name}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Email : </span><span className='capitalize'>{email}</span></p>
+                {/* <p className='font-semibold flex items-center gap-4'><span>Account No : </span><span className='capitalize'>{account_id}</span></p> */}
+                <p className='font-semibold flex items-center gap-4'><span>Total Floor : </span><span className='capitalize'>{total_floor}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Total Rooms : </span><span className='capitalize'>{total_room}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Construction Year: </span><span className='capitalize'>{construction_year}</span></p>
+                {/* <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{admin_commission}</span></p> */}
               </div>
               {/* Hotel Logo update  */}
               <div className="flex justify-end">
@@ -150,9 +152,9 @@ const Information = () => {
                               <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
                             </div>
                             {
-                              propertyInfo?.data[0]?.logo
+                              logo
                                 ?
-                                <img className="w-full h-full shadow " src={propertyInfo?.data[0]?.logo} alt="profile-img" />
+                                <img className="w-full h-full shadow " src={logo} alt="profile-img" />
                                 :
                                 <img className="w-full h-full shadow " src="https://assets.hongkiat.com/uploads/psd-text-svg/logo-example.jpg" alt="logo-img" />
                             }
@@ -167,38 +169,38 @@ const Information = () => {
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Name:</div>
                 <div className="input-fild w-full">
-                  <input name='name' readOnly defaultValue={propertyInfo?.data[0]?.name} type="text" placeholder="Type here" className="input-fild " />
+                  <input name='name' readOnly defaultValue={name} type="text" placeholder="Type here" className="input-fild " />
                 </div>
               </div>
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Phone:</div>
                 <div className="input-fild w-full">
-                  <input name='contact' defaultValue={propertyInfo?.data[0]?.contact} type="text" placeholder="Type here" className="input-fild " />
+                  <input name='contact' defaultValue={contact} type="text" placeholder="Type here" className="input-fild " />
                 </div>
               </div>
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Email:</div>
                 <div className="input-fild w-full">
-                  <input name='email' defaultValue={propertyInfo?.data[0]?.email} type="text" placeholder="Type here" className="input-fild " />
+                  <input name='email' defaultValue={email} type="text" placeholder="Type here" className="input-fild " />
                 </div>
               </div>
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Stare:</div>
                 <div className="input-fild w-full">
-                  <input name='category' defaultValue={propertyInfo?.data[0]?.category} type="text" placeholder="Type here" className="input-fild " />
+                  <input name='category' defaultValue={category} type="text" placeholder="Type here" className="input-fild " />
                 </div>
               </div>
               <div className="fild-container flex items-center">
                 <div className="w-1/4 font-semibold text-gray-600">Location:</div>
                 <div className="input-fild w-full">
-                  <input name='address' defaultValue={propertyInfo?.data[0]?.address} type="text" placeholder="Type here" className="input-fild" />
+                  <input name='address' defaultValue={address} type="text" placeholder="Type here" className="input-fild" />
                 </div>
               </div>
 
               <div className="fild-container flex items-start">
                 <div className="w-1/4 font-semibold text-gray-600">Description:</div>
                 <div className="input-fild w-full">
-                  <textarea defaultValue={propertyInfo?.data[0]?.description} name='discription' className="input-fild " placeholder="Description"></textarea>
+                  <textarea defaultValue={description} name='discription' className="input-fild " placeholder="Description"></textarea>
                 </div>
               </div>
               <div className="button my-5">

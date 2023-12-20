@@ -52,12 +52,12 @@ const Categories = () => {
     const { data: categoryData = [], refetch, isLoading } = useQuery({
         queryKey: ['categoryData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-room-category`,
+            const response = await axios.get(`${BASEURL}/partner/categories`,
                 {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -74,16 +74,16 @@ const Categories = () => {
                 name: category
             }
             try {
-                const response = await axios.post(`${BASEURL}/partner/partner-room-category`, categotyData,
+                const response = await axios.post(`${BASEURL}/partner/create-category`, categotyData,
                     {
                         headers: {
                             Accept: 'application/json',
                             'Content-Type': 'application/json',
-                            Authorization: "Bearer " + localStorage.getItem("token")
+                            Authorization:  localStorage.getItem("token")
                         }
                     }
                 )
-                toast.success(`${response.data.msg}`, {
+                toast.success(`${response.data.message}`, {
                     position: "top-center",
                     autoClose: 5000,
                     hideProgressBar: false,
@@ -124,16 +124,16 @@ const Categories = () => {
         const data = {
             name: updateCategory
         }
-        console.log(categoryRecive)
+        // console.log(categoryRecive)
         try {
-            const response = await axios.put(`${BASEURL}/partner/partner-room-category/${categoryRecive?.id}`, data,
+            const response = await axios.patch(`${BASEURL}/partner/update-category/${categoryRecive?._id}`, data,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             refetch()
             console.log(response.data)
             return response.data;
@@ -160,13 +160,13 @@ const Categories = () => {
         // toast.success(`We are still working on it `)
         // console.log(categoryInfo)
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-room-category/${categoryInfo?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/delete-category/${categoryInfo?._id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             setDeleteingCategory(null)
             refetch()
@@ -180,18 +180,18 @@ const Categories = () => {
     if (isLoading) {
         return <Loader></Loader>
     }
-
+console.log("data:", categoryData)
     return (
         <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">
                 <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage Rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
                 <div className="flex gap-3 items-center   border_radian ">
                     {
-                        categoryData &&
+                        categoryData?.data &&
                         <div onClick={hendleCategory} className="flex items-center gap-0 flex-wrap  category_title_container">
                             <span className=" px-3 font-bold uppercase text-blue-600">Type :</span>
                             {
-                                categoryData.map((category, i) => {
+                                categoryData?.data?.map((category, i) => {
                                     return (
                                         <div key={i} className="flex items-center gap-1">
                                             <h3 onClick={() => handleMenuClick(category)} className={`h-12 flex items-center gap-1 font-bold px-3  category_items ${activeMenu === category.name ? "category_items_active" : ""}`}>

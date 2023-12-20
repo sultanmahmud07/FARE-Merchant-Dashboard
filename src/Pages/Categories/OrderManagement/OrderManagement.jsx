@@ -2,18 +2,18 @@ import React, {useEffect, useState} from 'react';
 import axios from "axios";
 const OrderManagement = () => {
     const [deliveryAgent, setDeliveryAgent] = useState([]);
-    const [input, setInput] = useState({});
+    const [input, setinput] = useState({});
     const [errors, setErrors] = useState([]);
     console.log(input)
-    const handleInput = (e) => {
-        setInput(prevState => ({...prevState, [e.target.name]: e.target.value}))
+    const handleinput = (e) => {
+        setinput(prevState => ({...prevState, [e.target.name]: e.target.value}))
         console.log(input)
     }
     const handleImageUpload = (e) => {
         let photo = e.target.files[0]
         let reader = new FileReader()
         reader.onloadend = () => {
-            setInput(prevState => ({...prevState, [e.target.name]: reader.result}))
+            setinput(prevState => ({...prevState, [e.target.name]: reader.result}))
         }
         reader.readAsDataURL(photo)
     }
@@ -27,7 +27,7 @@ const OrderManagement = () => {
             }
         }
         axios.post('http://192.168.68.105:8000/api/admin/hotel', input,config).then(res => {
-            setInput({
+            setinput({
                 name: '',
                 contact : '',
                 email: '',
@@ -58,7 +58,7 @@ const OrderManagement = () => {
                                 name='name'
                                 className="form-control"
                                 value={input.name}
-                                onChange={handleInput}
+                                onChange={handleinput}
                             />
                             <p className={'login-error-message'}><small
                                 className={'text-danger'}>{errors.name != undefined ? errors.name[0] : null}</small>
@@ -71,7 +71,7 @@ const OrderManagement = () => {
                                 name='contact'
                                 className="form-control"
                                 value={input.contact}
-                                onChange={handleInput}
+                                onChange={handleinput}
                             />
                             <p className={'login-error-message'}><small
                                 className={'text-danger'}>{errors.contact != undefined ? errors.contact[0] : null}</small>
@@ -84,7 +84,7 @@ const OrderManagement = () => {
                                 name='email'
                                 className="form-control"
                                 value={input.email}
-                                onChange={handleInput}
+                                onChange={handleinput}
                             />
                             <p className={'login-error-message'}><small
                                 className={'text-danger'}>{errors.email != undefined ? errors.email[0] : null}</small>
@@ -97,7 +97,7 @@ const OrderManagement = () => {
                                 name='category'
                                 className="form-control"
                                 value={input.category}
-                                onChange={handleInput}
+                                onChange={handleinput}
                             />
                             <p className={'login-error-message'}><small
                                 className={'text-danger'}>{errors.category != undefined ? errors.category[0] : null}</small>

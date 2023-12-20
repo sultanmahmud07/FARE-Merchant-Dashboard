@@ -25,14 +25,14 @@ const SignIn = () => {
         setLoginLoading(true)
         setLoading(false)
         const pertnerData = {
-            partnerEmail: data.email,
-            partnerPassword: data.password,
+            email: data.email,
+           password: data.password,
 
         }
         // console.log(pertnerData);
         try {
-            const response = await axios.post(`${BASEURL}/partner/partner-login`, pertnerData);
-            toast.success(`${response.data.msg}`, {
+            const response = await axios.post(`${BASEURL}/partner/login`, pertnerData);
+            toast.success(`${response.data.message}`, {
                 position: "top-center",
                 autoClose: 5000,
                 hideProgressBar: false,
@@ -42,19 +42,19 @@ const SignIn = () => {
                 progress: undefined,
                 theme: "light",
             });
-            console.log(response.data)
-            const id = response?.data?.data?.id
-            const name = response?.data?.data?.name
-            const token = response?.data?.data?.token
-            const hotelId = response?.data?.data?.hotel_id
-            const hotelSlag = response?.data?.data?.hotel_slag
+            console.log(response.data.data)
+            const token = response?.data?.data?.accessToken
+            const id = response?.data?.data?.authorInfo?.id
+            const name = response?.data?.data?.authorInfo?.name
+            const hotelId = response?.data?.data?.authorInfo?.hotel_id
+            // const hotelSlag = response?.data?.data?.authorInfo?.hotel_slag
 
-            if (response?.data?.data?.token) {
+            if (response?.data?.data?.accessToken) {
                 localStorage.setItem('user_id', id)
                 localStorage.setItem('name', name)
                 localStorage.setItem('token', token)
                 localStorage.setItem('hotelId', hotelId)
-                localStorage.setItem('hotel_slag', hotelSlag)
+                // localStorage.setItem('hotel_slag', hotelSlag)
                 // setToken(data.accessToken);
                 //   window.location.reload();
                 navigate('/')

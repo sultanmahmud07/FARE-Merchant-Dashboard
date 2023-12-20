@@ -58,12 +58,12 @@ const SliderCard = ({ refetch, sliderInfo }) => {
         }
         console.log(data)
         try {
-            const response = await axios.put(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, data, {
+            const response = await axios.patch(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, data, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             setPreviewImage(null)
             refetch()
@@ -83,11 +83,11 @@ const SliderCard = ({ refetch, sliderInfo }) => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             setDeleteingSlider(null)
             refetch()

@@ -45,7 +45,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             // showTitle: titleHiden,
             order: orderBy,
             hotel_id: hotelId,
-            room_category_id: sendCategory.id,
+            room_category_id: sendCategory._id,
             size,
             food_package: foods,
             smoking: smokPolicy,
@@ -56,7 +56,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             price: basePrice,
             // discount: offerPrice,
             available: avaibleRooms,
-            facilities: selectedFacilities
+            roomFacilities: selectedFacilities
         }
         try {
             setIsLoading(true)
@@ -80,7 +80,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
     //<<<<<<<, New room create function here >>>>>>>>>>>>
     const handleCreateNowRoom = async (roomData, base64DataArray) => {
         setIsLoading(true)
-        console.log(sendCategory.id)
+        // console.log(sendCategory.id)
         
         try {
             // Use the base64DataArray directly in your roomData
@@ -88,18 +88,18 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 ...roomData,
                 images: base64DataArray,
             };
-            const response = await axios.post(`${BASEURL}/partner/partner-room-details`, roomDataWithImages,
+            const response = await axios.post(`${BASEURL}/partner/create-room`, roomDataWithImages,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
             // refetch()
-            ModifyCatergoryDataFetch(sendCategory.id)
+            ModifyCatergoryDataFetch(sendCategory._id)
             Swal.fire(
                 'Good job!',
-                `${response.data.msg}`,
+                `${response.data.message}`,
                 'success'
             )
             setSelectedImages([]);

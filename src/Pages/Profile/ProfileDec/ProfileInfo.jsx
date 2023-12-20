@@ -37,10 +37,10 @@ const ProfileInfo = () => {
             try {
                 const response = await axios.post(`${BASEURL}/partner/partner-change-password`, data, {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 });
-                toast.success(`${response.data.msg}`)
+                toast.success(`${response.data.message}`)
                 console.log(response.data);
                 event.target.reset("")
                 return response.data;

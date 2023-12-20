@@ -57,7 +57,7 @@ const BlogsDetailsPage = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -83,7 +83,7 @@ const BlogsDetailsPage = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -136,14 +136,14 @@ const BlogsDetailsPage = () => {
                     images: base64DataArray,
                 };
             }
-            const response = await axios.put(`${BASEURL}/partner/partner-blog-update/${blogData.data[0].slag}`, newData,
+            const response = await axios.patch(`${BASEURL}/partner/partner-blog-update/${blogData.data[0].slag}`, newData,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             refetch()
             setSelectedImages([])
             console.log(response.data)
@@ -173,12 +173,12 @@ const BlogsDetailsPage = () => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-blog-image-delete/${imageData.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
             toast.success(`Remove image`)
-            // toast.success(`${response.data.msg}`)
+            // toast.success(`${response.data.message}`)
             console.log(response.data);
             refetch()
             return response.data;

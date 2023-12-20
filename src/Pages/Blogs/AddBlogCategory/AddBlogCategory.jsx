@@ -32,14 +32,14 @@ const AddBlogCategory = () => {
         }
         console.log(data)
         try {
-            const response = await axios.put(`${BASEURL}/partner/partner-blog-category/${editingCategory.id}`, data,
+            const response = await axios.patch(`${BASEURL}/partner/partner-blog-category/${editingCategory.id}`, data,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             refetch()
             setEditedCategoryName("")
             setEditingCategory(null);
@@ -76,7 +76,7 @@ const AddBlogCategory = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -97,13 +97,13 @@ const AddBlogCategory = () => {
             const response = await axios.post(`${BASEURL}/partner/partner-blog-category`, data,
                 {
                     headers: {
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
             refetch()
             form.reset("")
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data)
             return response.data;
         }
@@ -129,11 +129,11 @@ const AddBlogCategory = () => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-blog-category/${category.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             refetch()
             setDeleteingCategory(null)

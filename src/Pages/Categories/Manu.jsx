@@ -18,7 +18,7 @@ const Menu = ({ sendCategory }) => {
   const [loading, setLoading] = useState(false);
   const [hotelDataloading, setHotelDataloading] = useState(false);
   const [hotelData, setHotelData] = useState([]);
-  const categoryId = sendCategory.id
+  const categoryId = sendCategory._id
   // console.log("hello",sendCategory)
 
 
@@ -34,19 +34,19 @@ const Menu = ({ sendCategory }) => {
   const ModifyCatergoryDataFetch = async (categoryId) => {
     try {
       setHotelDataloading(true)
-      const response = await axios.get(`${BASEURL}/partner/partner-room-category/${categoryId}`,
+      const response = await axios.get(`${BASEURL}/partner/rooms/category/${categoryId}`,
         {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
+            Authorization:  localStorage.getItem("token")
           }
         }
       )
-      console.log(response?.data?.data)
-      setHotelData(response?.data?.data)
+      // console.log(response)
+      setHotelData(response.data)
       // default 1st room selected >>>>>>>>>
-      setActiveMenu(response?.data?.data?.room_details[0]?.title)
+      setActiveMenu(response?.data?.data[0]?.title)
       setHotelDataloading(false)
       return response.data;
     }
@@ -63,14 +63,14 @@ const Menu = ({ sendCategory }) => {
   //============================================================
   const fetchFacilitiesData = async () => {
     try {
-      const response = await axios.get(`${BASEURL}/partner/partner-facility`, {
+      const response = await axios.get(`${BASEURL}/partner/room-facilities`, {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + localStorage.getItem('token'),
+          Authorization: localStorage.getItem('token'),
         },
       });
-      setFacilitiesData(response.data);
+      setFacilitiesData(response?.data?.data);
     } catch (error) {
       console.log(error.response.data);
       throw new Error(error.response.data.message);
@@ -97,15 +97,15 @@ const Menu = ({ sendCategory }) => {
   if (hotelDataloading) {
     return <Loader></Loader>
   }
-  console.log(activeMenu)
+  // console.log("Rooms:____",hotelData)
   return (
     <div className="">
       <div className="bg-[#ddf3f9] pt-1">
         <ul className="flex items-center">
         <span className=" px-3 font-bold uppercase text-black">ROOMS :</span>
           {
-            hotelData?.room_details && <>
-              {hotelData.room_details.map((menuItem) => (
+            hotelData?.data && <>
+              {hotelData?.data.map((menuItem) => (
                 <li
                 title="This is room title!"
                   key={menuItem.title}
@@ -145,10 +145,10 @@ const Menu = ({ sendCategory }) => {
 
       <div className="ll">
         {
-          hotelData?.room_details?.length > 0 ?
+          hotelData?.data?.length > 0 ?
 
             <div className={`p-5 bg-white ${addHotel ? 'hidden' : 'block'}`}>
-              {hotelData?.room_details?.map((menuItem) =>{
+              {hotelData?.data?.map((menuItem) =>{
                 return(
                   activeMenu === menuItem.title ? (
                     <div key={menuItem.title}>

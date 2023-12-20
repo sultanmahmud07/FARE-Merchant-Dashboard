@@ -13,6 +13,7 @@ const Navber = () => {
     const [authenticated, setAuthenticated] = useState("")
     // const { user } = useContext(AuthContext)
     const token = localStorage.getItem("token")
+    const id = localStorage.getItem("user_id")
     const navigate = useNavigate()
 
     const handleSignOut = async () => {
@@ -22,7 +23,7 @@ const Navber = () => {
                 headers: {
                     Accept: 'application/json',
                     'Content-Type': 'application/json',
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             })
         localStorage.removeItem('user_id')
@@ -41,11 +42,11 @@ const Navber = () => {
     queryKey: ['profileData'],
     queryFn: async () => {
       try {
-        const response = await axios.get(`${BASEURL}/partner/partner-profile`, {
+        const response = await axios.get(`${BASEURL}/partner/profile/${id}`, {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: 'Bearer ' + localStorage.getItem('token'),
+            Authorization: localStorage.getItem('token'),
           },
         });
         return response.data;
@@ -65,7 +66,7 @@ const Navber = () => {
     toast.success("Unauthenticated. Please login again!")
     setAuthenticated("")
   }
-// console.log("Respons:", error?.response?.data?.message)
+console.log("Respons:", profileData)
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">
@@ -90,7 +91,7 @@ const Navber = () => {
                         <label tabIndex={0} className="btn btn-ghost btn-circle avatar">
                             <div className="w-10 rounded-full">
                                 {isLoading ? <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" /> : <> {
-                                    profileData?.profile[0]?.image ?  <img src={profileData?.profile[0]?.image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
+                                    profileData?.data?.image ?  <img src={profileData?.data?.image} /> : <img src="https://img.freepik.com/free-icon/user_318-159711.jpg" />
                                 }</> }
                                
 
@@ -101,7 +102,7 @@ const Navber = () => {
                                 <Link to="/profile" className="justify-between items-center">
                                     Profile
                                     {
-                                       profileData?.name ?  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">{profileData?.name}</span> :  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">your name</span>
+                                       profileData?.data?.name ?  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">{profileData?.data?.name}</span> :  <span className="bg-green-200 capitalize px-2 rounded-3xl text-xs">your name</span>
                                     }
                                     
                                 </Link>

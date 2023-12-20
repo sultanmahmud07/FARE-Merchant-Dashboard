@@ -17,6 +17,8 @@ const Profile = () => {
   const [update, setUpdate] = useState(true)
   const [selectedImage, setSelectedImage] = useState(null);
   const [previewImage, setPreviewImage] = useState(null);
+  const token = localStorage.getItem("token")
+  const id = localStorage.getItem("user_id")
   const hendleEdit = () => {
     setUpdate(false)
   }
@@ -37,12 +39,12 @@ const Profile = () => {
   const { data: profileData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['profileData'],
     queryFn: async () => {
-      const response = await axios.get(`${BASEURL}/partner/partner-profile`,
+      const response = await axios.get(`${BASEURL}/partner/profile/${id}`,
         {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
+            Authorization:  localStorage.getItem("token")
           }
         }
       )
@@ -58,13 +60,13 @@ const Profile = () => {
   // <<<<<<<<<<<< Profile information added function here >>>>>>>>>>>>>>>
   const handleProfileInfoAdd = async (partnerData) => {
     try {
-      const response = await axios.post(`${BASEURL}/partner/partner-profile`, partnerData, {
+      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, partnerData, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization: localStorage.getItem("token")
         }
       });
       refetch()
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       setUpdate(true)
       console.log(response.data);
       return response.data;
@@ -80,13 +82,13 @@ const Profile = () => {
       image: previewImage
     }
     try {
-      const response = await axios.post(`${BASEURL}/partner/partner-profile`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, data, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
       refetch()
-      toast.success(`${response?.data?.msg}`)
+      toast.success(`${response?.data?.message}`)
       setPreviewImage(null)
       console.log(response.data);
       return response.data;
@@ -104,6 +106,7 @@ const Profile = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
+  console.log(profileData.data.image)
   return (
     <>
       <div className="">
@@ -148,9 +151,9 @@ const Profile = () => {
                               <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
                             </div>
                             {
-                              profileData?.profile[0]?.image
+                              profileData?.data?.image
                                 ?
-                                <img className="w-full h-full shadow " src={profileData?.profile[0]?.image} alt="profile-img" />
+                                <img className="w-full h-full shadow " src={profileData?.data?.image} alt="profile-img" />
                                 :
                                 <img className="w-full h-full shadow " src="https://intranet.cares.cam.ac.uk/wp-content/uploads/2018/10/dummy-profile-pic-male.jpg" alt="profile-img" />
                             }
@@ -168,9 +171,9 @@ const Profile = () => {
 
             <div className="grid grid-cols-1 md:grid-cols-6 gap-4 pt-14">
               <div className="md:col-span-4">
-                <h2 className="text-xl font-bold ">{profileData?.name}</h2>
-                <p className="font-semibold">{profileData?.role}</p>
-                {profileData?.profile[0] ? <span className="text-sm text-gray-500">{profileData?.profile[0]?.address}</span> : null}
+                <h2 className="text-xl font-bold ">{profileData?.data?.name}</h2>
+                <p className="font-semibold capitalize">{profileData?.data?.role}</p>
+                {profileData?.profile?.data ? <span className="text-sm text-gray-500">{profileData?.profile?.data?.address}</span> : <span>N/A</span>}
                 <span className="w-full  flex items-center gap-5 mt-2">
 
 
@@ -180,8 +183,8 @@ const Profile = () => {
                 <span className="absolute top-[-50px] right-8">{
                   update && <button onClick={hendleEdit} className="btn btn-outline btn-info btn-sm"><LuEdit /></button>
                 }</span>
-                <p className="text-gray-600"><span className="font-semibold">Phone:</span>  {profileData?.phone}</p>
-                <p className="text-gray-600"><span className="font-semibold">Email:</span> {profileData?.email}</p>
+                <p className="text-gray-600"><span className="font-semibold">Phone:</span>  {profileData?.data?.phone}</p>
+                <p className="text-gray-600"><span className="font-semibold">Email:</span> {profileData?.data?.email}</p>
               </div>
             </div>
           </div>
@@ -191,7 +194,7 @@ const Profile = () => {
             <ProfileInfo></ProfileInfo>
             :
             <ProfileDataForm
-              ProfileInfo={profileData}
+              ProfileInfo={profileData?.data}
               setUpdate={setUpdate}
               handleProfileInfoAdd={handleProfileInfoAdd}
             ></ProfileDataForm>

@@ -60,7 +60,7 @@ const PropertyPolicy = () => {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization: "Bearer " + localStorage.getItem("token")
+            Authorization:  localStorage.getItem("token")
           }
         }
       )
@@ -85,13 +85,13 @@ const PropertyPolicy = () => {
     try {
       const response = await axios.post(`${BASEURL}/partner/partner-hotel-policy`, facilityData, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
       refetch()
       form.reset("")
       setAddActive(false);
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       console.log(response);
       // return response;
     } catch (error) {
@@ -109,11 +109,11 @@ const PropertyPolicy = () => {
     try {
       const response = await axios.delete(`${BASEURL}/partner/partner-hotel-policy/${policy?.id}`, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
 
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       console.log(response.data);
       refetch()
       setdeleteingPolicy(null)
@@ -139,15 +139,15 @@ const PropertyPolicy = () => {
     }
     console.log(data)
     try {
-      const response = await axios.put(`${BASEURL}/partner/partner-hotel-policy/${polityData?.id}`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/partner-hotel-policy/${polityData?.id}`, data, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
       refetch()
       form.reset("")
       setIsEdit(false);
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       console.log(response);
       // return response;
     } catch (error) {

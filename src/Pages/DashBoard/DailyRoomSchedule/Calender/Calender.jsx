@@ -8,7 +8,7 @@ function Calendar() {
     const [selectedDates, setSelectedDates] = useState([]);
     const [room, setRoom] = useState("02");
     const [hoverDate, setHoverDate] = useState(null);
-    const [inputDay, setInputDay] = useState('');
+    const [inputDay, setinputDay] = useState('');
     console.log(selectedDates)
 
     const handleDateClick = (clickedDate, room) => {
@@ -24,18 +24,18 @@ function Calendar() {
         setHoverDate(hoveredDate);
     };
 
-    const handleInputDayChange = (event) => {
-        setInputDay(event.target.value);
+    const handleinputDayChange = (event) => {
+        setinputDay(event.target.value);
     };
 
-    const handleInputDaySubmit = () => {
+    const handleinputDaySubmit = () => {
         // const year = date.getFullYear();
         // const month = date.getMonth();
         // const selectedDate = new Date(year, month, inputDay);
 
         // if (inputDay >= 1 && inputDay <= new Date(year, month + 1, 0).getDate()) {
         //   setDate(selectedDate);
-        //   setInputDay('');
+        //   setinputDay('');
         // } else {
         //   alert('Invalid day. Please enter a valid day.');
         // }
@@ -108,9 +108,9 @@ function Calendar() {
                     placeholder='enter room'
                     //   value={inputDay}
                     defaultValue={room}
-                    onChange={handleInputDayChange}
+                    onChange={handleinputDayChange}
                 />
-                {/* <button className='btn btn-primary btn-xs' onClick={handleInputDaySubmit}>Go to Day</button> */}
+                {/* <button className='btn btn-primary btn-xs' onClick={handleinputDaySubmit}>Go to Day</button> */}
             </div>
         </div>
     );

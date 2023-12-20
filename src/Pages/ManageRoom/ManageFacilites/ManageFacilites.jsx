@@ -7,7 +7,7 @@ import { useEffect } from "react";
 const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilities, facilitiesData, selectedFacilities, setSelectedFacilities }) => {
     // const [selectedFacilities, setSelectedFacilities] = useState([...room_facility]);
 
-
+console.log(room_facility)
 
  useEffect(() => {
     setSelectedFacilities([...room_facility])
@@ -43,8 +43,8 @@ const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilit
         
     };
 
-    const facilityItemIds = room_facility.map(item => item.facility_item_id);
-    const alreadySelectIds = facilityItemIds.map(id => parseInt(id, 10));
+    const facilityItemIds = room_facility.map(item => item.facility_items_id);
+    const alreadySelectIds = facilityItemIds;
 
     // console.log("Now Selected Data", selectedFacilities)
     return (
@@ -54,14 +54,14 @@ const ManageFacilites = ({setChangeFacilities, room_facility, handleResetFacilit
                 facilitiesData &&
                 <div className="facilities-container grid grid-cols-1 md:grid-cols-2 gap-8 p-5">
                     {
-                        facilitiesData?.map((facilite, i) => {
+                        facilitiesData?.data?.map((facilite, i) => {
                             return (
                                 <div key={i} className="shadow-lg p-2  rounded-md">
                                     <p className="font-bold text-sm mt-2">{facilite.title}</p>
                                     <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {
-                                                const isFacilityInRoom = alreadySelectIds.includes(item.id);
+                                                const isFacilityInRoom = alreadySelectIds.includes(item._id);
                                                 // console.log('hello imran  ', isFacilityInRoom)
                                                 return (
                                                     <div key={i} className="form-control w-full">

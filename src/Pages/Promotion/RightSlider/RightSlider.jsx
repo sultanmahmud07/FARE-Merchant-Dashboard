@@ -55,13 +55,13 @@ const RightSlider = () => {
         try {
             const response = await axios.post(`${BASEURL}/partner/partner-promotion`, sliderData, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
             refetch()
             form.reset("")
             setAddActive(false);
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             return response.data;
         } catch (error) {
@@ -80,7 +80,7 @@ const RightSlider = () => {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )

@@ -21,11 +21,11 @@ const BlogCard = ({ data, refetch, index }) => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/partner-blog-delete/${blog?.id}`, {
                 headers: {
-                    Authorization: "Bearer " + localStorage.getItem("token")
+                    Authorization:  localStorage.getItem("token")
                 }
             });
 
-            toast.success(`${response.data.msg}`)
+            toast.success(`${response.data.message}`)
             console.log(response.data);
             setdeleteingPolicy(null)
             refetch()

@@ -62,7 +62,7 @@ const TransactionLayout = () => {
                                 <span className="h-9 flex text-xl items-center justify-center "><FiFilter /></span>
                             </div>
                             <div className="relative h-[24px]">
-                                <input type="text" placeholder="Search" className="input p-3 shadow input-xs w-full pr-16" />
+                                <input type="text" placeholder="Search" className="inpatch p-3 shadow inpatch-xs w-full pr-16" />
                             </div>
                         </div>
                         <div className="flex items-center justify-end">

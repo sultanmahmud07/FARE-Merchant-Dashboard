@@ -38,12 +38,12 @@ const hotelId = localStorage.getItem("hotelId")
     const { data: hotelFacilites = [], refetch, isLoading } = useQuery({
         queryKey: ['hotel-facilites'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-hotel-facility`,
+            const response = await axios.get(`${BASEURL}/partner/hotel-facilities`,
                 {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
@@ -54,21 +54,21 @@ const hotelId = localStorage.getItem("hotelId")
     //       <<<< Single Hotel facilities data fatching here >>>>
     //============================================================
     const { data: isHotelFacilites = [], refetch: isRefetch } = useQuery({
-        queryKey: ['is-otel-facilites'],
+        queryKey: ['is-hotel-facilites'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-hotel-facility/${hotelId}`,
+            const response = await axios.get(`${BASEURL}/partner/selected-facilities/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',
                         'Content-Type': 'application/json',
-                        Authorization: "Bearer " + localStorage.getItem("token")
+                        Authorization:  localStorage.getItem("token")
                     }
                 }
             )
             return response.data;
         }
     })
-    console.log(isHotelFacilites)
+    console.log("isHotelFacilites:", isHotelFacilites)
 
     
     // =====================================================
@@ -94,14 +94,14 @@ const hotelId = localStorage.getItem("hotelId")
         //   const response = await axios.post(`${BASEURL}/admin/admin-facility`, data,
         //     {
         //       headers: {
-        //         Authorization: "Bearer " + localStorage.getItem("token")
+        //         Authorization:  localStorage.getItem("token")
         //       }
         //     }
         //   )
         //   refetch()
         //   Swal.fire(
         //     'Good job!',
-        //     `${response.data.msg}`,
+        //     `${response.data.message}`,
         //     'success'
         //   )
         //   setOpenNewBox(false)
@@ -130,18 +130,19 @@ const hotelId = localStorage.getItem("hotelId")
     //  <<<<<<<<< This code for Facilites Data select  >>>>>>>>
     // =====================================================
     const handleFacilityAdd = (item) => {
-        const { id, facility_id } = item;
+        const { _id, hotelFacility_id } = item;
+        // console.log(item)
 
         // Check if the selected item already exists in selectedFacilities
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item_id === id && facility.facility_id === facility_id
+                facility.facility_item_id === _id && facility.hotelFacility_id === hotelFacility_id
         );
 
         if (!isItemAlreadySelected) {
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_item_id: id, facility_id },
+                { facility_item_id: _id, hotelFacility_id },
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
@@ -150,16 +151,11 @@ const hotelId = localStorage.getItem("hotelId")
     //    <<<<< This code for Hotel Facilites Save  >>>>>
     // =====================================================
     const handleFacilitesSave = async () => {
-        const data = {
-            hotel_id: hotelId,
-            facilities: selectedFacilities
-        }
-        
         try {
-          const response = await axios.post(`${BASEURL}/partner/partner-hotel-facility`, data,
+          const response = await axios.post(`${BASEURL}/partner/add-hotel-facility/${hotelId}`, selectedFacilities,
             {
               headers: {
-                Authorization: "Bearer " + localStorage.getItem("token")
+                Authorization:  localStorage.getItem("token")
               }
             }
           )
@@ -167,7 +163,7 @@ const hotelId = localStorage.getItem("hotelId")
           refetch()
           Swal.fire(
             'Good job!',
-            `${response.data.msg}`,
+            `${response.data.message}`,
             'success'
           )
           setSelectedFacilities([])
@@ -176,7 +172,7 @@ const hotelId = localStorage.getItem("hotelId")
           return response.data;
         }
         catch (error) {
-          toast.error(`${error.response.data.msg}`, {
+          toast.error(`${error.response.data.message}`, {
             position: "top-center",
             autoClose: 5000,
             hideProgressBar: false,
@@ -197,13 +193,13 @@ const hotelId = localStorage.getItem("hotelId")
   const handleDeleteFacilities = async (hotelFacilites) => {
 // console.log(hotelFacilites)
     try {
-      const response = await axios.delete(`${BASEURL}/partner/partner-hotel-facility/${hotelId}`, {
+      const response = await axios.delete(`${BASEURL}/partner/delete-selected-facilities/${hotelId}`, {
         headers: {
-          Authorization: "Bearer " + localStorage.getItem("token")
+          Authorization:  localStorage.getItem("token")
         }
       });
 
-      toast.success(`${response.data.msg}`)
+      toast.success(`${response.data.message}`)
       console.log(response.data);
       isRefetch()
       setResetingFacilities(null)
@@ -215,13 +211,13 @@ const hotelId = localStorage.getItem("hotelId")
     }
   }
 
-    const alreadyFacilityItemIds = isHotelFacilites?.map(item => item.facility_items_id);
-    const facilityItemIds = alreadyFacilityItemIds.map(id => parseInt(id, 10));
+    const alreadyFacilityItemIds = isHotelFacilites?.data?.map(item => item.facility_items_id);
+    const facilityItemIds = alreadyFacilityItemIds;
 
     if (isLoading) {
         return <Loader></Loader>
     }
-    console.log("HotelFacilites:",facilityItemIds)
+    // console.log("HotelFacilites:", facilityItemIds)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
           <div className="flex justify-between">
@@ -256,21 +252,22 @@ const hotelId = localStorage.getItem("hotelId")
           </div>
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select facilites for your property</h5>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
-                {hotelFacilites?.map((facility, i) => {
+                {hotelFacilites?.data?.map((facility, i) => {
                     return (
                         <div key={i} className="shadow-lg p-2  rounded-md">
-                            <p className="font-bold text-sm py-2">{facility.title}</p>
+                            <p className="font-bold text-sm py-2">{facility.facility_title}</p>
                             <div className="facility-item-card">
                                 {
                                     facility.facility_items.map((item, i) => {
-                                        const isFacilityInRoom = facilityItemIds.includes(item.id);
+                                        console.log("all id:", item)
+                                        const isFacilityInRoom = facilityItemIds?.includes(item?._id);
                                         return (
                                            <div key={i} className="form-cont flex items-center justify-between w-full">
                                                 <label onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
-                                                    <input type="checkbox" className="toggle toggle-xs toggle-primary" />
+                                                    <input type="checkbox" defaultChecked={isFacilityInRoom} className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>
-                                                <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
+                                                {/* <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span> */}
                                             </div>
                                         )
                                     })

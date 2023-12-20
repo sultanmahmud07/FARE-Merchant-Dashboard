@@ -5,7 +5,7 @@ import { toast } from 'react-hot-toast'
 const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
-    const { name, email, phone, role } = ProfileInfo;
+    const { name, email, phone, role, address } = ProfileInfo;
     console.log(ProfileInfo)
 
     const handleClose = () => {
@@ -51,83 +51,83 @@ const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
             <div className="bg-white rounded-xl shadow-xl relative">
                 <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#F9FAFD] text-gray-800 text-xl">Update your profile informatinon</h5>
                 <div className="input_container p-5">
-                   {
-                    ProfileInfo?.profile[0] 
-                    ?
-                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 gap-x-8 ">
-                    <div className="form-control w-full">
-                        <label className="label">
-                            <span className="label-text">Full Name</span>
-                        </label>
-                        <input defaultValue={ProfileInfo?.name} name='full_name' type="text" placeholder="enter full name" className="input input-sm   input-bordered w-full" />
-                    </div>
-                    <div className="form-control w-full">
-                        <label className="label">
-                            <span className="label-text">Email Address</span>
-                        </label>
-                        <input readOnly defaultValue={ProfileInfo?.email} name='email' type="email" placeholder="Email" className="input input-sm   input-bordered w-full" />
-                    </div>
-                    <div className="form-control w-full">
-                        <label className="label">
-                            <span className="label-text">Phone Number (parsonal)</span>
-                        </label>
-                        <input defaultValue={ProfileInfo?.profile[0].personal_contact}  name='parsonalNum' type="text" placeholder="enter your number" className="input input-sm   input-bordered w-full" />
-                    </div>
-                    <div className="form-control w-full">
-                        <label className="label">
-                            <span className="label-text"> Gender</span>
-                        </label>
-                        <select defaultValue={ProfileInfo?.profile[0].gender}  name='gender' className="select font-normal w-full select-sm input-bordered ">
-                            <option>Male</option>
-                            <option>Female</option>
+                    {
+                        ProfileInfo?.profile?.data
+                            ?
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 gap-x-8 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Full Name</span>
+                                    </label>
+                                    <input defaultValue={ProfileInfo?.data?.name} name='full_name' type="text" placeholder="enter full name" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Email Address</span>
+                                    </label>
+                                    <input readOnly defaultValue={ProfileInfo?.data?.email} name='email' type="email" placeholder="Email" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Phone Number (parsonal)</span>
+                                    </label>
+                                    <input defaultValue={ProfileInfo?.profile?.data?.personal_contact} name='parsonalNum' type="text" placeholder="enter your number" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text"> Gender</span>
+                                    </label>
+                                    <select defaultValue={ProfileInfo?.profile?.data?.gender} name='gender' className="select font-normal w-full select-sm input-bordered ">
+                                        <option>Male</option>
+                                        <option>Female</option>
 
-                        </select>
-                    </div>
-                    <div className="form-control w-full">
-                        <label className="label">
-                            <span className="label-text">Address</span>
-                        </label>
-                        <input defaultValue={ProfileInfo?.profile[0].address}  name='permanentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
-                    </div>
-                    
-                </div>
-                : 
-                <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 gap-x-8 ">
-                <div className="form-control w-full">
-                    <label className="label">
-                        <span className="label-text">Full Name</span>
-                    </label>
-                    <input name='full_name' type="text" placeholder="enter full name" className="input input-sm   input-bordered w-full" />
-                </div>
-                <div className="form-control w-full">
-                    <label className="label">
-                        <span className="label-text">Email Address</span>
-                    </label>
-                    <input readOnly defaultValue={ProfileInfo?.email} name='email' type="email" placeholder="Email" className="input input-sm   input-bordered w-full" />
-                </div>
-                <div className="form-control w-full">
-                    <label className="label">
-                        <span className="label-text">Phone Number (parsonal)</span>
-                    </label>
-                    <input  name='parsonalNum' type="text" placeholder="enter your number" className="input input-sm   input-bordered w-full" />
-                </div>
-                <div className="form-control w-full">
-                    <label className="label">
-                        <span className="label-text"> Gender</span>
-                    </label>
-                    <select name='gender' className="select font-normal w-full select-sm input-bordered ">
-                        <option>Male</option>
-                        <option>Female</option>
+                                    </select>
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Address</span>
+                                    </label>
+                                    <input defaultValue={ProfileInfo?.profile?.data?.address} name='permanentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
+                                </div>
 
-                    </select>
-                </div>
-                <div className="form-control w-full">
-                    <label className="label">
-                        <span className="label-text">Address</span>
-                    </label>
-                    <input  name='permanentAdd' type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
-                </div>
-                <div className="form-control w-full">
+                            </div>
+                            :
+                            <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 gap-x-8 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Full Name</span>
+                                    </label>
+                                    <input name='full_name' defaultValue={name} type="text" placeholder="enter full name" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Email Address</span>
+                                    </label>
+                                    <input readOnly defaultValue={email} name='email' type="email" placeholder="Email" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Phone Number (parsonal)</span>
+                                    </label>
+                                    <input name='parsonalNum' type="text" defaultValue={phone} placeholder="enter your number" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text"> Gender</span>
+                                    </label>
+                                    <select name='gender' className="select font-normal w-full select-sm input-bordered ">
+                                        <option>Male</option>
+                                        <option>Female</option>
+
+                                    </select>
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Address</span>
+                                    </label>
+                                    <input name='permanentAdd' defaultValue={address ? address : "N/A"} type="text" placeholder="address" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                {/* <div className="form-control w-full">
                     <div className="flex items-center justify-center">
                         <input
                             type="file"
@@ -160,9 +160,9 @@ const ProfileDataForm = ({ ProfileInfo, setUpdate, handleProfileInfoAdd }) => {
                             )}
                         </div>
                     </div>
-                </div>
-            </div>
-                   }
+                </div> */}
+                            </div>
+                    }
                 </div>
                 <div className=" w-full flex justify-end top_border mt-6">
                     <div className="flex w-full md:w-1/4 gap-6 my-10">

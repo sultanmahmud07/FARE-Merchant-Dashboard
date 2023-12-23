@@ -14,7 +14,7 @@ import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
 import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
 
-const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataFetch }) => {
+const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCatergoryDataFetch }) => {
     const { title, adult, available, room_image,  roomFacilities, child, discount, food_package, id, language, order, parking, price, room_category_id, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
     const [isUpdate, setIsUpdate] = useState(false);
@@ -22,15 +22,16 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     const [deleteingRoom, setDeleteingRoom] = useState(null);
     const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
-    const [titleHiden, setTitleHiden] = useState(1);
+    const [titleHiden, setTitleHiden] = useState(true);
     const [oldFacilities, setOldFacilities] = useState([...roomFacilities]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [roomOldImages, setRoomOldImages] = useState([]);
     const [updateFacilities, setUpdateFacilities] = useState([]);
     const [roomStatus, setRoomStatus] = useState(roomInfo?.status);  //For Room status active.....
     const hotelId = localStorage.getItem("hotelId")
     const [loader, setLoader] = useState(false);  //For Room status active.....
     // console.log("oldFacility:", oldFacilities)
-    // console.log("room info:", roomInfo)
+    console.log("room info:", roomInfo)
 
     //<<<<<  This is confirm Modull Close function >>>>>
     const cencelModal = () => {
@@ -39,6 +40,9 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     useEffect(() => {
         fetchFacilitiesData()
     }, [])
+    useEffect(() => {
+        fetchRoomImagesData(roomId._id)
+    }, [roomId])
     // When newFacilities array changes, update updateFacilities conditionally
     // useEffect(() => {
     //     if (selectedFacilities.length > 0) {
@@ -126,22 +130,46 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
         setTitleHiden(roomInfo?.hide)
     }, [])
     const handleTitleHidden = () => {
-        if (titleHiden === 1) {
-            setTitleHiden(0)
+        if (titleHiden === true) {
+            setTitleHiden(false)
         }
         else {
-            setTitleHiden(1)
+            setTitleHiden(true)
         }
 
     }
     // console.log(titleHiden)
+      //===========================================================
+  //        <<<< Room Image  data fatching here >>>>
+  //============================================================
+  const fetchRoomImagesData = async () => {
+    try {
+      const response = await axios.get(`${BASEURL}/partner/room-images/${roomId?._id}`, {
+        headers: {
+          Accept: 'application/json',
+          'Content-Type': 'application/json',
+          Authorization: localStorage.getItem('token'),
+        },
+      });
+      console.log(response?.data?.data)
+      setRoomOldImages(response?.data?.data?.images)
+      // setFacilitiesData(response?.data?.data);
+    } catch (error) {
+      console.log(error.response.data);
+      throw new Error(error.response.data.message);
+    }
+  };
     //====================================================================
     //  <<<<  This code for room Image delete function here  >>>>
     //====================================================================
     const handleDeleteImage = async (imageData) => {
-        console.log("hello", imageData)
+        const data = {
+            room_id: roomId?._id,
+            image_id: imageData?._id
+        }
+        // console.log("hello", imageData)
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-room-image-details/${imageData.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/delete-room-image`, {data}, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -150,7 +178,7 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             toast.success(`Remove image`)
             console.log(response.data);
             // refetch room data >>>>>>>>>>>>>>
-            ModifyCatergoryDataFetch(sendCategory.id)
+            ModifyCatergoryDataFetch(sendCategory._id)
             return response.data;
         } catch (error) {
             console.log(error);
@@ -195,15 +223,12 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             available: avaibleRooms,
             facilities: selectedFacilities
         }
-        if (selectedImages.length > 0) {
-            roomData = {
-                ...roomData,
-                images: updateImages
-            }
+        if (updateImages.length > 0) {
+            NewRoomImageUpload(updateImages)
         }
-        // console.log("New Room Data:", roomData)
+        // console.log("New Room Data:", data)
         try {
-            const response = await axios.patch(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, roomData, {
+            const response = await axios.patch(`${BASEURL}/partner/update-room/${roomId._id}`, roomData, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -211,6 +236,33 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
             toast.success(`${response.data.message}`)
             console.log(response.data);
             ModifyCatergoryDataFetch(sendCategory?._id)
+            setIsUpdate(false)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            setIsUpdate(false)
+            throw new Error(error?.response?.data?.message);
+        }
+    }
+
+
+    const NewRoomImageUpload = async (updateImages) => {
+        const imagesObjects = updateImages.map((base64String, index) => {
+            return { order: index + 1, imageUrl: base64String };
+          });
+        const data = {
+            room_id: roomId._id,
+            images: imagesObjects
+        }
+        try {
+            const response = await axios.post(`${BASEURL}/partner/room-images`, data, {
+                headers: {
+                    Authorization:  localStorage.getItem("token")
+                }
+            });
+            toast.success(`${response.data.message}`)
+            console.log(response.data);
             setIsUpdate(false)
             return response.data;
         } catch (error) {
@@ -248,18 +300,13 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
     //    This code for Room statuse active or deactive   
     //======================================================
     const handleActiveRoom = async (status, id) => {
-        if (status == 1) {
-            setRoomStatus(0)
-            toast("Plese! Save this change.")
-        } else {
-            setRoomStatus(1)
-            toast("Plese! Save this change.")
-        }
+        setRoomStatus(!roomStatus)
     }
 
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
+    console.log("hello:", roomStatus)
     return (
         <div>
             <div className="">
@@ -367,16 +414,16 @@ const ManageRoom = ({ roomInfo, categoryData, sendCategory, ModifyCatergoryDataF
                                 <div className="ll">
                                     <h2 className="font-semibold my-4">Previous images</h2>
                                     {
-                                        images.length > 0 ?
+                                        roomOldImages.length > 0 ?
                                             <PhotoProvider>
                                                 <div className="grid grid-cols-5 gap-3 mt-3">
                                                     {
-                                                        room_image?.map((images, i) => {
+                                                        roomOldImages?.map((images, i) => {
                                                             return (
                                                                 <div key={i} className="image rounded relative">
                                                                     <span onClick={() => handleDeleteImage(images)} className='absolute top-[-8px] right-[-8px] text-xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline /></span>
-                                                                    <PhotoView src={images.image}>
-                                                                        <img className='w-full rounded-md cursor-pointer' src={images.image} alt="image" />
+                                                                    <PhotoView src={images.imageUrl}>
+                                                                        <img className='w-full rounded-md cursor-pointer' src={images.imageUrl} alt="image" />
                                                                     </PhotoView>
                                                                 </div>
                                                             )

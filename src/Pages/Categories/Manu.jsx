@@ -13,6 +13,7 @@ import { useQuery } from '@tanstack/react-query';
 const Menu = ({ sendCategory }) => {
   // const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
   const [activeMenu, setActiveMenu] = useState();
+  const [roomId, setRoomId] = useState();
   const [addHotel, setAddHotel] = useState(false);
   const [facilitiesData, setFacilitiesData] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -26,7 +27,8 @@ const Menu = ({ sendCategory }) => {
   useEffect(() => {
     fetchFacilitiesData();
     ModifyCatergoryDataFetch(categoryId);
-  }, [categoryId]);
+    // fetchRoomImagesData(roomId)
+  }, [categoryId, ]);
 
   //===========================================================
   // <<<< Category Data Recived dependent on category id >>>>
@@ -47,6 +49,7 @@ const Menu = ({ sendCategory }) => {
       setHotelData(response.data)
       // default 1st room selected >>>>>>>>>
       setActiveMenu(response?.data?.data[0]?.title)
+      setRoomId(response?.data?.data[0])
       setHotelDataloading(false)
       return response.data;
     }
@@ -77,14 +80,19 @@ const Menu = ({ sendCategory }) => {
     }
   };
 
-  const handleMenuClick = (title) => {
+
+
+  const handleMenuClick = (room) => {
+    const {_id, title} = room
     setActiveMenu(title);
+    setRoomId(room);
     setAddHotel(false);
   };
 
   const handleAddHotel = () => {
     setAddHotel(!addHotel);
     setActiveMenu('');
+    setRoomId("");
   };
 
 
@@ -111,7 +119,7 @@ const Menu = ({ sendCategory }) => {
                   key={menuItem.title}
                   className={`p-3 flex items-center gap-1 cursor-pointer  font-semibold ${activeMenu === menuItem.title ? 'items_active' : ''
                     }`}
-                  onClick={() => handleMenuClick(menuItem.title)}
+                  onClick={() => handleMenuClick(menuItem)}
                 >
                   <span className={`  text-center flex items-center justify-center text-black  text-[16px] mr-1`}><AiOutlineCrown/></span>
                   {menuItem.title}
@@ -156,6 +164,7 @@ const Menu = ({ sendCategory }) => {
                         <ManageRoom
                           ModifyCatergoryDataFetch={ModifyCatergoryDataFetch}
                           sendCategory={sendCategory}
+                          roomId={roomId}
                           categoryData={hotelData}
                           roomInfo={menuItem}
                         ></ManageRoom>

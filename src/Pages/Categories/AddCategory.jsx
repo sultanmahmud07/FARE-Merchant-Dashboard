@@ -81,13 +81,17 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
     const handleCreateNowRoom = async (roomData, base64DataArray) => {
         setIsLoading(true)
         // console.log(sendCategory.id)
-        
+        const arrayOfObjects = base64DataArray.map((base64String, index) => {
+            return { order: index + 1, imageUrl: base64String };
+          });
+          
         try {
             // Use the base64DataArray directly in your roomData
             const roomDataWithImages = {
                 ...roomData,
-                images: base64DataArray,
+                images: arrayOfObjects,
             };
+            console.log(roomDataWithImages)
             const response = await axios.post(`${BASEURL}/partner/create-room`, roomDataWithImages,
                 {
                     headers: {

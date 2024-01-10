@@ -58,7 +58,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
         }
         console.log(data)
         try {
-            const response = await axios.patch(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, data, {
+            const response = await axios.patch(`${BASEURL}/partner/promotion/${sliderInfo?.id}`, data, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -81,7 +81,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     // ===========================================================
     const handleDeleteSlider = async (sliderInfo) => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-promotion/${sliderInfo?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/promotion/${sliderInfo?._id}`, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }

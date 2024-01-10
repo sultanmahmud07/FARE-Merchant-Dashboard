@@ -48,12 +48,19 @@ const RightSlider = () => {
             order: "1",
             status: "1",
             title: title,
-            image: previewImage, // Use the base64 image string here
+            // image: previewImage, // Use the base64 image string here
             description: disc,
             link: link,
         }
+        const formData = new FormData();
+        if (selectedImage) {
+          formData.append('images', selectedImage);
+         
+        }
+      formData.append('data', JSON.stringify(sliderData));
+    //   console.log(formData)
         try {
-            const response = await axios.post(`${BASEURL}/partner/partner-promotion`, sliderData, {
+            const response = await axios.post(`${BASEURL}/partner/promotion`, formData, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -75,7 +82,7 @@ const RightSlider = () => {
     const { data: sliderData = [], refetch, isLoading } = useQuery({
         queryKey: ['sliderData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-promotion/3`,
+            const response = await axios.get(`${BASEURL}/partner/promotion/3`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -87,7 +94,7 @@ const RightSlider = () => {
             return response.data;
         }
     })
-    console.log(sliderData.data)
+    // console.log(sliderData.data)
 
     if (isLoading) {
         return <Loader></Loader>

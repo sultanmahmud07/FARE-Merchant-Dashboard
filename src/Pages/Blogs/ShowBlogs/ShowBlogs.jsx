@@ -11,12 +11,13 @@ const ShowBlogs = () => {
     const { id } = useParams()
     
     const hotelSlag = localStorage.getItem("hotel_slag")
+    const hotelId = localStorage.getItem("hotelId")
 
         // <<<<<<<<<  Partner blogs Data Recived function here  >>>>>>>>>>
         const { data: blogs = [], refetch, isLoading } = useQuery({
             queryKey: ['blogs'],
             queryFn: async () => {
-                const response = await axios.get(`${BASEURL}/partner/partner-blogs/${'Partner'}/${hotelSlag}`,
+                const response = await axios.get(`${BASEURL}/partner/blogs/${hotelId}`,
                     {
                         headers: {
                             Accept: 'application/json',

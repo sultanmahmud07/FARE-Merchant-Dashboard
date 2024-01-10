@@ -49,18 +49,26 @@ const SliderCard = ({ refetch, sliderInfo }) => {
             description: newDescription,
             link: newLink,
         };
+
         // Check if previewImage is not null and add the image property
-        if (previewImage) {
-            data = {
-                ...data, // Spread the existing properties
-                image: previewImage, // Add the new property
-            };
+        // if (previewImage) {
+        //     data = {
+        //         ...data, // Spread the existing properties
+        //         image: previewImage, // Add the new property
+        //     };
+        // }
+        // console.log(data)
+        const formData = new FormData();
+        if (selectedImage) {
+            formData.append('images', selectedImage);
+
         }
-        console.log(data)
+        formData.append('data', JSON.stringify(data));
+        //   console.log(formData)
         try {
-            const response = await axios.patch(`${BASEURL}/partner/promotion/${sliderInfo?.id}`, data, {
+            const response = await axios.patch(`${BASEURL}/partner/promotion/${sliderInfo?._id}`, formData, {
                 headers: {
-                    Authorization:  localStorage.getItem("token")
+                    Authorization: localStorage.getItem("token")
                 }
             });
             toast.success(`${response.data.message}`)
@@ -83,7 +91,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
         try {
             const response = await axios.delete(`${BASEURL}/partner/promotion/${sliderInfo?._id}`, {
                 headers: {
-                    Authorization:  localStorage.getItem("token")
+                    Authorization: localStorage.getItem("token")
                 }
             });
 

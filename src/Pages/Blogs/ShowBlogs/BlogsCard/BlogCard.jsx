@@ -8,10 +8,14 @@ import { toast } from 'react-hot-toast';
 import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import BASEURL from '../../../../../Constants';
+import { format, render, cancel, register } from 'timeago.js';
+ 
+// or
+import * as timeago from 'timeago.js';
 
 const BlogCard = ({ data, refetch, index }) => {
     const [deleteingPolicy, setdeleteingPolicy] = useState(null);
-    const { title, description, id, hotel, images, slag, creator_id, created_by, created_at } = data;
+    const { title, description, id, hotel, images, slag, creator_id, created_by, createdAt } = data;
     // console.log(data)
 
     //=====================================================
@@ -19,7 +23,7 @@ const BlogCard = ({ data, refetch, index }) => {
     //=====================================================
     const handleBlogDelete = async (blog) => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-blog-delete/${blog?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/blog/${blog?._id}`, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -57,7 +61,7 @@ const BlogCard = ({ data, refetch, index }) => {
                     <div className="">
                         {
                             images.length ?
-                                <img className='w-16' src={images[0].image} alt="" />
+                                <img className='w-16' src={images[0].imageUrl} alt="" />
                                 :
                                 <span className='text-gray-300 text-xl font-bold'>No image</span>
                         }
@@ -72,7 +76,7 @@ const BlogCard = ({ data, refetch, index }) => {
                 <span className='text-gray-600 text-sm'>{description.slice(0, 45) + "..."}</span>
             </div>
             <div className="flex items-center">
-                <span className='text-gray-600 text-sm font-semibold'>{created_at}</span>
+                <span className='text-gray-600 text-sm font-semibold'>{format(createdAt)}</span>
             </div>
             <div className="flex items-center justify-around">
                 <Link to={`/blog/${slag}`}> <span className='  font-bold hover:text-blue-500'><FiEdit /></span></Link>

@@ -19,6 +19,7 @@ const AddBlogs = () => {
     const { id } = useParams()
     const partnerId = localStorage.getItem("user_id")
     const hotelSlag = localStorage.getItem("hotel_slag")
+    const hotelId = localStorage.getItem("hotelId")
 
     const handleNameChange = (event) => {
         const newName = event.target.value;
@@ -47,7 +48,7 @@ const AddBlogs = () => {
     const { data: blogCategories = [], refetch, isLoading } = useQuery({
         queryKey: ['blogCategories'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-blog-category`,
+            const response = await axios.get(`${BASEURL}/partner/blog-categories`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -73,10 +74,10 @@ const AddBlogs = () => {
             slag,
             status,
             description,
-            category_id: caregory,
+            blog_category_id: caregory,
             created_by: "Partner",
             creator_id: partnerId,
-            hotel_slag: hotelSlag
+            hotel_id: hotelId
 
         }
         // console.log(blogData)
@@ -101,11 +102,21 @@ const AddBlogs = () => {
     const handlePostBlog = async (blogData, base64DataArray) => {
         try {
             // Use the base64DataArray directly in your roomData
-            const newBlogData = {
-                ...blogData,
-                images: base64DataArray,
-            };
-            const response = await axios.post(`${BASEURL}/partner/partner-blogs`, newBlogData,
+            // const newBlogData = {
+            //     ...blogData,
+            //     images: base64DataArray,
+            // };
+            const formData = new FormData();
+            if (selectedImages) {
+            //   formData.append('images', selectedImages);
+              selectedImages.forEach((base64String) => {
+                formData.append('images', base64String); // Append base64 string of images
+            });
+             
+            }
+          formData.append('data', JSON.stringify(blogData));
+          // console.log(formData)
+            const response = await axios.post(`${BASEURL}/partner/blog`, formData,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -162,12 +173,12 @@ const AddBlogs = () => {
                                         <select name='category' className="select select-sm  w-full input-bordered ">
                                             <option disabled selected>Blog Category</option>
                                             {
-                                                blogCategories &&
+                                                blogCategories?.data &&
                                                 <>
                                                     {
-                                                        blogCategories.map((category, i) => {
+                                                        blogCategories?.data?.map((category, i) => {
                                                             return (
-                                                                <option value={category?.id}>{category.name}</option>
+                                                                <option value={category?._id}>{category.title}</option>
                                                             )
                                                         })
                                                     }

@@ -52,7 +52,7 @@ const BlogsDetailsPage = () => {
     const { data: blogData = [], isLoading, refetch } = useQuery({
         queryKey: ['blogData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-blog-details/${slag}`,
+            const response = await axios.get(`${BASEURL}/partner/blog/${slag}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -67,8 +67,8 @@ const BlogsDetailsPage = () => {
     })
     useEffect(() => {
         if (!isLoading) {
-            setPreviousTitle(blogData?.data[0]?.title)
-            setPreviousDescription(blogData?.data[0]?.description)
+            setPreviousTitle(blogData?.data?.title)
+            setPreviousDescription(blogData?.data?.description)
         }
 
     }, [blogData])
@@ -78,7 +78,7 @@ const BlogsDetailsPage = () => {
     const { data: blogCategories = [] } = useQuery({
         queryKey: ['blogCategories'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-blog-category`,
+            const response = await axios.get(`${BASEURL}/partner/blog-categories`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -191,7 +191,7 @@ const BlogsDetailsPage = () => {
     if (isLoading) {
         return <Loader></Loader>
     }
-    // console.log(blogData.data[0])
+    console.log(blogData.data)
     // const { images, title, description } = blogData?.data[0]
     return (
         <div className=' bg-white shadow-md'>
@@ -227,14 +227,14 @@ const BlogsDetailsPage = () => {
                                             <span className="label-text">Category</span>
                                         </label>
                                         <select name='category' className="select select-sm  w-full input-bordered ">
-                                            <option value={blogData.data[0]?.category_id} selected >{blogData.data[0]?.category}</option>
+                                            <option value={blogData?.data?.blog_category_id?._id} disabled selected >{blogData.data?.blog_category_id?.title}</option>
                                             {
-                                                blogCategories &&
+                                                blogCategories?.data &&
                                                 <>
                                                     {
-                                                        blogCategories.map((category, i) => {
+                                                        blogCategories?.data?.map((category, i) => {
                                                             return (
-                                                                <option value={category.id}>{category.name}</option>
+                                                                <option value={category._id}>{category.title}</option>
                                                             )
                                                         })
                                                     }
@@ -273,15 +273,15 @@ const BlogsDetailsPage = () => {
                                     <span className="label-text">Previous images</span>
                                 </label>
                                 {
-                                    blogData?.data[0]?.images.length > 0 ?
+                                    blogData?.data?.images?.length > 0 ?
                                         <div className="previous-image grid grid-cols-5  gap-3">
                                             {
-                                                blogData?.data[0]?.images?.map((image, i) => {
+                                                blogData?.data?.images?.map((image, i) => {
                                                     console.log(image)
                                                     return (
                                                         <div key={i} className="image relative">
                                                             <span onClick={() => handleDeleteImage(image)} className='absolute top-0 right-0 text-2xl cursor-pointer font-semibold text-red-500'><IoIosCloseCircleOutline /></span>
-                                                            <img  className='w-full rounded-md' src={image.image} alt="image" />
+                                                            <img  className='w-full rounded-md' src={image.imageUrl} alt="image" />
                                                         </div>
                                                     )
                                                 })

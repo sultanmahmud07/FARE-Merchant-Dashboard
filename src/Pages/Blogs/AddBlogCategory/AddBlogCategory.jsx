@@ -23,16 +23,16 @@ const AddBlogCategory = () => {
     //=====================================================
     const handleEditClick = (category) => {
         setEditingCategory(category);
-        setEditedCategoryName(category.name);
+        setEditedCategoryName(category.title);
     };
 
     const handleUpdateCategory = async () => {
         const data = {
-            name:editedCategoryName
+            title:editedCategoryName
         }
         console.log(data)
         try {
-            const response = await axios.patch(`${BASEURL}/partner/partner-blog-category/${editingCategory.id}`, data,
+            const response = await axios.patch(`${BASEURL}/partner/blog-category/${editingCategory._id}`, data,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -71,7 +71,7 @@ const AddBlogCategory = () => {
     const { data: blogCategories = [], refetch, isLoading } = useQuery({
         queryKey: ['blogCategories'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-blog-category`,
+            const response = await axios.get(`${BASEURL}/partner/blog-categories`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -91,10 +91,10 @@ const AddBlogCategory = () => {
         event.preventDefault()
         const form = event.target;
         const data = {
-            name: categoryName
+            title: categoryName
         }
         try {
-            const response = await axios.post(`${BASEURL}/partner/partner-blog-category`, data,
+            const response = await axios.post(`${BASEURL}/partner/blog-category`, data,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -127,7 +127,7 @@ const AddBlogCategory = () => {
     //=====================================================
     const handleCategoryDelete = async (category) => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-blog-category/${category.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/blog-category/${category._id}`, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }
@@ -181,7 +181,7 @@ const AddBlogCategory = () => {
                                 {
                                     blogCategories &&
                                     <>
-                                        {blogCategories.map((category, i) => (
+                                        {blogCategories?.data?.map((category, i) => (
                                             <div className="category flex items-center justify-between p-2 px-3 bg-white shadow-md rounded" key={category.id}>
                                                 {editingCategory === category ? (
                                                     <>
@@ -212,7 +212,7 @@ const AddBlogCategory = () => {
                                                 ) : (
                                                     <>
                                                         <h4 id="categoryName" className="w-full">
-                                                            {category.name}
+                                                            {category.title}
                                                         </h4>
                                                         <div className="flex w-32 items-center justify-around">
                                                             <span

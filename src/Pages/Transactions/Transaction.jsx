@@ -59,11 +59,11 @@ const Transaction = () => {
         </div>
       </div>
       {
-        transactions?.data.length > 0 
+        transactions?.data?.length > 0 
         ?
         <div className=' flex flex-col gap-2  mt-2'>
         {
-          transactions?.data.map((data, i) => <TransactionCard
+          transactions?.data?.map((data, i) => <TransactionCard
             key={i}
             data={data} >
           </TransactionCard>)

@@ -8,12 +8,12 @@ import toast from "react-hot-toast";
 
 
 const CheckIn = () => {
-
+    const hotelId = localStorage.getItem("hotelId")
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
             queryKey: ['bookings'],
             queryFn: async () => {
-                const response = await axios.get(`${BASEURL}/partner/partner-bookings`,
+                const response = await axios.get(`${BASEURL}/partner/booking/hotel/${hotelId}/checked`,
                     {
                         headers: {
                             Accept: 'application/json',
@@ -55,13 +55,13 @@ const CheckIn = () => {
         console.log(bookings)
     return(
         <div>
-                       <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.checkinBookings.length }</span></h3>   
+                       <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.data?.length }</span></h3>   
 
-        {bookings?.checkinBookings.length > 0
+        {bookings?.data?.length > 0
             ?
             <div className="grid grid-cols-1 gap-1 ">
                 {
-                    bookings?.checkinBookings.map((pending, index) => <BookingCard
+                    bookings?.data?.map((pending, index) => <BookingCard
                         key={index}
                         index={index}
                         bookingData={pending}

@@ -38,7 +38,7 @@ const GalleryBanner = () => {
     const { data: bannerData = [], refetch, isLoading } = useQuery({
         queryKey: ['bannerData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/hotel-images/${hotelId}`,
+            const response = await axios.get(`${BASEURL}/partner/hotel/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -66,18 +66,28 @@ const GalleryBanner = () => {
             });
 
             const base64DataArray = await Promise.all(fileDataPromises);
-            const arrayOfObjects = base64DataArray.map((base64String, index) => {
+            const arrayOfObjects = selectedImages.map((base64String, index) => {
                 return { order: index + 1, imageUrl: base64String };
               });
               
             //   console.log(arrayOfObjects);
             const hotelId = localStorage.getItem("hotelId")
-            const bannerData = {
-                hotel_id: hotelId,
-                images: arrayOfObjects
+            // const bannerData = {
+            //     hotel_id: hotelId,
+            //     images: arrayOfObjects
+            // }
+            const formData = new FormData();
+            if (selectedImages) {
+            //   formData.append('images', arrayOfObjects);
+            selectedImages.forEach((base64String) => {
+                formData.append('images', base64String); // Append base64 string of images
+            });
+             
             }
-            console.log(bannerData)
-            const response = await axios.post(`${BASEURL}/partner/hotel-images`, bannerData,
+          formData.append('data', JSON.stringify(hotelId));
+          console.log(formData)
+            // console.log(bannerData)
+            const response = await axios.post(`${BASEURL}/partner/hotel-images`, formData,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -148,7 +158,7 @@ const GalleryBanner = () => {
     if (isLoading) {
         return <Loader></Loader>
     }
-    // console.log(bannerData?.data[0]?.images)
+    console.log(bannerData?.data)
     return (
         <div className="main">
             {/* <div className="">
@@ -205,11 +215,11 @@ const GalleryBanner = () => {
                     modules={[Pagination, Navigation]}
                     className="mySwiper"
                 >
-                    {bannerData?.data[0]?.images?.length > 0
+                    {bannerData?.data?.images?.length > 0
                         ?
                         <>
                             {
-                                bannerData?.data[0]?.images.map((image, index) => {
+                                bannerData?.data?.images.map((image, index) => {
                                     // console.log(images.image)
                                     return (
                                         <SwiperSlide key={index}>

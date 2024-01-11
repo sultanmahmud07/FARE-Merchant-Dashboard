@@ -6,12 +6,12 @@ import BASEURL from "../../../../Constants";
 import Loader from "../../Shared/Loader/Loader";
 
 const RecentBookings = () => {
-
+    const hotelId = localStorage.getItem("hotelId")
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
             queryKey: ['bookings'],
             queryFn: async () => {
-                const response = await axios.get(`${BASEURL}/partner/partner-bookings`,
+                const response = await axios.get(`${BASEURL}/partner/booking/hotel/${hotelId}`,
                     {
                         headers: {
                             Accept: 'application/json',
@@ -27,28 +27,28 @@ const RecentBookings = () => {
         if (isLoading) {
             return <Loader></Loader>
         }
-        console.log(bookings)
+        console.log(bookings.data)
     return(
         <>
         {
             isLoading ?
             <>
-            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.recentBookings.length }</span></h3>   
+            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.hotelId?.length}</span></h3>   
             <div className="grid grid-cols-1 gap-1">
               
             </div>
             </>
             :
             <div>
-           <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.recentBookings.length }</span></h3>   
-            {bookings?.recentBookings.length > 0
+           <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.hotelId?.length }</span></h3>   
+            {bookings?.data?.length > 0
             ?
             <div className="grid grid-cols-1 gap-1">
                 {
-                    bookings?.recentBookings.map((pending, index) => <BookingCard
+                    bookings?.data?.map((booking, index) => <BookingCard
                         key={index}
                         index={index}
-                        bookingData={pending}
+                        bookingData={booking}
                     ></BookingCard>)
                 }
             </div>

@@ -1,8 +1,11 @@
 import React from 'react'
 import { Link } from 'react-router-dom';
-
+import { format, render, cancel, register } from 'timeago.js';
+ 
+// or
+import * as timeago from 'timeago.js';
 const SingleUser = ({ data }) => {
-    const {  index,  email, id, name, image, nid, phone, account_id, create_date, create_time,balance } = data;
+    const {  index,  email, id, name, image, nid, phone, account_id, createdAt, create_date, create_time,balance } = data;
     console.log(data)
     return (
         <div className="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-12 w-full bg-white p-2 shadow rounded-lg">
@@ -36,8 +39,9 @@ const SingleUser = ({ data }) => {
             <div className="flex items-center col-span-2">
                 <span className='text-gray-600 text-sm font-semibold'>{nid ? nid : "N/A"}</span>
             </div>
-            <div className="flex items-center gap-4 col-span-2">
-            <Link to={`/booking/${account_id}`}><h5 className='text-gray-600 text-sm font-semibold hover:text-blue-500 transition'>{account_id}</h5></Link> <span className='font-bold text-gray-500'>{balance ? balance : 0} BDT</span>
+            <div className="flex items-center justify-between gap-4 col-span-2">
+             <span className='font-bold text-gray-500'>{balance ? balance : 0} BDT</span>
+            <span className='text-gray-600 text-sm font-semibold'> {format(createdAt)}</span>
             </div>
         </div>
     )

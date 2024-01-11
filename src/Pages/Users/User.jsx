@@ -8,14 +8,14 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 
 const User = () => {
-
+    const hotelId = localStorage.getItem("hotelId")
     //==========================================================================
     //       <<<<  Partner Blog Details Data Recived function here  >>>>
     //==========================================================================
     const { data: usersData = [], isLoading, refetch } = useQuery({
         queryKey: ['usersData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-guests`,
+            const response = await axios.get(`${BASEURL}/partner/hotel/client/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -61,8 +61,9 @@ const User = () => {
                  <div className="">
                      <h2 className='text-gray-600 text-sm font-bold'>NID Number</h2>
                  </div>
-                 <div className="">
+                 <div className="flex items-center justify-between">
                      <h2 className='text-gray-600 text-sm font-bold'>Account Id</h2>
+                     <h2 className='text-gray-600 text-sm font-bold'>Create At</h2>
                  </div>
                  {/* <div className="">
                  <h2 className='text-gray-600 text-sm font-bold'>Status</h2>

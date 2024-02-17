@@ -33,14 +33,14 @@ const RecentBookings = () => {
         {
             isLoading ?
             <>
-            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.hotelId?.length}</span></h3>   
+            <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.data?.length}</span></h3>   
             <div className="grid grid-cols-1 gap-1">
               
             </div>
             </>
             :
             <div>
-           <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.hotelId?.length }</span></h3>   
+           <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.data?.length }</span></h3>   
             {bookings?.data?.length > 0
             ?
             <div className="grid grid-cols-1 gap-1">

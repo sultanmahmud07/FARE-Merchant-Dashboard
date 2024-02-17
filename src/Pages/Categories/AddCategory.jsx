@@ -15,6 +15,8 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
     const [imagesData, setImagesData] = useState([]);
     const [isLoading, setIsLoading] = useState(false);
     const hotelId = localStorage.getItem("hotelId")
+    const formData = new FormData();
+
     const handleTitleHidden = () => {
         if (titleHiden == 1) {
             setTitleHiden(0)
@@ -92,7 +94,9 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 images: arrayOfObjects,
             };
             console.log(roomDataWithImages)
-            const response = await axios.post(`${BASEURL}/partner/create-room`, roomDataWithImages,
+
+            formData.append('data', JSON.stringify(roomData));
+            const response = await axios.post(`${BASEURL}/partner/create-room`, formData,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -100,7 +104,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 }
             )
             // refetch()
-            ModifyCatergoryDataFetch(sendCategory._id)
+            // ModifyCatergoryDataFetch(sendCategory._id)
             Swal.fire(
                 'Good job!',
                 `${response.data.message}`,
@@ -142,7 +146,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                     <div className="grid grid-cols-2 px-5 pb-7">
                         <div className="">
                             <label className="label font-bold justify-start items-center gap-6">
-                                <span className="label-text">Hotel Title</span>
+                                <span className="label-text">Room Title</span>
                                 <div className="form-control h-5">
                                     <label className="label cursor-pointer gap-2 h-5">
                                         <span onClick={handleTitleHidden} className="text-xs font-normal text-gray-400">Show title for your room</span>
@@ -150,13 +154,13 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                     </label>
                                 </div>
                             </label>
-                            <input name="title" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
+                            <input name="title" required type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
                         </div>
                         <div className="">
                             <label className="label font-bold justify-start items-center gap-6">
                                 <span className="label-text">Order By</span>
                             </label>
-                            <input name="title_serial" type="text" placeholder="Enter room title name" className="input input-sm   input-bordered w-full  " />
+                            <input required name="title_serial" type="text" placeholder="Enter Serial No" className="input input-sm   input-bordered w-full  " />
                         </div>
                     </div>
                 </div>
@@ -170,7 +174,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>
                                     </label>
-                                    <input name="size" type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
+                                    <input required name="size" type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                 </div>
                                 <div className="form-control w-full">
                                     <label className="label">
@@ -210,14 +214,14 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                     <label className="label">
                                         <span className="label-text">Available Room</span>
                                     </label>
-                                    <input name="avaible_rooms" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    <input name="avaible_rooms" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
 
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Base price per night</span>
                                     </label>
-                                    <input name="base_price" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    <input name="base_price" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
                             </div>
                             <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
@@ -225,7 +229,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                                     <label className="label">
                                         <span className="label-text">Aduls</span>
                                     </label>
-                                    <input name="aduls" type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    <input name="aduls" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                 </div>
                                 <div className="form-control w-full">
                                     <label className="label">

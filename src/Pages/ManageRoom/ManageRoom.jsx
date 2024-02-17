@@ -90,7 +90,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     //==============================================================
     const handleDeleteRoom = async (roomInfo) => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-room-details/${roomInfo?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/delete-room/${roomInfo?._id}`, {
                 headers: {
                     Authorization:  localStorage.getItem("token")
                 }

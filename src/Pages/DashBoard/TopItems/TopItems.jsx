@@ -16,13 +16,32 @@ import TopItemsLoader from '../../Shared/AllPagesLoader/DashboardLoader/TopItems
 
 
 const TopItems = () => {
-  
-      // <<<<<<<<< Profile info Data Recived >>>>>>>>>>
+    const hotelId = localStorage.getItem("hotelId")
+      // <<<<<<<<< DashTop item Data Recived >>>>>>>>>>
   const { data: dashboardTopData = [], refetch, isLoading, error } = useQuery({
     queryKey: ['dashboardTopData'],
     queryFn: async () => {
       try {
-        const response = await axios.get(`${BASEURL}/partner/partner-dashboard`, {
+        const response = await axios.get(`${BASEURL}/partner/dashboard/${hotelId}`, {
+          headers: {
+            Accept: 'application/json',
+            'Content-Type': 'application/json',
+            Authorization: localStorage.getItem('token'),
+          },
+        });
+        return response.data;
+      } catch (error) {
+        console.log("Respons:", error?.response)
+        throw error;
+      }
+    },
+  });
+      // <<<<<<<<< DashTop item Data Recived >>>>>>>>>>
+  const { data: todayBooking = [],  isLoading:todayBookingLoading, error:todayBookingError } = useQuery({
+    queryKey: ['todayBooking'],
+    queryFn: async () => {
+      try {
+        const response = await axios.get(`${BASEURL}/partner/todays-bookings/${hotelId}`, {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
@@ -37,7 +56,8 @@ const TopItems = () => {
     },
   });
 
-    // console.log(dashboardTopData)
+    console.log(dashboardTopData?.data)
+    // console.log(todayBooking.data.periodData[0])
     return (
            <>
            {
@@ -57,10 +77,10 @@ const TopItems = () => {
                                 <GiCarKey/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">{dashboardTopData?.totalBooking}</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.data[0]?.totalBooking}</p>
                                 <p className="stat-cards-info__title">Total booking</p>
                                 <p className="stat-cards-info__progress">
-                          <span className="stat-cards-info__profit success"> {dashboardTopData?.totalBookingPrice} </span>
+                          <span className="stat-cards-info__profit success"> {dashboardTopData?.data[0]?.totalPrice} </span>
                                     <span className="text-xs">BD Taka</span>
                                 </p>
                             </div>
@@ -72,11 +92,11 @@ const TopItems = () => {
                                <BsBookmarkCheck/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">{dashboardTopData?.totalBookingToday}</p>
+                                <p className="stat-cards-info__num">{todayBooking?.data?.periodData[0]?.count}</p>
                                 <p className="stat-cards-info__title">Today's booking</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit ">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{dashboardTopData?.totalBookingPriceToday}</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{todayBooking?.data?.periodData[0]?.totalPrice}</span>
                                 <span className="text-xs"> BD Taka</span>
                                 </p>
                             </div>
@@ -104,11 +124,11 @@ const TopItems = () => {
                                 <FaLaptopHouse/>
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">{dashboardTopData?.totalRoom}</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.data[0]?.totalRoom}</p>
                                 <p className="stat-cards-info__title">Total rooms</p>
                                 <p className="stat-cards-info__progress">
                                 <span className="stat-cards-info__profit {{ $monthViewCount->increase ? 'success' : 'danger' }}">
-                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{dashboardTopData?.totalCategory}</span>
+                                <i data-feather="{{ $monthViewCount->increase ? 'trending-up' : 'trending-down' }}" aria-hidden="true"></i>{dashboardTopData?.data[0]?.totalCategory}</span>
                                 <span className="text-xs">Category</span>
                                 </p>
                             </div>
@@ -120,10 +140,10 @@ const TopItems = () => {
                             <FaUsers />
                             </div>
                             <div className="stat-cards-info">
-                                <p className="stat-cards-info__num">{dashboardTopData?.totalGuest}</p>
+                                <p className="stat-cards-info__num">{dashboardTopData?.data[0]?.totalGuest}</p>
                                 <p className="stat-cards-info__title">Total guest</p>
                                 <p className="stat-cards-info__progress">
-                          <span className="stat-cards-info__profit warning">Last 17</span>
+                          <span className="stat-cards-info__profit warning">Last 12</span>
                                     <span className="text-xs">Month</span>
                                 </p>
                             </div>

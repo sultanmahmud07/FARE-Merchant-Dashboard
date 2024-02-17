@@ -7,7 +7,7 @@ import axios from 'axios';
 import BASEURL from '../../../../Constants';
 
 const SliderCard = ({ refetch, sliderInfo }) => {
-    const { hotel_id, id, title, link, image, description } = sliderInfo;
+    const { title, link, image, description } = sliderInfo;
     const [editImgActive, setEditImgActive] = useState(false);
     const [selectedImage, setSelectedImage] = useState(null);
     const [previewImage, setPreviewImage] = useState(null);
@@ -16,7 +16,7 @@ const SliderCard = ({ refetch, sliderInfo }) => {
     const [newDescription, setNewDescription] = useState(description);
     const [newLink, setNewLink] = useState(link);
 
-
+console.log(sliderInfo)
     const handleEdinImgActive = () => {
         setEditImgActive(true)
     }

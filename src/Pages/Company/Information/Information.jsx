@@ -14,6 +14,7 @@ const Information = () => {
   const [selectedImage, setSelectedImage] = useState(null);
   const [updateImage, setUpdateImage] = useState(null);
   const hotelId = localStorage.getItem("hotelId")
+  const formData = new FormData();
 
   const handleImageChange = (e) => {
     const file = e.target.files[0];
@@ -45,16 +46,33 @@ const Information = () => {
   })
 
   useEffect(() => {
-    if (selectedImage) {
-      // console.log("new Image:", selectedImage)
-      setUpdateImage(selectedImage)
-    }
-    else {
-      // console.log("Old Image:", logo)
-      setUpdateImage(propertyInfo.data ? logo : null)
-      // setUpdateImage(null)
-    }
+   if(selectedImage){
+    handleUpdateLogo()
+   }
   }, [selectedImage])
+    // <<<<<<<<< Property Logo Data Updated here >>>>>>>>>>
+    const handleUpdateLogo = async () => {
+     // const formData = new FormData();
+     if (selectedImage) {
+      formData.append('images', selectedImage);
+     
+    }
+      try {
+        const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, formData, {
+          headers: {
+            Authorization:  localStorage.getItem("token")
+          }
+        });
+        refetch()
+        toast.success(`${response.data.message}`)
+        console.log(response.data);
+        return response.data;
+      } catch (error) {
+        console.log(error.response.data);
+        toast.error(`${error.response.data.message}`)
+        throw new Error(error.response.data.message);
+      }
+    }
   // <<<<<<<<< Property informations Data Updated here >>>>>>>>>>
   const handleUpdateInfo = async (event) => {
     event.preventDefault()
@@ -63,6 +81,7 @@ const Information = () => {
     const email = form.email.value;
     const contact = form.contact.value;
     const category = form.category.value;
+    const price = form.price.value;
     const address = form.address.value;
     const discription = form.discription.value;
     let data = {
@@ -70,18 +89,20 @@ const Information = () => {
       email,
       contact,
       category,
+      price,
       address,
       discription,
     }
-    if(previewImage){
-      data = {
-        ...data,
-        logo: previewImage
-      }
-    }
-    console.log(data)
+    formData.append('data', JSON.stringify(data));
+    // if(previewImage){
+    //   data = {
+    //     ...data,
+    //     logo: previewImage
+    //   }
+    // }
+    // console.log(data)
     try {
-      const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, formData, {
         headers: {
           Authorization:  localStorage.getItem("token")
         }
@@ -103,7 +124,7 @@ const Information = () => {
     return <Loader></Loader>
   }
   // console.log("propertyInfo:",propertyInfo?.data)
-  const {name, address,admin_commission, category, logo, construction_year, contact, createdAt, description, email, total_floor, total_room} = propertyInfo?.data;
+  const {name, address,admin_commission, category, logo, price, construction_year, contact, createdAt, description, email, total_floor, total_room} = propertyInfo?.data;
   return (
     <div className=' shadow-md pt-4'>
 
@@ -120,6 +141,7 @@ const Information = () => {
                 {/* <p className='font-semibold flex items-center gap-4'><span>Account No : </span><span className='capitalize'>{account_id}</span></p> */}
                 <p className='font-semibold flex items-center gap-4'><span>Total Floor : </span><span className='capitalize'>{total_floor}</span></p>
                 <p className='font-semibold flex items-center gap-4'><span>Total Rooms : </span><span className='capitalize'>{total_room}</span></p>
+                <p className='font-semibold flex items-center gap-4'><span>Price Start From : </span><span className='capitalize'>{price}</span></p>
                 <p className='font-semibold flex items-center gap-4'><span>Construction Year: </span><span className='capitalize'>{construction_year}</span></p>
                 {/* <p className='font-semibold flex items-center gap-4'><span>Admin Commission : </span><span className='capitalize'>{admin_commission}</span></p> */}
               </div>
@@ -188,6 +210,12 @@ const Information = () => {
                 <div className="w-1/4 font-semibold text-gray-600">Stare:</div>
                 <div className="input-fild w-full">
                   <input name='category' defaultValue={category} type="text" placeholder="Type here" className="input-fild " />
+                </div>
+              </div>
+              <div className="fild-container flex items-center">
+                <div className="w-1/4 font-semibold text-gray-600">Price Start:</div>
+                <div className="input-fild w-full">
+                  <input name='price' defaultValue={price} type="text" placeholder="Type here" className="input-fild " />
                 </div>
               </div>
               <div className="fild-container flex items-center">

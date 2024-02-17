@@ -9,6 +9,7 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 
 const Transaction = () => {
+  const hotelId = localStorage.getItem("hotelId")
 
     //==========================================================================
     //       <<<<  All Transaction Data Recived function here  >>>>
@@ -16,7 +17,7 @@ const Transaction = () => {
     const { data: transactions = [], isLoading } = useQuery({
       queryKey: ['transactions'],
       queryFn: async () => {
-          const response = await axios.get(`${BASEURL}/partner/partner-transaction`,
+          const response = await axios.get(`${BASEURL}/partner/transactions/${hotelId}`,
               {
                   headers: {
                       Accept: 'application/json',

@@ -66,7 +66,7 @@ const Navber = () => {
     toast.success("Unauthenticated. Please login again!")
     setAuthenticated("")
   }
-console.log("Respons:", profileData)
+// console.log("Respons:", profileData)
     return (
         <div className="shadow-sm fixed top-0 left-0 right-0 navber_main_bg">
             <div className="flex items-center justify-between text-center w-11/12 mx-auto navber_main_bg">

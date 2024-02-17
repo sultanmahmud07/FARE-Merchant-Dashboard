@@ -19,6 +19,7 @@ const Profile = () => {
   const [previewImage, setPreviewImage] = useState(null);
   const token = localStorage.getItem("token")
   const id = localStorage.getItem("user_id")
+  const formData = new FormData();
   const hendleEdit = () => {
     setUpdate(false)
   }
@@ -53,14 +54,19 @@ const Profile = () => {
     }
   })
 
-  console.log("Profile Error:", error)
+  // console.log("Profile Error:", error)
   useEffect( () => {
     // console.log("Profile Error:", error)
   },[profileData, isLoading, error])
   // <<<<<<<<<<<< Profile information added function here >>>>>>>>>>>>>>>
   const handleProfileInfoAdd = async (partnerData) => {
+    // console.log(partnerData)
+    // const formData = new FormData();
+   
+  formData.append('data', JSON.stringify(partnerData));
+  // console.log(formData) 
     try {
-      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, partnerData, {
+      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, formData, {
         headers: {
           Authorization: localStorage.getItem("token")
         }
@@ -78,11 +84,14 @@ const Profile = () => {
   }
   // <<<<<<<<<<<< Profile information added function here >>>>>>>>>>>>>>>
   const handleProfileImageUpload = async () => {
-    const data = {
-      image: previewImage
-    }
+    // const formData = new FormData();
+      if (selectedImage) {
+        formData.append('images', selectedImage);
+       
+      }
+   
     try {
-      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/update-profile/${id}`, formData, {
         headers: {
           Authorization:  localStorage.getItem("token")
         }
@@ -106,7 +115,7 @@ const Profile = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  console.log(profileData.data.image)
+  console.log(profileData.data)
   return (
     <>
       <div className="">

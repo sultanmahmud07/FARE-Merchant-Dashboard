@@ -17,21 +17,21 @@ const DailyRoomSchedule = () => {
         setRoomData(null)
     };
     // <<<<<<<<< Category Data Recived >>>>>>>>>>
-    const { data: categoryData = [], refetch, isLoading } = useQuery({
-        queryKey: ['categoryData'],
-        queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/partner-room-category`,
-                {
-                    headers: {
-                        Accept: 'application/json',
-                        'Content-Type': 'application/json',
-                        Authorization:  localStorage.getItem("token")
-                    }
-                }
-            )
-            return response.data;
-        }
-    })
+    // const { data: categoryData = [], refetch, isLoading } = useQuery({
+    //     queryKey: ['categoryData'],
+    //     queryFn: async () => {
+    //         const response = await axios.get(`${BASEURL}/partner/partner-room-category`,
+    //             {
+    //                 headers: {
+    //                     Accept: 'application/json',
+    //                     'Content-Type': 'application/json',
+    //                     Authorization:  localStorage.getItem("token")
+    //                 }
+    //             }
+    //         )
+    //         return response.data;
+    //     }
+    // })
     const data = [
         {
             id: 1,

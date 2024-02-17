@@ -38,7 +38,7 @@ const GalleryBanner = () => {
     const { data: bannerData = [], refetch, isLoading } = useQuery({
         queryKey: ['bannerData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/hotel/${hotelId}`,
+            const response = await axios.get(`${BASEURL}/partner/hotel-images/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',
@@ -130,12 +130,13 @@ const GalleryBanner = () => {
     //      <<<<<<<<< Banner Image Delete function here >>>>>>>
     //   =========================================================
     const handleBannerImageDelete = async (images) => {
+        // console.log(images)
         const data = {
             hotel_id: hotelId,
             image_id : images?._id
 
         }
-        console.log(data)
+       
         try {
             const response = await axios.delete(`${BASEURL}/partner/hotel-images`, {data},{
                 headers: {
@@ -220,7 +221,7 @@ const GalleryBanner = () => {
                         <>
                             {
                                 bannerData?.data?.images.map((image, index) => {
-                                    // console.log(images.image)
+                                    // console.log(image)
                                     return (
                                         <SwiperSlide key={index}>
                                             <div className="relative">

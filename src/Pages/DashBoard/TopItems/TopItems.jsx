@@ -13,7 +13,10 @@ import toast from "react-hot-toast";
 import BASEURL from '../../../../Constants';
 import Loader from '../../Shared/Loader/Loader';
 import TopItemsLoader from '../../Shared/AllPagesLoader/DashboardLoader/TopItemsLoader/TopItemsLoader';
-
+import { format, render, cancel, register } from 'timeago.js';
+ 
+// or
+import * as timeago from 'timeago.js';
 
 const TopItems = () => {
     const hotelId = localStorage.getItem("hotelId")
@@ -143,8 +146,8 @@ const TopItems = () => {
                                 <p className="stat-cards-info__num">{dashboardTopData?.data[0]?.totalGuest}</p>
                                 <p className="stat-cards-info__title">Total guest</p>
                                 <p className="stat-cards-info__progress">
-                          <span className="stat-cards-info__profit warning">Last 12</span>
-                                    <span className="text-xs">Month</span>
+                          <span className="stat-cards-info__profit warning">Last {format(`${dashboardTopData?.data[0]?.hotelCreatedDate?.createdAt}`, 'en_US')}</span>
+                                    <span className="text-xs"></span>
                                 </p>
                             </div>
                         </article>

@@ -178,9 +178,10 @@ const Categories = () => {
 
 
     if (isLoading) {
-        return <Loader></Loader>
+        // return <Loader></Loader>
+        return <p>Category Loading....</p>
     }
-console.log("data:", categoryData)
+// console.log("data:", categoryData)
     return (
         <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">

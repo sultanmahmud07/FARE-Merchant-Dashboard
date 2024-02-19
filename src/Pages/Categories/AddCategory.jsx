@@ -55,11 +55,12 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             parking: 1,
             adult: aduls,
             child: children,
-            price: basePrice,
+            roomPrice: basePrice,
             // discount: offerPrice,
             available: avaibleRooms,
             roomFacilities: selectedFacilities
         }
+
         try {
             setIsLoading(true)
             const fileDataPromises = selectedImages.map((file) => {
@@ -93,10 +94,10 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 ...roomData,
                 images: arrayOfObjects,
             };
-            console.log(roomDataWithImages)
+            console.log(arrayOfObjects)
 
             formData.append('data', JSON.stringify(roomData));
-            const response = await axios.post(`${BASEURL}/partner/create-room`, formData,
+            const response = await axios.post(`${BASEUR}/partner/create-room`, formData,
                 {
                     headers: {
                         Authorization:  localStorage.getItem("token")
@@ -104,7 +105,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                 }
             )
             // refetch()
-            // ModifyCatergoryDataFetch(sendCategory._id)
+            ModifyCatergoryDataFetch(sendCategory._id)
             Swal.fire(
                 'Good job!',
                 `${response.data.message}`,
@@ -133,7 +134,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
         
     }
 
-    // console.log(imagesData)
+    // console.log(selectedFacilities)
     if (isLoading) {
         return <Loader></Loader>
     }

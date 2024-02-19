@@ -9,6 +9,7 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 import { useQuery } from '@tanstack/react-query';
+import CreateNewRoom from './CreateNewRoom';
 
 const Menu = ({ sendCategory }) => {
   // const [activeMenu, setActiveMenu] = useState(roomTitles[0].title);
@@ -104,6 +105,7 @@ const Menu = ({ sendCategory }) => {
 
   if (hotelDataloading) {
     return <Loader></Loader>
+    // return<p>Manu Data Loading....</p>
   }
   // console.log("Rooms:____",hotelData)
   return (
@@ -181,7 +183,8 @@ const Menu = ({ sendCategory }) => {
             <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }
         {addHotel && facilitiesData ? (
-          <AddCategory ModifyCatergoryDataFetch={ModifyCatergoryDataFetch} sendCategory={sendCategory} facilitiesData={facilitiesData} />
+          // <AddCategory ModifyCatergoryDataFetch={ModifyCatergoryDataFetch} sendCategory={sendCategory} facilitiesData={facilitiesData} />
+          <CreateNewRoom ModifyCatergoryDataFetch={ModifyCatergoryDataFetch} sendCategory={sendCategory} facilitiesData={facilitiesData} />
         ) : null
           // <p className={`text-center font-bold text-gray-400 text-xl py-24 ${addHotel ? 'hidden' : 'block'}`}>No Room Available!!!</p>
         }

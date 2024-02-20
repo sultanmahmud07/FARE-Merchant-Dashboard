@@ -17,18 +17,18 @@ console.log(room_facility)
     //======================================================
     const handleFacilityAdd = (item) => {
         setChangeFacilities(true);
-        const { id, facility_id } = item;
+        const { id, roomFacility_id } = item;
         
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item_id === id && facility.facility_id === facility_id
+                facility.facility_item_id === id && facility.roomFacility_id === roomFacility_id
         );
     
         // if (isItemAlreadySelected) {
         //     // If the item is already selected, remove it from selectedFacilities
         //     const updatedSelectedFacilities = selectedFacilities.filter(
         //         (facility) =>
-        //             !(facility.facility_item_id === id && facility.facility_id === facility_id)
+        //             !(facility.facility_item_id === id && facility.roomFacility_id === roomFacility_id)
         //     );
         //     setSelectedFacilities(updatedSelectedFacilities);
         // }
@@ -36,7 +36,7 @@ console.log(room_facility)
             // If the item is not selected, add it to selectedFacilities
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_item_id: id, facility_id },
+                { facility_item_id: id, roomFacility_id },
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
@@ -57,7 +57,7 @@ console.log(room_facility)
                         facilitiesData?.data?.map((facilite, i) => {
                             return (
                                 <div key={i} className="shadow-lg p-2  rounded-md">
-                                    <p className="font-bold text-sm mt-2">{facilite.title}</p>
+                                    <p className="font-bold text-sm mt-2">{facilite.facility_title}</p>
                                     <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {

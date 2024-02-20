@@ -69,7 +69,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     // }, [selectedFacilities, oldFacilities]);
     // console.log("UpdateFacilities:", updateFacilities)
 
-
+// console.log(selectedFacilities)
     //==============================================================
     //   <<<<<<<<  This code for Update room function >>>>>>>>>>>
     //==============================================================
@@ -106,7 +106,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
             basePrice: basePrice,
             roomPrice: netPrice,
             available: avaibleRooms,
-            facilities: selectedFacilities
+            roomFacilities: selectedFacilities
         }
         //====== call image update funtion ==========
         if (selectedImages.length > 0) {
@@ -275,7 +275,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
-    // console.log("hello:", roomInfo.roomPrice)
+    console.log("hello:", selectedFacilities)
     return (
         <div>
             <div className="">
@@ -309,7 +309,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                         <label className="label">
                                             <span className="label-text">Room size (Optional)</span>
                                         </label>
-                                        <input name="size" defaultValue={size} type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
+                                        <input name="size" defaultValue={size} type="number" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                     </div>
                                     <div className="form-control w-full">
                                         <label className="label">

@@ -180,7 +180,7 @@ const CreateNewRoom = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory 
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>
                                     </label>
-                                    <input required name="size" type="text" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
+                                    <input required name="size" type="number" placeholder="Square feet" className="input input-sm   input-bordered w-full" />
                                 </div>
                                 <div className="form-control w-full">
                                     <label className="label">

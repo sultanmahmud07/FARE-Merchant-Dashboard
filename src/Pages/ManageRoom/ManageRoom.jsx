@@ -15,10 +15,9 @@ import 'react-photo-view/dist/react-photo-view.css';
 import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
 
 const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCatergoryDataFetch }) => {
-    const { title, adult, available,   roomFacilities, child, food_package,  language,  parking, basePrice:oldPrice, discValue, roomPrice, room_category_id, size, smoking, status, images, room_size } = roomInfo;
+    const { title, adult, available, roomFacilities, child, food_package, language, parking, basePrice: oldPrice, discValue, roomPrice, room_category_id, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
     const [isUpdate, setIsUpdate] = useState(false);
-    const [updateImages, setUpdateImages] = useState([]);
     const [deleteingRoom, setDeleteingRoom] = useState(null);
     const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
@@ -29,12 +28,9 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     const [roomStatus, setRoomStatus] = useState(roomInfo?.status);  //For Room status active.....
     const hotelId = localStorage.getItem("hotelId")
     const [loader, setLoader] = useState(false);  //For Room status active.....
-
     const [basePrice, setBasePrice] = useState(oldPrice ? oldPrice : "");
     const [discount, setDiscount] = useState(discValue ? discValue : "");
     const [netPrice, setNetPrice] = useState(roomPrice ? roomPrice : 0);
-    console.log(roomInfo)
-    console.log(roomPrice)
     const formData = new FormData();
     const handleBasePriceChange = (e) => {
         const price = parseFloat(e.target.value);
@@ -73,116 +69,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     // }, [selectedFacilities, oldFacilities]);
     // console.log("UpdateFacilities:", updateFacilities)
 
-    // New select image convert to base64
-    const ImageConvertBase64 = async () => {
-        try {
-            const fileDataPromises = selectedImages.map((file) => {
-                return new Promise((resolve, reject) => {
-                    const reader = new FileReader();
-                    reader.readAsDataURL(file);
-                    reader.onloadend = () => resolve(reader.result);
-                    reader.onerror = (error) => reject(error);
-                });
-            });
 
-            const base64DataArray = await Promise.all(fileDataPromises);
-
-            setUpdateImages(base64DataArray);
-        } catch (error) {
-            console.error("Error sending images:", error);
-        }
-    }
-    // When newImages array changes, update updateImages conditionally
-    useEffect(() => {
-        if (selectedImages.length > 0) {
-            ImageConvertBase64()
-        } else {
-            setUpdateImages([]);
-        }
-    }, [selectedImages]);
-
-    //==============================================================
-    //   <<<<<<<<  This is Room Data Delete function >>>>>>>>>>>
-    //==============================================================
-    const handleDeleteRoom = async (roomInfo) => {
-        try {
-            const response = await axios.delete(`${BASEURL}/partner/delete-room/${roomInfo?._id}`, {
-                headers: {
-                    Authorization:  localStorage.getItem("token")
-                }
-            });
-            toast.success(`${response.data.message}`)
-            console.log(response.data);
-            setDeleteingRoom(null)
-            ModifyCatergoryDataFetch(sendCategory._id)
-            return response.data;
-        } catch (error) {
-            console.log(error);
-            toast.error(`${error?.response?.data?.message}`)
-            throw new Error(error?.response?.data?.message);
-        }
-    }
-    //===========================================================
-    //        <<<< Room facilities data fatching here >>>>
-    //============================================================
-    const fetchFacilitiesData = async () => {
-        try {
-            const response = await axios.get(`${BASEURL}/partner/room-facilities`, {
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    Authorization: localStorage.getItem('token'),
-                },
-            });
-            setFacilitiesData(response.data);
-        } catch (error) {
-            console.log(error.response.data);
-            throw new Error(error.response.data.message);
-        }
-    };
-
-    //<<<<<  This code for title show/hide >>>>>
-    useEffect(() => {
-        setTitleHiden(roomInfo?.hide)
-    }, [])
-    const handleTitleHidden = () => {
-        if (titleHiden === true) {
-            setTitleHiden(false)
-        }
-        else {
-            setTitleHiden(true)
-        }
-
-    }
- 
-    //====================================================================
-    //  <<<<  This code for room Image delete function here  >>>>
-    //====================================================================
-    const handleDeleteImage = async (imageData) => {
-        const data = {
-            room_id: roomId?._id,
-            image_id: imageData?._id
-        }
-        // console.log(localStorage.getItem("token"))
-        // console.log("hello", imageData)
-        try {
-            const response = await axios.delete(`${BASEURL}/partner/delete-room-image`, {data}, {
-                headers: {
-                    Authorization:  localStorage.getItem("token")
-                }
-            });
-
-            toast.success(`Remove image`)
-            console.log(response.data);
-            // refetch room data >>>>>>>>>>>>>>
-            ModifyCatergoryDataFetch(sendCategory._id)
-            return response.data;
-        } catch (error) {
-            console.log(error);
-            toast.error(`${error?.response?.data?.message}`)
-            throw new Error(error?.response?.data?.message);
-        }
-    }
     //==============================================================
     //   <<<<<<<<  This code for Update room function >>>>>>>>>>>
     //==============================================================
@@ -218,18 +105,17 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
             discValue: discount,
             basePrice: basePrice,
             roomPrice: netPrice,
-            // images: updateImages,
             available: avaibleRooms,
             facilities: selectedFacilities
         }
-        if (updateImages.length > 0) {
-            NewRoomImageUpload(updateImages)
+        //====== call image update funtion ==========
+        if (selectedImages.length > 0) {
+            NewRoomImageUpload(selectedImages)
         }
-        // console.log("New Room Data:", data)
         try {
             const response = await axios.patch(`${BASEURL}/partner/update-room/${roomId._id}`, roomData, {
                 headers: {
-                    Authorization:  localStorage.getItem("token")
+                    Authorization: localStorage.getItem("token")
                 }
             });
             toast.success(`${response.data.message}`)
@@ -245,19 +131,90 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
         }
     }
 
-
-    const NewRoomImageUpload = async (updateImages) => {
-        const imagesObjects = updateImages.map((base64String, index) => {
-            return { order: index + 1, imageUrl: base64String };
-          });
-        const data = {
-            room_id: roomId._id,
-            images: imagesObjects
-        }
+    //==============================================================
+    //   <<<<<<<<  This is Room Data Delete function >>>>>>>>>>>
+    //==============================================================
+    const handleDeleteRoom = async (roomInfo) => {
         try {
-            const response = await axios.post(`${BASEURL}/partner/room-images`, {data}, {
+            const response = await axios.delete(`${BASEURL}/partner/delete-room/${roomInfo?._id}`, {
                 headers: {
-                    Authorization:  localStorage.getItem("token")
+                    Authorization: localStorage.getItem("token")
+                }
+            });
+            toast.success(`${response.data.message}`)
+            console.log(response.data);
+            setDeleteingRoom(null)
+            ModifyCatergoryDataFetch(sendCategory._id)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
+    }
+    //===========================================================
+    //        <<<< Room facilities data fatching here >>>>
+    //============================================================
+    const fetchFacilitiesData = async () => {
+        try {
+            const response = await axios.get(`${BASEURL}/partner/room-facilities`, {
+                headers: {
+                    Accept: 'application/json',
+                    'Content-Type': 'application/json',
+                    Authorization: localStorage.getItem('token'),
+                },
+            });
+            setFacilitiesData(response.data);
+        } catch (error) {
+            console.log(error.response.data);
+            throw new Error(error.response.data.message);
+        }
+    };
+
+    //====================================================================
+    //  <<<<  This code for room Image delete function here  >>>>
+    //====================================================================
+    const handleDeleteImage = async (imageData) => {
+        const data = {
+            room_id: roomId?._id,
+            image_id: imageData?._id
+        }
+        // console.log(localStorage.getItem("token"))
+        // console.log("hello", imageData)
+        try {
+            const response = await axios.delete(`${BASEURL}/partner/delete-room-image`, { data }, {
+                headers: {
+                    Authorization: localStorage.getItem("token")
+                }
+            });
+
+            toast.success(`Remove image`)
+            console.log(response.data);
+            // refetch room data >>>>>>>>>>>>>>
+            ModifyCatergoryDataFetch(sendCategory._id)
+            return response.data;
+        } catch (error) {
+            console.log(error);
+            toast.error(`${error?.response?.data?.message}`)
+            throw new Error(error?.response?.data?.message);
+        }
+    }
+
+    //====================================================================
+    //  <<<<  This code for room Image Update function here  >>>>
+    //====================================================================
+    const NewRoomImageUpload = async (selectedImages) => {
+        if (selectedImages) {
+            selectedImages.forEach((base64String) => {
+                formData.append('images', base64String); // Append base64 string of images
+            });
+
+        }
+        formData.append('data', JSON.stringify(roomId._id));
+        try {
+            const response = await axios.post(`${BASEURL}/partner/room-images`, formData, {
+                headers: {
+                    Authorization: localStorage.getItem("token")
                 }
             });
             toast.success(`${response.data.message}`)
@@ -277,9 +234,9 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     //======================================================
     const handleResetFacilities = async () => {
         try {
-            const response = await axios.delete(`${BASEURL}/partner/partner-room-facilities-delete/${roomInfo?.id}`, {
+            const response = await axios.delete(`${BASEURL}/partner/delete-room-facilities/${roomInfo?._id}`, {
                 headers: {
-                    Authorization:  localStorage.getItem("token")
+                    Authorization: localStorage.getItem("token")
                 }
             });
             // toast.success(`${response.data.message}`)
@@ -302,6 +259,19 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
         setRoomStatus(!roomStatus)
     }
 
+    //<<<<<  This code for title show/hide >>>>>
+    useEffect(() => {
+        setTitleHiden(roomInfo?.hide)
+    }, [])
+    const handleTitleHidden = () => {
+        if (titleHiden === true) {
+            setTitleHiden(false)
+        }
+        else {
+            setTitleHiden(true)
+        }
+
+    }
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
@@ -375,39 +345,39 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                         </select>
                                         <span className="label-text text-xs font-normal text-gray-500">(What languages do you or your staff speak?)</span>
                                     </div> <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Base Rate (per-night)</span>
-                                    </label>
-                                    <input
-                                        name="base_price"
-                                        required
-                                        type="number"
-                                        placeholder="0.00 BDT"
-                                        className="input input-sm   input-bordered w-full"
-                                        value={basePrice}
-                                        onChange={handleBasePriceChange}
-                                    />
-                                </div>
-                                <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Discount (%)</span>
-                                    </label>
-                                    <input
-                                        name="discount"
-                                        required
-                                        type="number"
-                                        placeholder="0 %"
-                                        className="input input-sm   input-bordered w-full"
-                                        value={discount}
-                                        onChange={handleDiscountChange}
-                                    />
-                                </div>
-                                <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text font-semibold">Net Price</span>
-                                    </label>
-                                    <input name="net_price" readOnly required type="text" value={netPrice ? `${netPrice}` : "0.00"} className="input bg-green-100 font-bold input-sm   input-bordered w-full" />
-                                </div>
+                                        <label className="label">
+                                            <span className="label-text">Base Rate (per-night)</span>
+                                        </label>
+                                        <input
+                                            name="base_price"
+                                            required
+                                            type="number"
+                                            placeholder="0.00 BDT"
+                                            className="input input-sm   input-bordered w-full"
+                                            value={basePrice}
+                                            onChange={handleBasePriceChange}
+                                        />
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Discount (%)</span>
+                                        </label>
+                                        <input
+                                            name="discount"
+                                            required
+                                            type="number"
+                                            placeholder="0 %"
+                                            className="input input-sm   input-bordered w-full"
+                                            value={discount}
+                                            onChange={handleDiscountChange}
+                                        />
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text font-semibold">Net Price</span>
+                                        </label>
+                                        <input name="net_price" readOnly required type="text" value={netPrice ? `${netPrice}` : "0.00"} className="input bg-green-100 font-bold input-sm   input-bordered w-full" />
+                                    </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Available Room</span>
@@ -491,9 +461,9 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                         }
                     </div>
                     <div className="p-5 w-full shadow-md rounded-md mt-5 gap-6  flex justify-end items-center">
-                        
-                    <div className="flex justify-end items-center gap-5">
-                    <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='text-3xl text-blue-400 hover:text-red-500 cursor-pointer'><MdDeleteSweep /></label>
+
+                        <div className="flex justify-end items-center gap-5">
+                            <label onClick={() => setDeleteingRoom(roomInfo)} htmlFor="confirmation-modal" className='text-3xl text-blue-400 hover:text-red-500 cursor-pointer'><MdDeleteSweep /></label>
                             <div className="flex items-center gap-2 justify-around">
                                 {
                                     roomInfo?.status == 1 ? <span className='text-xs font-semibold text-green-500'>Active</span> : <span className='text-xs font-semibold text-red-500'>Inactive</span>
@@ -518,7 +488,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                 }
 
                             </div>
-                           
+
 
                         </div>
                         <input className="px-7 p-1 text-sm room_create_btn font-bold " type="submit" disabled={isUpdate} value={isUpdate ? "Please wait" : "Update Now"}></input>

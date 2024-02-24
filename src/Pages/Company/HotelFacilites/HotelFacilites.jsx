@@ -130,23 +130,42 @@ const hotelId = localStorage.getItem("hotelId")
     //  <<<<<<<<< This code for Facilites Data select  >>>>>>>>
     // =====================================================
     const handleFacilityAdd = (item) => {
-        const { _id, hotelFacility_id } = item;
+        const { name, } = item;
         // console.log(item)
 
         // Check if the selected item already exists in selectedFacilities
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item_id === _id && facility.hotelFacility_id === hotelFacility_id
+                facility.facility_item === name
         );
 
         if (!isItemAlreadySelected) {
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_item_id: _id, hotelFacility_id },
+                { facility_item: name},
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
     };
+    console.log(selectedFacilities)
+    // const handleFacilityAdd = (item) => {
+    //     const { name, _id, hotelFacility_id } = item;
+    //     console.log(item)
+
+    //     // Check if the selected item already exists in selectedFacilities
+    //     const isItemAlreadySelected = selectedFacilities.some(
+    //         (facility) =>
+    //             facility.facility_item_id === _id && facility.hotelFacility_id === hotelFacility_id
+    //     );
+
+    //     if (!isItemAlreadySelected) {
+    //         const newSelectedFacilities = [
+    //             ...selectedFacilities,
+    //             { facility_item_id: _id, hotelFacility_id },
+    //         ];
+    //         setSelectedFacilities(newSelectedFacilities);
+    //     }
+    // };
     // =====================================================
     //    <<<<< This code for Hotel Facilites Save  >>>>>
     // =====================================================

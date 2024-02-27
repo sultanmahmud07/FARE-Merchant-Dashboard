@@ -17,15 +17,15 @@ const Navber = () => {
     const navigate = useNavigate()
 
     const handleSignOut = async () => {
-        const res = await axios.post(`${BASEURL}/partner/partner-logout`,
-            {}, // here is supposed to be `data`
-            {
-                headers: {
-                    Accept: 'application/json',
-                    'Content-Type': 'application/json',
-                    Authorization:  localStorage.getItem("token")
-                }
-            })
+        // const res = await axios.post(`${BASEURL}/partner/partner-logout`,
+        //     {}, // here is supposed to be `data`
+        //     {
+        //         headers: {
+        //             Accept: 'application/json',
+        //             'Content-Type': 'application/json',
+        //             Authorization:  localStorage.getItem("token")
+        //         }
+        //     })
         localStorage.removeItem('user_id')
         localStorage.removeItem('hotelId')
         localStorage.removeItem('admin_id')
@@ -34,7 +34,6 @@ const Navber = () => {
         localStorage.removeItem('token')
         // toast.success("Success")
         navigate('/')
-        console.log(res)
     }
 
   // <<<<<<<<< Profile info Data Recived >>>>>>>>>>

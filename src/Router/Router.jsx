@@ -53,6 +53,10 @@ import PropertyRoomFacilities from "../Pages/Company/RoomFacilites/RoomFacilitie
 import FacilitesForHotel from "../Pages/Company/HotelFacilites/HotelFacilites";
 import Confirmed from "../Pages/Booking/Confirme/Confirme";
 import CheckIn from "../Pages/Booking/CheckIn/CheckIn";
+import WhatsNearby from "../Pages/Company/WhatsNearby/WhatsNearby";
+import PropertyAccessibility from "../Pages/Company/Accessibility/Accessibility";
+import PropertyNewPolicy from "../Pages/Company/PropertyPolicy/PropertyNewPolicy";
+import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocument";
 
   
   
@@ -218,7 +222,19 @@ import CheckIn from "../Pages/Booking/CheckIn/CheckIn";
             },
             {
               path: "/company/policy",
-              element: <PropertyPolicy></PropertyPolicy>
+              element:<PropertyNewPolicy></PropertyNewPolicy>
+            },
+            {
+              path: "/company/accessibility",
+              element: <PropertyAccessibility></PropertyAccessibility>
+            },
+            {
+              path: "/company/impotent-info",
+              element: <ImportentDocument></ImportentDocument>
+            },
+            {
+              path: "/company/nearby",
+              element: <WhatsNearby></WhatsNearby>
             },
           ]
     },

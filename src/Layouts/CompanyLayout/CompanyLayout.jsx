@@ -29,6 +29,18 @@ const CompanyLayout = () => {
             title: 'Policy',
             route: "/policy",
         },
+        {
+            title: 'Accessibility',
+            route: "/accessibility",
+        },
+        {
+            title: 'Nearby',
+            route: "/nearby",
+        },
+        {
+            title: 'Impotent Info',
+            route: "/impotent-info",
+        },
     ];
     const handleMenuClick = (name) => {
         setActiveMenu(name);

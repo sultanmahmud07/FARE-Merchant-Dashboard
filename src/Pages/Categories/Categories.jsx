@@ -52,7 +52,7 @@ const Categories = () => {
     const { data: categoryData = [], refetch, isLoading } = useQuery({
         queryKey: ['categoryData'],
         queryFn: async () => {
-            const response = await axios.get(`${BASEURL}/partner/categories`,
+            const response = await axios.get(`${BASEURL}/partner/categories/${hotelId}`,
                 {
                     headers: {
                         Accept: 'application/json',

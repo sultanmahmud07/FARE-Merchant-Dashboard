@@ -3,6 +3,7 @@ import axios from 'axios';
 import { useQuery } from '@tanstack/react-query';
 import Loader from '../../Shared/Loader/Loader';
 import BASEURL from '../../../../Constants';
+import example from "../../../assets/accessibility/policy.png"
 
 const PropertyNewPolicy = () => {
     const hotelId = localStorage.getItem("hotelId");
@@ -91,7 +92,7 @@ const PropertyNewPolicy = () => {
     }
 
     // console.log(hotelPolicy.data[0])
-    const { checkIn, checkOut, visitors, children, pets, paymentMathod, } = hotelPolicy?.data[0]
+    // const { checkIn, checkOut, visitors, children, pets, paymentMathod, } = hotelPolicy?.data[0]
     return (
         <div className=' mt-1 lg:pb-20'>
             <form onSubmit={handleAddHotelPolicy} className="form bg-white w-full shadow-md rounded-md p-5">
@@ -101,37 +102,37 @@ const PropertyNewPolicy = () => {
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Check-IN</span>
                         </label>
-                        <textarea name='check_in' defaultValue={checkIn} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='check_in' defaultValue={hotelPolicy?.data[0]?.checkIn} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                     </div>
                     <div className="form-control">
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Check-out</span>
                         </label>
-                        <textarea name='check_out' defaultValue={checkOut} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='check_out' defaultValue={hotelPolicy?.data[0]?.checkOut} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                     </div>
                     <div className="form-control">
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Visitors</span>
                         </label>
-                        <textarea name='visitors' defaultValue={visitors} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='visitors' defaultValue={hotelPolicy?.data[0]?.visitors} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                     </div>
                     <div className="form-control">
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Children & Extra Bed</span>
                         </label>
-                        <textarea name='children' defaultValue={children} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='children' defaultValue={hotelPolicy?.data[0]?.children} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                     </div>
                     <div className="form-control">
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Pets</span>
                         </label>
-                        <textarea name='pets' defaultValue={pets} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='pets' defaultValue={hotelPolicy?.data[0]?.pets} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                     </div>
                     <div className="form-control">
                         <label className="label">
                             <span className="label-text text-md capitalize font-bold">Property payment types <span className='text-sm font-normal'>(Bkash, Nagad, DB, Ex.)</span></span>
                         </label>
-                        <textarea name='payment_mathod' defaultValue={paymentMathod} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
+                        <textarea name='payment_mathod' defaultValue={hotelPolicy?.data[0]?.paymentMathod} className="textarea textarea-bordered w-full textarea-xs" placeholder="Write policy"></textarea>
                         {/* <div className="grid grid-cols-5 gap-4">
                           {
                             paymentMathod.map((mathod, index) => {
@@ -153,6 +154,10 @@ const PropertyNewPolicy = () => {
                     </div>
                 </div>
             </form>
+            <div>
+                <h3 className='font-semibold text-xl mt-5'>Example UI</h3>
+                <img className='w-full' src={example} alt="" />
+            </div>
         </div>
     )
 }

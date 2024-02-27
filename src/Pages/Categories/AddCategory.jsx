@@ -24,7 +24,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
         else {
             setTitleHiden(1)
         }
-        console.log(titleHiden)
+        // console.log(titleHiden)
     }
     const handleAddToNewRoom = async (event) => {
         event.preventDefault()

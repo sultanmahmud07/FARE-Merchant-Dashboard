@@ -68,7 +68,7 @@ const hotelId = localStorage.getItem("hotelId")
             return response.data;
         }
     })
-    console.log("isHotelFacilites:", isHotelFacilites)
+    // console.log("isHotelFacilites:", isHotelFacilites)
 
     
     // =====================================================
@@ -147,7 +147,7 @@ const hotelId = localStorage.getItem("hotelId")
             setSelectedFacilities(newSelectedFacilities);
         }
     };
-    console.log(selectedFacilities)
+    // console.log(selectedFacilities)
     // const handleFacilityAdd = (item) => {
     //     const { name, _id, hotelFacility_id } = item;
     //     console.log(item)
@@ -230,13 +230,13 @@ const hotelId = localStorage.getItem("hotelId")
     }
   }
 
-    const alreadyFacilityItemIds = isHotelFacilites?.data?.map(item => item.facility_items_id);
+    const alreadyFacilityItemIds = isHotelFacilites?.data?.map(item => item.facility_item);
     const facilityItemIds = alreadyFacilityItemIds;
 
     if (isLoading) {
         return <Loader></Loader>
     }
-    // console.log("HotelFacilites:", facilityItemIds)
+    console.log("HotelFacilites:", facilityItemIds)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
           <div className="flex justify-between">
@@ -279,14 +279,14 @@ const hotelId = localStorage.getItem("hotelId")
                                 {
                                     facility.facility_items.map((item, i) => {
                                         console.log("all id:", item)
-                                        const isFacilityInRoom = facilityItemIds?.includes(item?._id);
+                                        const isFacilityInRoom = facilityItemIds?.includes(item?.name);
                                         return (
                                            <div key={i} className="form-cont flex items-center justify-between w-full">
                                                 <label onClick={() => handleFacilityAdd(item)} className="cursor-pointer justify-start gap-3 label">
                                                     <input type="checkbox" defaultChecked={isFacilityInRoom} className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>
-                                                {/* <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span> */}
+                                                <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
                                             </div>
                                         )
                                     })

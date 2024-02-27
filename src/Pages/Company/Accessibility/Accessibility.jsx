@@ -60,6 +60,10 @@ const PropertyAccessibility = () => {
         const data = {
             title
         }
+        const postData = {
+            hotel: hotelId,
+            title
+        }
         if (accessibility?.data?._id) {
             try {
                 const response = await axios.patch(`${BASEURL}/partner/update-accessibility/title/${accessibility?.data?._id}`, data, {
@@ -80,7 +84,7 @@ const PropertyAccessibility = () => {
             }
         } else {
             try {
-                const response = await axios.post(`${BASEURL}/partner/accessibility/title`, data, {
+                const response = await axios.post(`${BASEURL}/partner/accessibility/title`, postData, {
                     headers: {
                         Authorization: localStorage.getItem("token")
                     }

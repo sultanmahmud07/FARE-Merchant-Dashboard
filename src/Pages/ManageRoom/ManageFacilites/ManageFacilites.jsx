@@ -16,6 +16,7 @@ console.log(room_facility)
     //       This code for selected new facilities   
     //======================================================
     const handleFacilityAdd = (item) => {
+        console.log(item)
         setChangeFacilities(true);
         const { id, roomFacility_id } = item;
         
@@ -46,7 +47,7 @@ console.log(room_facility)
     const facilityItemIds = room_facility.map(item => item.facility_items_id);
     const alreadySelectIds = facilityItemIds;
 
-    // console.log("Now Selected Data", selectedFacilities)
+    console.log("Now Selected Data", alreadySelectIds)
     return (
         <div className="bg-white shadow-xl rounded-xl">
                        <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 flex justify-between items-center  text-lg"><span>Add Room Facilities</span> <span className="text-xl text-blue-400 cursor-pointer" onClick={() => handleResetFacilities()}><LuDatabaseBackup/></span></h5>

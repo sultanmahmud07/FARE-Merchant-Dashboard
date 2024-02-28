@@ -57,6 +57,7 @@ import WhatsNearby from "../Pages/Company/WhatsNearby/WhatsNearby";
 import PropertyAccessibility from "../Pages/Company/Accessibility/Accessibility";
 import PropertyNewPolicy from "../Pages/Company/PropertyPolicy/PropertyNewPolicy";
 import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocument";
+import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
 
   
   
@@ -235,6 +236,10 @@ import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocum
             {
               path: "/company/nearby",
               element: <WhatsNearby></WhatsNearby>
+            },
+            {
+              path: "/company/faq",
+              element: <HotelFAQ></HotelFAQ>
             },
           ]
     },

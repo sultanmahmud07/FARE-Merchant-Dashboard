@@ -41,6 +41,10 @@ const CompanyLayout = () => {
             title: 'Impotent Info',
             route: "/impotent-info",
         },
+        {
+            title: 'FAQ',
+            route: "/faq",
+        },
     ];
     const handleMenuClick = (name) => {
         setActiveMenu(name);

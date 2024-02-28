@@ -48,6 +48,8 @@ const CreateNewRoom = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory 
     const handleAddToNewRoom = async (event) => {
         event.preventDefault()
         const form = event.target;
+        const view = form.view.value;
+        const bed = form.bed.value;
         const title = form.title.value;
         const orderBy = form.title_serial.value;
         const avaibleRooms = form.avaible_rooms.value;
@@ -61,6 +63,8 @@ const CreateNewRoom = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory 
         const children = form.children.value;
 
         const roomData = {
+            bed_type: bed,
+            room_view_title: view,
             title,
             hide: titleHiden,
             // showTitle: titleHiden,
@@ -176,6 +180,18 @@ const CreateNewRoom = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory 
                         <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Room view</span>
+                                    </label>
+                                    <input name="view" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Bed type</span>
+                                    </label>
+                                    <input name="bed" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>

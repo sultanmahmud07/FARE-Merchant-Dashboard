@@ -8,7 +8,7 @@ import BASEURL from "../../../Constants";
 import { toast } from "react-hot-toast";
 import Loader from "../Shared/Loader/Loader";
 
-const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) => {
+const AddCategory = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory }) => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
     const [titleHiden, setTitleHiden] = useState(1);
     const [selectedImages, setSelectedImages] = useState([]);
@@ -29,6 +29,8 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
     const handleAddToNewRoom = async (event) => {
         event.preventDefault()
         const form = event.target;
+        const view = form.view.value;
+        const bed = form.bed.value;
         const title = form.title.value;
         const orderBy = form.title_serial.value;
         const avaibleRooms = form.avaible_rooms.value;
@@ -42,6 +44,8 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
         const children = form.children.value;
 
         const roomData = {
+            bed_type: bed,
+            room_view_title:view,
             title,
             hide: titleHiden,
             // showTitle: titleHiden,
@@ -79,15 +83,15 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             console.error("Error sending images:", error);
         }
     }
-   
+
     //<<<<<<<, New room create function here >>>>>>>>>>>>
     const handleCreateNowRoom = async (roomData, base64DataArray) => {
         setIsLoading(true)
         // console.log(sendCategory.id)
         const arrayOfObjects = base64DataArray.map((base64String, index) => {
             return { order: index + 1, imageUrl: base64String };
-          });
-          
+        });
+
         try {
             // Use the base64DataArray directly in your roomData
             const roomDataWithImages = {
@@ -100,7 +104,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             const response = await axios.post(`${BASEUR}/partner/create-room`, formData,
                 {
                     headers: {
-                        Authorization:  localStorage.getItem("token")
+                        Authorization: localStorage.getItem("token")
                     }
                 }
             )
@@ -131,7 +135,7 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
             setIsLoading(false)
             throw new Error(error.response.data);
         }
-        
+
     }
 
     // console.log(selectedFacilities)
@@ -171,6 +175,18 @@ const AddCategory = ({ModifyCatergoryDataFetch, facilitiesData, sendCategory }) 
                         <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                         <div className="input_container p-5">
                             <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Room view</span>
+                                    </label>
+                                    <input name="view" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Bed type</span>
+                                    </label>
+                                    <input name="bed" required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
                                 <div className="form-control w-full">
                                     <label className="label">
                                         <span className="label-text">Room size (Optional)</span>

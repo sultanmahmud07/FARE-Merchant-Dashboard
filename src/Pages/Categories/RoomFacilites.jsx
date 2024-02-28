@@ -22,7 +22,7 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
         }
     };
 
-    // console.log("Selected Facility:", selectedFacilities);
+    console.log("Selected Facility:", selectedFacilities);
     return ( 
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>

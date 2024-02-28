@@ -278,7 +278,7 @@ const hotelId = localStorage.getItem("hotelId")
                             <div className="facility-item-card">
                                 {
                                     facility.facility_items.map((item, i) => {
-                                        console.log("all id:", item)
+                                        // console.log("all id:", item)
                                         const isFacilityInRoom = facilityItemIds?.includes(item?.name);
                                         return (
                                            <div key={i} className="form-cont flex items-center justify-between w-full">

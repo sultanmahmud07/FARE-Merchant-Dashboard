@@ -15,7 +15,7 @@ import 'react-photo-view/dist/react-photo-view.css';
 import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
 
 const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCatergoryDataFetch }) => {
-    const { title, adult, available, roomFacilities, child, food_package, language, parking, basePrice: oldPrice, discValue, roomPrice, room_category_id, size, smoking, status, images, room_size } = roomInfo;
+    const { title, adult, available, roomFacilities, child, food_package, language, parking, basePrice: oldPrice, discValue, roomPrice, room_category_id, room_view_title, bed_type, size, smoking, status, images, room_size } = roomInfo;
     const [selectedImages, setSelectedImages] = useState([]);
     const [isUpdate, setIsUpdate] = useState(false);
     const [deleteingRoom, setDeleteingRoom] = useState(null);
@@ -77,6 +77,8 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
         setIsUpdate(true)
         event.preventDefault()
         const form = event.target;
+        const view = form.view.value;
+        const bed = form.bed.value;
         const title = form.title.value;
         const avaibleRooms = form.avaible_rooms.value;
         const size = form.size.value;
@@ -89,6 +91,8 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
         const children = form.children.value;
 
         let roomData = {
+            bed_type: bed,
+            room_view_title: view,
             title,
             hide: titleHiden,
             // showTitle: titleHiden,
@@ -305,6 +309,18 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                             <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                             <div className="input_container p-5">
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Room view</span>
+                                    </label>
+                                    <input name="view"  defaultValue={room_view_title} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
+                                <div className="form-control w-full">
+                                    <label className="label">
+                                        <span className="label-text">Bed type</span>
+                                    </label>
+                                    <input name="bed" defaultValue={bed_type} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Room size (Optional)</span>

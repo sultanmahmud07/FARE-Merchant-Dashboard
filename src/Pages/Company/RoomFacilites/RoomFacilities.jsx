@@ -269,7 +269,7 @@ const hotelId = localStorage.getItem("hotelId")
             {/* <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span> */}
             <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</label>
           </div>
-            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select Room Amenities</h5>
+            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 uppercase  text-lg">Select Room Amenities</h5>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
                 {hotelFacilites?.data?.map((facility, i) => {
                     return (
@@ -286,7 +286,7 @@ const hotelId = localStorage.getItem("hotelId")
                                                     <input type="checkbox" defaultChecked={isFacilityInRoom} className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>
-                                                <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill/>}</span>
+                                                <span className='text-[8px] pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill />}</span>
                                             </div>
                                         )
                                     })

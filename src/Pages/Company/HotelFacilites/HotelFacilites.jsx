@@ -17,6 +17,7 @@ import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal'
 
 const FacilitesForHotel = () => {
     const [selectedFacilities, setSelectedFacilities] = useState([]);
+    const [selectedPopulerFacilities, setSelectedPopulerFacilities] = useState([]);
     const [openNewBox, setOpenNewBox] = useState(false);
     const [resetingFacilities, setResetingFacilities] = useState(null);
 
@@ -220,61 +221,119 @@ const FacilitesForHotel = () => {
             name: "Pool",
         },
         {
-            id: 1,
+            id: 2,
             name: "Breakfast",
         },
         {
-            id: 1,
+            id: 3,
             name: "Free WiFi",
         },
         {
-            id: 1,
+            id: 4,
             name: "Parking",
         },
         {
-            id: 1,
+            id: 5,
             name: "Restaurant",
         },
         {
-            id: 1,
+            id: 6,
             name: "SPA",
 
         },
         {
-            id: 1,
+            id: 7,
             name: "Bar",
 
         },
         {
-            id: 1,
+            id: 8,
             name: "Laundry",
 
         },
         {
-            id: 1,
+            id: 9,
             name: "Housekeeping",
 
         },
         {
-            id: 1,
+            id: 10,
             name: "Air conditioning",
 
         },
         {
-            id: 1,
+            id: 11,
             name: "Business center",
 
         },
         {
-            id: 1,
+            id: 12,
             name: "24/7 front desk",
 
         },
     ]
+    const handlePopulerFacilityAdd = (item) => {
+        const { id, name } = item;
+        // console.log(item)
+
+        // Check if the selected item already exists in selectedFacilities
+        const isItemAlreadySelected = selectedPopulerFacilities.some(
+            (facility) =>
+                facility.name === name
+        );
+
+        if (!isItemAlreadySelected) {
+            const newSelectedFacilities = [
+                ...selectedPopulerFacilities,
+                { id: id, name: name },
+            ];
+            setSelectedPopulerFacilities(newSelectedFacilities);
+        }
+    };
+       // =====================================================
+    //    <<<<< This code for Hotel Facilites Save  >>>>>
+    // =====================================================
+    const handlePopulerFacilitesSave = async () => {
+        try {
+            const response = await axios.post(`${BASEURL}/partner/add-hfacility/${hotelId}`, selectedPopulerFacilities,
+                {
+                    headers: {
+                        Authorization: localStorage.getItem("token")
+                    }
+                }
+            )
+            isRefetch()
+            refetch()
+            Swal.fire(
+                'Good job!',
+                `${response.data.message}`,
+                'success'
+            )
+            setSelectedFacilities([])
+            setOpenNewBox(false)
+            console.log(response.data)
+            return response.data;
+        }
+        catch (error) {
+            toast.error(`${error.response.data.message}`, {
+                position: "top-center",
+                autoClose: 5000,
+                hideProgressBar: false,
+                closeOnClick: true,
+                pauseOnHover: true,
+                draggable: true,
+                progress: undefined,
+                theme: "light",
+            });
+            console.log(error.response.data)
+            throw new Error(error.response.data);
+        }
+    }
     if (isLoading) {
         return <Loader></Loader>
     }
-    // console.log("HotelFacilites:", facilityItemIds)
+
+    // console.log("HotelFacilites:", selectedPopulerFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
             <div className="flex justify-between">
@@ -307,7 +366,27 @@ const FacilitesForHotel = () => {
                 {/* <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span> */}
                 <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset /> Reset</label>
             </div>
-            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Select Property Amenities</h5>
+            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 uppercase text-lg">Select Property Amenities</h5>
+            <div className="aminities mb-2 p-5">
+                <h4 className="text-[#1A1B1A] font-semibold py-2">Popular Amenities</h4>
+                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 p-2 bg-[#D5F1F1]">
+                    {
+                        populerAminities.map((item, i) => {
+                            return (
+                                <div key={i} className="flex  text-sm flex-col items-center justify-start gap-2 bg-white p-3 ">
+                                    <label onClick={() => handlePopulerFacilityAdd(item)} className="cursor-pointer label gap-4">
+                                        <span className="text-sm text-black">{item.name}</span>
+                                        <input type="checkbox" checked className="checkbox checkbox-success checkbox-xs" />
+                                    </label>
+                                </div>
+                            )
+                        })
+                    }
+                </div>
+                <div className="button-tag flex items-center justify-center mt-5">
+                    <button disabled onClick={handlePopulerFacilitesSave} className='btn bg-blue-500 hover:bg-blue-700 text-white btn-sm border-none'>Save Now</button>
+                </div>
+            </div>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
                 {hotelFacilites?.data?.map((facility, i) => {
                     return (
@@ -324,7 +403,7 @@ const FacilitesForHotel = () => {
                                                     <input type="checkbox" defaultChecked={isFacilityInRoom} className="toggle toggle-xs toggle-primary" />
                                                     <span className="label-text">{item.name}</span>
                                                 </label>
-                                                <span className='text-xs pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill />}</span>
+                                                <span className='text-[8px] pr-2 text-green-500'>{isFacilityInRoom && <BsCheckCircleFill />}</span>
                                             </div>
                                         )
                                     })
@@ -335,28 +414,6 @@ const FacilitesForHotel = () => {
                 })}
                 <div className="button-tag flex items-center justify-center">
                     <button onClick={handleFacilitesSave} className='btn bg-blue-500 hover:bg-blue-700 text-white btn-sm border-none'>Save Now</button>
-                </div>
-            </div>
-            <div className="aminities my-2">
-                <h4 className="text-[#1A1B1A] font-semibold py-2 md:py-6">Popular Amenities</h4>
-                <div className="grid grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-2 p-2 bg-[#D5F1F1]">
-                    {
-                        populerAminities.map((item, i) => {
-                            return (
-                                <div key={i} className="flex  text-sm flex-col items-center justify-start gap-2 bg-white p-3 ">
-                                    {/* <Image
-                                        src={item.icon}
-                                        alt="logo"
-                                        width={100}
-                                        placeholder="blur"
-                                        className="w-6"
-                                        sizes="100vw"
-                                    /> */}
-                                    <p className="text-xs text-black">{item.name}</p>
-                                </div>
-                            )
-                        })
-                    }
                 </div>
             </div>
             {

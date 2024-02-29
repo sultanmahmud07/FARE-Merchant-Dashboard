@@ -178,8 +178,8 @@ const Categories = () => {
 
 
     if (isLoading) {
-        // return <Loader></Loader>
-        return <p>Category Loading....</p>
+        return <Loader></Loader>
+        // return <p>Category Loading....</p>
     }
 // console.log("data:", categoryData)
     return (

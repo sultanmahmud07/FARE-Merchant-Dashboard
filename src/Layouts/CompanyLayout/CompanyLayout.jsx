@@ -18,13 +18,13 @@ const CompanyLayout = () => {
             route: "/banner",
         },
         {
-            title: 'Hotel Facilies',
+            title: 'Hotel Facility',
             route: "/hotel-facility",
         },
-        // {
-        //     title: 'Room Facilies',
-        //     route: "/room-facility",
-        // },
+        {
+            title: 'Room Facility',
+            route: "/room-facility",
+        },
         {
             title: 'Policy',
             route: "/policy",

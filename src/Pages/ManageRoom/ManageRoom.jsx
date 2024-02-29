@@ -8,7 +8,6 @@ import axios from 'axios';
 import { IoIosCloseCircleOutline } from 'react-icons/io';
 import ConfirmationModal from '../Shared/ConfirmationModal/ConfirmationModal';
 import BASEURL from '../../../Constants';
-import NewFacilitiesSelected from './NowFacilitiesSelected/NewFacilitiesSelected';
 import { useEffect } from 'react';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
@@ -19,12 +18,9 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     const [selectedImages, setSelectedImages] = useState([]);
     const [isUpdate, setIsUpdate] = useState(false);
     const [deleteingRoom, setDeleteingRoom] = useState(null);
-    const [changeFacilities, setChangeFacilities] = useState(false);
     const [facilitiesData, setFacilitiesData] = useState(null);
     const [titleHiden, setTitleHiden] = useState(true);
-    const [oldFacilities, setOldFacilities] = useState([...roomFacilities]);
     const [selectedFacilities, setSelectedFacilities] = useState([]);
-    const [updateFacilities, setUpdateFacilities] = useState([]);
     const [roomStatus, setRoomStatus] = useState(roomInfo?.status);  //For Room status active.....
     const hotelId = localStorage.getItem("hotelId")
     const [loader, setLoader] = useState(false);  //For Room status active.....
@@ -56,20 +52,6 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     useEffect(() => {
         fetchFacilitiesData()
     }, [])
-    // useEffect(() => {
-    //     fetchRoomImagesData(roomId._id)
-    // }, [roomId])
-    // When newFacilities array changes, update updateFacilities conditionally
-    // useEffect(() => {
-    //     if (selectedFacilities.length > 0) {
-    //         setUpdateFacilities(selectedFacilities);
-    //     } else {
-    //         setUpdateFacilities(oldFacilities);
-    //     }
-    // }, [selectedFacilities, oldFacilities]);
-    // console.log("UpdateFacilities:", updateFacilities)
-
-// console.log(selectedFacilities)
     //==============================================================
     //   <<<<<<<<  This code for Update room function >>>>>>>>>>>
     //==============================================================
@@ -110,7 +92,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
             basePrice: basePrice,
             roomPrice: netPrice,
             available: avaibleRooms,
-            roomFacilities: selectedFacilities
+            // roomFacilities: selectedFacilities
         }
         //====== call image update funtion ==========
         if (selectedImages.length > 0) {
@@ -309,18 +291,18 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                             <h5 className="add_h_d_heater font-bold py-3 p-5 bg-[#EDF2F9] text-xl">Room Details</h5>
                             <div className="input_container p-5">
                                 <div className="grid grid-cols-1 lg:grid-cols-2 gap-3 ">
-                                <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Room view</span>
-                                    </label>
-                                    <input name="view"  defaultValue={room_view_title} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div>
-                                <div className="form-control w-full">
-                                    <label className="label">
-                                        <span className="label-text">Bed type</span>
-                                    </label>
-                                    <input name="bed" defaultValue={bed_type} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
-                                </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Room view</span>
+                                        </label>
+                                        <input name="view" defaultValue={room_view_title} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    </div>
+                                    <div className="form-control w-full">
+                                        <label className="label">
+                                            <span className="label-text">Bed type</span>
+                                        </label>
+                                        <input name="bed" defaultValue={bed_type} required type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
+                                    </div>
                                     <div className="form-control w-full">
                                         <label className="label">
                                             <span className="label-text">Room size (Optional)</span>
@@ -447,27 +429,11 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                     setSelectedImages={setSelectedImages}
                                 ></ImageChangeBox>
                             </div>
-                            {/* <div className="absolute bottom-2  w-full flex justify-center items-center left-0">
-                                <input className="w-11/12  create_room_btn font-bold " type="submit" disabled={isUpdate} value={isUpdate ? "Please wait" : "Update Now"}></input>
-                            </div> */}
                         </div>
                         {/*==================== This code for select room Facilites ==================*/}
                         {
-                            // changeFacilities ?
-                            //     <NewFacilitiesSelected
-                            //         setChangeFacilities={setChangeFacilities}
-                            //         selectedFacilities={selectedFacilities}
-                            //         setSelectedFacilities={setSelectedFacilities}
-                            //         facilitiesData={facilitiesData}
-                            //     ></NewFacilitiesSelected>
-                            //     :
-                            //     <ManageFacilites
-                            //         setChangeFacilities={setChangeFacilities}
-                            //         room_facility={room_facility}
-                            //         facilitiesData={facilitiesData}
-                            //     ></ManageFacilites>
                             <ManageFacilites
-                                setChangeFacilities={setChangeFacilities}
+                                room={roomId}
                                 room_facility={roomFacilities}
                                 facilitiesData={facilitiesData}
                                 selectedFacilities={selectedFacilities}

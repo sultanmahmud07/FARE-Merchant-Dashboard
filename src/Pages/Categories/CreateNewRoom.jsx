@@ -302,11 +302,6 @@ const CreateNewRoom = ({ ModifyCatergoryDataFetch, facilitiesData, sendCategory 
                         setSelectedFacilities={setSelectedFacilities}
                         facilitiesData={facilitiesData}
                     ></RoomFacilites>
-                    {/* <FasilitesTestingComponent
-                    selectedFacilities={selectedFacilities}
-                    setSelectedFacilities={setSelectedFacilities}
-
-                    ></FasilitesTestingComponent> */}
                 </div>
             </form>
         </div>

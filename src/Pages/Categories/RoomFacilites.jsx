@@ -4,25 +4,25 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
     // const [selectedFacilities, setSelectedFacilities] = useState([]);
 
     const handleFacilityAdd = (item) => {
-        const { _id, roomFacility_id } = item;
+        const { name, facility_title } = item;
         // console.log(item)
 
         // Check if the selected item already exists in selectedFacilities
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item_id === _id && facility.roomFacility_id === roomFacility_id
+                facility.facility_item == name && facility.facility_title == facility_title
         );
 
         if (!isItemAlreadySelected) {
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_items_id: _id, facilities_id:roomFacility_id },
+                { facility_item: name, facility_title:facility_title },
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
     };
 
-    console.log("Selected Facility:", selectedFacilities);
+    // console.log("Selected Facility:", selectedFacilities);
     return ( 
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5  text-lg">Add Room Facilities</h5>
@@ -34,7 +34,7 @@ const RoomFacilites = ({ facilitiesData, selectedFacilities, setSelectedFaciliti
                         facilitiesData?.map((facilite, i) => {
                             return (
                                 <div key={i} className="shadow-lg p-2  rounded-md pb-2">
-                                    <p className="font-bold text-sm mt-2">{facilite.title}</p>
+                                    <p className="font-bold text-sm mt-2">{facilite.facility_title}</p>
                                     <div className="facility-item-card">
                                         {
                                             facilite.facility_items.map((item, i) => {

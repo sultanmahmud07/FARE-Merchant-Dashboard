@@ -12,6 +12,7 @@ import { useEffect } from 'react';
 import { PhotoProvider, PhotoView } from 'react-photo-view';
 import 'react-photo-view/dist/react-photo-view.css';
 import { Bars, Dna, FallingLines, Puff, Radio } from 'react-loader-spinner'
+import RoomPolicyAdd from './RoomPolicyAdd/RoomPolicyAdd';
 
 const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCatergoryDataFetch }) => {
     const { title, adult, available, roomFacilities, child, food_package, language, parking, basePrice: oldPrice, discValue, roomPrice, room_category_id, room_view_title, bed_type, size, smoking, status, images, room_size } = roomInfo;
@@ -27,7 +28,9 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     const [basePrice, setBasePrice] = useState(oldPrice ? oldPrice : "");
     const [discount, setDiscount] = useState(discValue ? discValue : "");
     const [netPrice, setNetPrice] = useState(roomPrice ? roomPrice : 0);
+    const [roomPolicy, setRoomPolicy] = useState(roomInfo?.policy);
     const formData = new FormData();
+// console.log(roomInfo)
     const handleBasePriceChange = (e) => {
         const price = parseFloat(e.target.value);
         setBasePrice(price);
@@ -92,6 +95,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
             basePrice: basePrice,
             roomPrice: netPrice,
             available: avaibleRooms,
+            policy: roomPolicy
             // roomFacilities: selectedFacilities
         }
         //====== call image update funtion ==========
@@ -261,7 +265,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
-    console.log("hello:", selectedFacilities)
+    // console.log("hello:", selectedFacilities)
     return (
         <div>
             <div className="">
@@ -428,6 +432,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                     selectedImages={selectedImages}
                                     setSelectedImages={setSelectedImages}
                                 ></ImageChangeBox>
+                                <RoomPolicyAdd roomPolicy={roomPolicy} setRoomPolicy={setRoomPolicy}></RoomPolicyAdd>
                             </div>
                         </div>
                         {/*==================== This code for select room Facilites ==================*/}

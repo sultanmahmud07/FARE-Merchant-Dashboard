@@ -64,6 +64,18 @@ const PopulerAmminity = () => {
             name: "24/7 front desk",
 
         },
+        {
+          id: 13,
+          name: "Room service",
+        },
+        {
+          id: 14,
+          name: "Business services",
+        },
+        {
+          id: 15,
+          name: "Free airport shuttle",
+        },
     ]
      //===========================================================
     //       <<<< Single Hotel facilities data fatching here >>>>
@@ -149,7 +161,7 @@ const PopulerAmminity = () => {
                         return (
                             <div key={i} className="flex  text-sm flex-col items-center justify-start gap-2 bg-white p-3 ">
                                 <label onClick={() => handlePopularFacilityAdd(item)} className="cursor-pointer label gap-4">
-                                    <span className="text-sm text-black">{item.name}</span>
+                                    <span className="text-sm text-center text-black">{item.name}</span>
                                     <input type="checkbox" defaultChecked={isFacilityInRoom}  className="checkbox checkbox-success checkbox-xs" />
                                 </label>
                             </div>

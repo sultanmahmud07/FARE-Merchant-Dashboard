@@ -240,36 +240,7 @@ const PropertyRoomFacilities = () => {
     console.log("HotelFacilites:", facilityItemIds)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
-            <div className="flex justify-between">
-                {
-                    !openNewBox ?
-                        <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-1 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-3"><IoIosAddCircleOutline /></label>
-                        :
-                        <form onSubmit={handleCreateFacility} className='form flex flex-col gap-4 m-4 w-96 rounded-md shadow-md p-4'>
-                            <div className="fild-container flex items-center">
-                                <div className=" font-semibold  w-40 text-gray-600">Facility Name:</div>
-                                <div className="input-fild w-full">
-                                    <input name='facilityName' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
-                                </div>
-                            </div>
-                            <div className="fild-container flex items-center">
-                                <div className=" font-semibold  w-40 text-gray-600">Facility Item:</div>
-                                <div className="input-fild w-full">
-                                    <input name='facilityItem' type="text" placeholder="Type here" className="input-fild input-sm w-full" />
-                                </div>
-                            </div>
-                            <div className="fild-container flex items-center">
-                                <div className=" font-semibold  w-40 text-gray-600"></div>
-                                <div className=" flex items-center justify-end gap-5 w-full mb-5">
-                                    <button onClick={handlerAddFacilityClose} className='btn btn-xs btn-warning btn-outline'>Close</button>
-                                    <input type='submit' value="Request" className="btn btn-xs btn-primary  transition text-white font-bold " />
-                                </div>
-                            </div>
-                        </form>
-                }
-                {/* <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span> */}
-                <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset /> Reset</label>
-            </div>
+            {/* <d  */}
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 uppercase  text-lg">Select Room Amenities</h5>
             <ExtraServices></ExtraServices>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">

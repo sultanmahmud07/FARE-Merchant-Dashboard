@@ -27,8 +27,9 @@ body {
    
  }
 .calender_modul_box{
-  max-width: 42rem !important;
-  /* max-height: none !impo rtant; */
+  height: 100% !important;
+  max-width: 52rem !important;
+  max-height: 100% !important;
 }
 .navber_main_bg{
   /* background-color: #EEF3F9; */

@@ -8,10 +8,13 @@ const AuthProvider = ({ children }) => {
   const [user, setUser] = useState(null)
   const [loading, setLoading] = useState(true);
   const [selectedDates, setSelectedDates] = useState([]);
+    
+  const [selectedRoom, setSelectedRoom] = useState(null)
   const [inputDay, setinputDay] = useState('');
   const [basePrice, setBasePrice] = useState('');
   const [discount, setDiscount] = useState('');
   const [netPrice, setNetPrice] = useState(0);
+
 
 
 
@@ -37,7 +40,7 @@ const AuthProvider = ({ children }) => {
 
   // Auth provider all information share>>>>>>
   const authInfo = {
-    netPrice, setNetPrice, basePrice, setBasePrice, discount, setDiscount,
+    netPrice, setNetPrice, basePrice, setBasePrice, discount, setDiscount, selectedRoom, setSelectedRoom,
     inputDay,
     setinputDay,
     selectedDates,

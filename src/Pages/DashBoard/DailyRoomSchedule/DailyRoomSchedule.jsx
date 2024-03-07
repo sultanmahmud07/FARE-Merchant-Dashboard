@@ -14,6 +14,7 @@ import { AuthContext } from '../../../context/AuthProvider';
 const DailyRoomSchedule = () => {
     const [roomData, setRoomData] = useState(null);
     const [availableRoom, setAvailableRoom] = useState(null);
+    const { selectedRoom, setSelectedRoom } = useContext(AuthContext)
     const { selectedDates, setSelectedDates } = useContext(AuthContext)
     const { inputDay, setinputDay } = useContext(AuthContext)
     const { basePrice, setBasePrice } = useContext(AuthContext)
@@ -23,7 +24,14 @@ const DailyRoomSchedule = () => {
     //  <<<<<  This is Modull Close function >>>>>>>>>>>>>>>>>>
     const cencelModal = () => {
         setRoomData(null)
+        setSelectedDates([])
+        setinputDay("")
+        setDiscount("")
+        setBasePrice("")
+        setNetPrice(0)
+        setSelectedRoom(null)
     };
+    console.log(selectedRoom)
     // <<<<<<<<< Category Data Recived >>>>>>>>>>
     const { data: categoryRoomData = [], refetch, isLoading } = useQuery({
         queryKey: ['category-room-data'],
@@ -40,8 +48,8 @@ const DailyRoomSchedule = () => {
             return response.data;
         }
     })
- 
-// console.log(singleRoomData)
+
+    // console.log(singleRoomData)
     const fetchRoomData = async () => {
         try {
             const response = await axios.get(`${BASEURL}/partner/availability/${roomData?.id}`,
@@ -62,7 +70,7 @@ const DailyRoomSchedule = () => {
     }
     useEffect(() => {
         fetchRoomData()
-    },[roomData])
+    }, [roomData])
     // console.log(roomData)
     const handleEditAvailableRoom = async () => {
         // const dates = ['Tue Mar 12 2024', 'Wed Mar 13 2024', 'Thu Mar 14 2024'];
@@ -96,6 +104,7 @@ const DailyRoomSchedule = () => {
             setDiscount("")
             setBasePrice("")
             setNetPrice(0)
+            setSelectedRoom(null)
             fetchRoomData()
             console.log(response.data)
             return response.data;

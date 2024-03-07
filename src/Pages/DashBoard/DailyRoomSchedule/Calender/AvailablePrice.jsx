@@ -1,7 +1,7 @@
 import React, { useContext, useState, useEffect } from 'react';
 import { AuthContext } from '../../../../context/AuthProvider';
 
-const AvailablePrice = ({ room, daysInMonth }) => {
+const AvailablePrice = ({ selectedRoom, daysInMonth }) => {
     const { inputDay, setinputDay } = useContext(AuthContext);
     const { basePrice, setBasePrice } = useContext(AuthContext);
     const { discount, setDiscount } = useContext(AuthContext);
@@ -61,7 +61,7 @@ const AvailablePrice = ({ room, daysInMonth }) => {
                     min="1"
                     max={daysInMonth}
                     placeholder='enter room'
-                    defaultValue={room}
+                    defaultValue={selectedRoom?.available}
                     onChange={handleinputDayChange}
                 />
             </div>

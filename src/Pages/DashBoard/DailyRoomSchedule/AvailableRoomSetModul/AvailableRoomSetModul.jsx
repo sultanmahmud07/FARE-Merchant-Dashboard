@@ -5,7 +5,7 @@ import { MdRoomPreferences } from 'react-icons/md';
 import { AiOutlineClose } from 'react-icons/ai';
 import Calendar from '../Calender/Calender';
 
-const AvailableRoomSetModul = ({ title, message, closeModal, successAction, successButton, modalData }) => {
+const AvailableRoomSetModul = ({availableRoom, closeModal, successAction, successButton, modalData }) => {
     return (
         <div className=''>
             <input type="checkbox" id="confirmation-modal" className="modal-toggle" />
@@ -14,7 +14,7 @@ const AvailableRoomSetModul = ({ title, message, closeModal, successAction, succ
                     <div className="flex justify-center items-center font-bold text-6xl"><MdRoomPreferences/></div>
                     {/* calander calculate hare  */}
                     <div className="containt">
-                        <Calendar></Calendar>
+                        <Calendar  availableRoom={availableRoom}></Calendar>
                     </div>
                     <div className='flex justify-end items-center py-4 gap-4 w-full'>
                         <button onClick={closeModal} className="btn btn-xs btn-outline btn-success flex items-center gap-1"><AiOutlineClose/>Cancel</button>

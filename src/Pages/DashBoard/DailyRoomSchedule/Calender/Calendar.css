@@ -44,7 +44,7 @@
   }
   
   .hovered {
-    background-color: #f2f2f256;
+    /* background-color: #f2f2f256; */
     color: black;
     cursor: pointer;
   }

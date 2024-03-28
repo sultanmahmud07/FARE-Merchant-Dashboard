@@ -5,7 +5,7 @@ import { AiOutlineArrowLeft } from 'react-icons/ai';
 import { AuthContext } from '../../../../context/AuthProvider';
 import AvailablePrice from './AvailablePrice';
 
-function Calendar({ availableRoom }) {
+function Calendar({ availableRoom, room }) {
     // const [availableRoom, setAvailableRoom] = useState([
     //     {
     //         available: 2,

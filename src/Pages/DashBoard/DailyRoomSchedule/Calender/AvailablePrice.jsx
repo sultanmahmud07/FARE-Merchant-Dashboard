@@ -61,7 +61,7 @@ const AvailablePrice = ({ selectedRoom, daysInMonth }) => {
                     min="1"
                     max={daysInMonth}
                     placeholder='enter room'
-                    defaultValue={selectedRoom?.available}
+                    // defaultValue={selectedRoom?.available}
                     onChange={handleinputDayChange}
                 />
             </div>

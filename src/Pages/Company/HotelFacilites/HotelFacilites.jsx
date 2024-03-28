@@ -223,7 +223,7 @@ const FacilitesForHotel = () => {
     // console.log("HotelFacilites:", selectedPopulerFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl mt-1">
-            <div className="flex justify-between">
+            {/* <div className="flex justify-between">
                 {
                     !openNewBox ?
                         <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-1 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-3"><IoIosAddCircleOutline /></label>
@@ -250,10 +250,13 @@ const FacilitesForHotel = () => {
                             </div>
                         </form>
                 }
-                {/* <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span> */}
-                <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset /> Reset</label>
-            </div>
-            <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 uppercase text-lg">Select Property Amenities</h5>
+                <span className='text-warning cursor-pointer m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset/> Reset</span>
+            </div> */}
+            <h5 className="add_h_d_heater flex justify-between items-center font-bold bg-[#EDF2F9] py-3 p-5 uppercase text-lg">
+               <span> Select Property Amenities</span>
+                <label onClick={() => setResetingFacilities(hotelFacilites)} htmlFor="confirmation-modal" className='text-warning cursor-pointer text-sm m-3 mr-5 hover:text-red-600 flex items-center gap-1'><GrPowerReset /> Reset</label>
+
+                </h5>
            <PopulerAmminity></PopulerAmminity>
             <div className="facilities-container justify-center grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 mb-6 gap-8 p-5">
                 {hotelFacilites?.data?.map((facility, i) => {

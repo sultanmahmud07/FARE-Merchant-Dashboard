@@ -31,7 +31,7 @@ const DailyRoomSchedule = () => {
         setNetPrice(0)
         setSelectedRoom(null)
     };
-    console.log(selectedRoom)
+    // console.log(selectedRoom)
     // <<<<<<<<< Category Data Recived >>>>>>>>>>
     const { data: categoryRoomData = [], refetch, isLoading } = useQuery({
         queryKey: ['category-room-data'],

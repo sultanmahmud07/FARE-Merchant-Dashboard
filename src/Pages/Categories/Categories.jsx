@@ -13,6 +13,7 @@ import Loader from "../Shared/Loader/Loader";
 import ConfirmationModal from "../Shared/ConfirmationModal/ConfirmationModal";
 import SaveConfirmationModal from "../Shared/SaveConfirmationModal/SaveConfirmationModal";
 import CategoryDeleteConfirmation from "../ManageRoom/CategoryDeleteConfirmation/CategoryDeleteConfirmation";
+import { Link } from "react-router-dom";
 
 const Categories = () => {
     const [deleteingCategory, setDeleteingCategory] = useState(null);
@@ -185,7 +186,10 @@ const Categories = () => {
     return (
         <div className=" text-gray-600">
             <div className="rounded-xl shadow-md bg-white">
-                <h1 className=" text-gray-500 border-b p-4 font-bold text-2xl flex items-center justify-between"><span>Manage Rooms!</span> <span className="text-blue-400"><GiHouseKeys /></span></h1>
+               <div className="flex items-center justify-between border-b">
+               <h1 className=" text-gray-500  p-4 font-bold text-2xl flex items-center uppercase gap-5"><span>Manage Rooms!</span><Link className="text-xs mt-2 font-bold text-blue-500 rounded-full border-blue-600 px-4 uppercase border-2" to="/company/room-policy">Room Policy</Link> </h1>
+               <span className="text-blue-400 p-4 font-bold text-2xl"><GiHouseKeys /></span>
+               </div>
                 <div className="flex gap-3 items-center   border_radian ">
                     {
                         categoryData?.data &&

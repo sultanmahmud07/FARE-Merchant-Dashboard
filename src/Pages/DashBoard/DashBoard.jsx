@@ -13,13 +13,13 @@ const DashBoard = () => {
     const weeklySelData = [
         {
             name: 'Page A',
-            uv: 2000,
+            uv: 20,
             pv: 2400,
             amt: 2400,
         },
         {
             name: 'Page B',
-            uv: 3000,
+            uv: 300,
             pv: 1398,
             amt: 2210,
         },
@@ -57,7 +57,7 @@ const DashBoard = () => {
     const weeklyProfitData = [
         {
             name: 'Page A',
-            uv: 4000,
+            uv: 400,
             pv: 2400,
             amt: 2400,
         },

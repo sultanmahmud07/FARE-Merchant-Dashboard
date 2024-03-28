@@ -58,6 +58,7 @@ import PropertyAccessibility from "../Pages/Company/Accessibility/Accessibility"
 import PropertyNewPolicy from "../Pages/Company/PropertyPolicy/PropertyNewPolicy";
 import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocument";
 import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
+import RoomPolicyAddGlobal from "../Pages/Company/RoomPolicy/RoomPolicyGlobal";
 
   
   
@@ -100,6 +101,10 @@ import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
         {
           path: "/categories",
           element: <PrivateRoute><Categories></Categories></PrivateRoute>
+        },
+        {
+          path: "/company/room-policy",
+          element: <PrivateRoute><RoomPolicyAddGlobal></RoomPolicyAddGlobal></PrivateRoute>
         },
         {
           path: "/invoice/:transactionId",

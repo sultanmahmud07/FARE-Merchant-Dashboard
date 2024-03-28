@@ -85,7 +85,7 @@ const GalleryBanner = () => {
              
             }
           formData.append('data', JSON.stringify(hotelId));
-          console.log(formData)
+        //   console.log(formData)
             // console.log(bannerData)
             const response = await axios.post(`${BASEURL}/partner/hotel-images`, formData,
                 {

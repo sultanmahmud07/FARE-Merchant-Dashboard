@@ -7,7 +7,7 @@ import Loader from "../../Shared/Loader/Loader";
 import toast from "react-hot-toast";
 
 const Pending = () => {
-    const hotelId = localStorage.getItem("hotelId")
+    const hotelId = localStorage.getItem("hotel_g_id")
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
             queryKey: ['bookings'],

@@ -102,7 +102,7 @@ const RoomPolicyAddGlobal = () => {
     useEffect(() => {
         setRoomPolicy(hotelRoomPolicy?.data[0]?.policy)
     },[hotelRoomPolicy])
-    // console.log(hotelRoomPolicy?.data[0]?.policy)
+    console.log(hotelRoomPolicy)
     return (
         <div className='bg-white p-8 rounded-md shadow-md mt-3'>
             <h4 className='my-2 text-black font-bold text-xl mb-5 uppercase'>Create policy for your all rooms.</h4>
@@ -137,7 +137,7 @@ const RoomPolicyAddGlobal = () => {
                                     />
                                     <button
                                         type="button"
-                                        onClick={() => handleSaveEditedPolicy(policyItem.id)}
+                                        onClick={() => handleSaveEditedPolicy(policyItem?.id)}
                                         className="bg-green-500 rounded-sm text-white px-2"
                                     >
                                         Save
@@ -152,17 +152,17 @@ const RoomPolicyAddGlobal = () => {
                                 </>
                             ) : (
                                 <ul className='list-disc'>
-                                    <li>{policyItem.item}</li>
+                                    <li>{policyItem?.item}</li>
                                     <button
                                         type="button"
-                                        onClick={() => handleEditPolicyItem(policyItem.id, policyItem.item)}
+                                        onClick={() => handleEditPolicyItem(policyItem?.id, policyItem?.item)}
                                         className="bg-yellow-500 mr-2 btn-xs text-xs rounded-sm text-white px-2"
                                     >
                                         Edit
                                     </button>
                                     <button
                                         type="button"
-                                        onClick={() => handleRemovePolicyItem(policyItem.id)}
+                                        onClick={() => handleRemovePolicyItem(policyItem?.id)}
                                         className="bg-red-500 btn-xs text-xs rounded-sm text-white px-2"
                                     >
                                         Remove

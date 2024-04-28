@@ -27,7 +27,7 @@ const RecentBookings = () => {
         if (isLoading) {
             return <Loader></Loader>
         }
-        console.log(bookings.data)
+        // console.log(bookings.data)
     return(
         <>
         {

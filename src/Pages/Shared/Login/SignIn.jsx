@@ -46,6 +46,7 @@ const SignIn = () => {
             const token = response?.data?.data?.accessToken
             const id = response?.data?.data?.authorInfo?.id
             const name = response?.data?.data?.authorInfo?.name
+            const hotel_new_id = response?.data?.data?.hotelId
             const hotelId = response?.data?.data?.authorInfo?.hotel_id
             // const hotelSlag = response?.data?.data?.authorInfo?.hotel_slag
 
@@ -53,6 +54,7 @@ const SignIn = () => {
                 localStorage.setItem('user_id', id)
                 localStorage.setItem('name', name)
                 localStorage.setItem('token', token)
+                localStorage.setItem('hotel_g_id', hotel_new_id)
                 localStorage.setItem('hotelId', hotelId)
                 // localStorage.setItem('hotel_slag', hotelSlag)
                 // setToken(data.accessToken);

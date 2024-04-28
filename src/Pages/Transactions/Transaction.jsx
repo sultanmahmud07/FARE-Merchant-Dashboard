@@ -9,7 +9,7 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 
 const Transaction = () => {
-  const hotelId = localStorage.getItem("hotelId")
+  const hotelId = localStorage.getItem("hotel_g_id")
 
     //==========================================================================
     //       <<<<  All Transaction Data Recived function here  >>>>
@@ -41,7 +41,7 @@ const Transaction = () => {
           <h2 className='text-gray-600 text-sm font-bold'>Name/Company</h2>
         </div>
         <div className="">
-          <h2 className='text-gray-600 text-sm font-bold text-center'>Date</h2>
+          <h2 className='text-gray-600 text-sm font-bold text-center'>Date/Time</h2>
         </div>
         {/* <div className="">
           <h2 className='text-gray-600 text-sm font-bold'>Order Id</h2>

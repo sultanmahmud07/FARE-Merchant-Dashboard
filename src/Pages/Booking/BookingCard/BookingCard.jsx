@@ -4,8 +4,8 @@ import { HiOutlineArrowNarrowRight } from 'react-icons/hi';
 import { HiOutlineArrowNarrowLeft } from 'react-icons/hi';
 
 const BookingCard = ({ bookingData, index, actionFuntion }) => {
-    const { user, user_name, primaryContact, paymentStatus, BookedRoomdata, bookingId, totalPrice, check_in_date, check_out_date, orderId, user_image, rooms, room_title, adult, booking_id, checkin, checkout, quantity, total_amount, contact, child, hotel, created_at, status } = bookingData;
-    console.log(paymentStatus)
+    const { user, user_name, primaryContact, paymentStatus, BookedRoomdata, bookingStatus,  bookingId, totalPrice, check_in_date, check_out_date, orderId, user_image, rooms, room_title, adult, booking_id, checkin, checkout, quantity, total_amount, contact, child, hotel, created_at, status } = bookingData;
+    // console.log(paymentStatus)
 
     // const { user, user_name, bookingStatus, totalPrice, BookedRoomdata, check_in_date, check_out_date, bookingId, user_image, rooms, room_title, adult, booking_id, checkin, checkout, quantity, total_amount, contact, child, hotel, created_at, status } = bookingData;
 
@@ -45,21 +45,15 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
             </div>
             <div className="flex flex-col justify-center items-center">
 
-                {
-                    paymentStatus == "pending" &&
-                    <>
-                        <span className='text-gray-600 text-sm font-semibold'>Status</span>
-                        <span disabled className='text-xs px-3 rounded-full p-[2px] shadow-md w-[90px] flex items-center justify-center transition bg-yellow-50 border-none text-yellow-600 font-bold '>Pending</span>
-                    </>
-                }
-                {
+                {/* {
                     paymentStatus == "paid" &&
                     <>
-                        <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                        <span className='text-gray-600 text-sm font-semibold'>Next</span>
                         <span disabled className='text-xs px-3 rounded-full p-[2px] shadow-md w-[90px] flex items-center justify-center transition bg-green-50 border-none text-green-600 font-bold '>{paymentStatus}</span>
+                        <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-blue-400 hover:bg-blue-500 border-none text-white font-bold '>Check In</button>
                     </>
-                }
-                {
+                } */}
+                {/* {
                     paymentStatus == "unpaid" &&
                     <>
                         <span className='text-gray-600 text-sm font-semibold'>Next</span>
@@ -67,33 +61,41 @@ const BookingCard = ({ bookingData, index, actionFuntion }) => {
                     </>
 
 
-                }
+                } */}
                 {
-                    paymentStatus == "confirm" &&
+                    bookingStatus == "confirm" &&
                     <>
                         <span className='text-gray-600 text-sm font-semibold'>Next</span>
                         <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-blue-400 hover:bg-blue-500 border-none text-white font-bold '>Check In</button>
                     </>
                 }
                 {
-                    paymentStatus == "checked" &&
+                    bookingStatus == "checked" &&
                     <>
                         <span className='text-gray-600 text-sm font-semibold'>Next</span>
                         <button onClick={() => actionFuntion(bookingData)} className='text-xs w-[90px] flex items-center justify-center px-3 rounded-full p-[2px] shadow-md transition bg-yellow-400 hover:bg-yellow-500 border-none text-white font-bold'>Check Out</button>
                     </>
                 }
                 {
-                    paymentStatus == "completed" &&
+                    bookingStatus == "completed" &&
                     <>
                         <span className='text-gray-600 text-sm font-semibold'>Status</span>
                         <span disabled className='text-xs px-3 rounded-full p-[2px] shadow-md w-[90px] flex items-center justify-center transition bg-green-50 border-none text-green-600 font-bold '>Completed</span>
                     </>
                 }
                 {
-                    paymentStatus == "canceled" &&
+                    bookingStatus == "canceled" &&
                     <>
                         <span className='text-gray-600 text-sm font-bold'>Status</span>
                         <span disabled className='text-xs w-[90px] px-3 rounded-full p-[2px] flex items-center justify-center shadow-md  transition bg-red-50 border-none text-red-600 font-bold '>Cancel</span>
+                    </>
+                }
+                
+                {
+                    bookingStatus == "pending" &&
+                    <>
+                        <span className='text-gray-600 text-sm font-semibold'>Status</span>
+                        <span disabled className='text-xs px-3 rounded-full p-[2px] shadow-md w-[90px] flex items-center justify-center transition bg-yellow-50 border-none text-yellow-600 font-bold '>Pending</span>
                     </>
                 }
             </div>

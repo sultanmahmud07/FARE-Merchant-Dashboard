@@ -40,7 +40,7 @@ const BookingDetails = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  console.log(bookingDetails?.data?.booking?.createdAt)
+  // console.log(bookingDetails?.data?.booking?.createdAt)
   return (
     <div className="main">
       <div className="bg-white">

@@ -18,18 +18,18 @@ const TransactionLayout = () => {
             title: 'All',
             route: "/all"
         },
-        {
-            title: 'Recevied',
-            route: "/recevied"
-        },
-        {
-            title: 'Transfer',
-            route: "/transfer"
-        },
-        {
-            title: 'Payment',
-            route: "/payment"
-        },
+        // {
+        //     title: 'Recevied',
+        //     route: "/recevied"
+        // },
+        // {
+        //     title: 'Transfer',
+        //     route: "/transfer"
+        // },
+        // {
+        //     title: 'Payment',
+        //     route: "/payment"
+        // },
         {
             title: 'Withdraw',
             route: "/withdraw"
@@ -48,7 +48,7 @@ const TransactionLayout = () => {
                 </div>
                 <div className="dash_b_right_bg" >
                     <div className="grid grid-cols-1 md:grid-cols-2 bg-white px-5 py-2 shadow-md rounded-md">
-                        <div className="flex items-center gap-2 relative">
+                        <div className="flex items-center justify-end gap-2 relative">
                             <h2 className="text-gray-600 text-xl font-bold">Transaction</h2>
                             <span className="shadow text-xs font-bold">
                                 <DatePicker

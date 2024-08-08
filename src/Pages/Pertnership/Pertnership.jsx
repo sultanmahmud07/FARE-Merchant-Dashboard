@@ -17,7 +17,7 @@ const Pertnership = () => {
           </div>
           <div className="">
             <p className='text-sm font-semibold'>Total Profits</p>
-            <span className='text-lg font-bold flex items-end gap-2'>400600 <span className='text-xs pb-1'>BDT</span></span>
+            <span className='text-lg font-bold flex items-end gap-2'>00 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>
         {/* card - 1 */}
@@ -27,7 +27,7 @@ const Pertnership = () => {
           </div>
           <div className="">
             <p className='text-sm font-semibold'>Hotel</p>
-            <span className='text-lg font-bold flex items-end gap-2'>56720 <span className='text-xs pb-1'>BDT</span></span>
+            <span className='text-lg font-bold flex items-end gap-2'>00 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>
         {/* card - 1 */}
@@ -37,7 +37,7 @@ const Pertnership = () => {
           </div>
           <div className="">
             <p className='text-sm font-semibold'>Admin</p>
-            <span className='text-lg font-bold flex items-end gap-2'>2230 <span className='text-xs pb-1'>BDT</span></span>
+            <span className='text-lg font-bold flex items-end gap-2'>00 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>
         {/* card - 1 */}
@@ -47,7 +47,7 @@ const Pertnership = () => {
           </div>
           <div className="">
             <p className='text-sm font-semibold'>Commission 9%</p>
-            <span className='text-lg font-bold flex items-end gap-2'>5400 <span className='text-xs pb-1'>BDT</span></span>
+            <span className='text-lg font-bold flex items-end gap-2'>00 <span className='text-xs pb-1'>BDT</span></span>
           </div>
         </div>
       </div>

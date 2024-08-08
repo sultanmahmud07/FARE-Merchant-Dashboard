@@ -65,19 +65,19 @@ const PopulerAmminity = () => {
 
         },
         {
-          id: 13,
-          name: "Room service",
+            id: 13,
+            name: "Room service",
         },
         {
-          id: 14,
-          name: "Business services",
+            id: 14,
+            name: "Business services",
         },
         {
-          id: 15,
-          name: "Free airport shuttle",
+            id: 15,
+            name: "Free airport shuttle",
         },
     ]
-     //===========================================================
+    //===========================================================
     //       <<<< Single Hotel facilities data fatching here >>>>
     //============================================================
     const { data: isHotelPopularFacilites = [], refetch } = useQuery({
@@ -95,22 +95,20 @@ const PopulerAmminity = () => {
             return response.data;
         }
     })
-    // console.log("isHotelFacilites:", isHotelPopularFacilites)
     const handlePopularFacilityAdd = (item) => {
         const { id, name } = item;
-      // Check if the selected item already exists in selectedFacilities
-      const isItemAlreadySelected = selectedPopularFacilities.some(
-        (facility) =>
-            facility.id === id
-    );
-
-    if (!isItemAlreadySelected) {
-        const newSelectedFacilities = [
-            ...selectedPopularFacilities,
-            { name: name, id: id },
-        ];
-        setSelectedPopularFacilities(newSelectedFacilities);
-    }
+        // Check if the selected item already exists in selectedFacilities
+        const isItemAlreadySelected = selectedPopularFacilities.some(
+            (facility) =>
+                facility.id === id
+        );
+        if (!isItemAlreadySelected) {
+            const newSelectedFacilities = [
+                ...selectedPopularFacilities,
+                { name: name, id: id },
+            ];
+            setSelectedPopularFacilities(newSelectedFacilities);
+        }
 
     };
 
@@ -150,6 +148,7 @@ const PopulerAmminity = () => {
             throw new Error(error.response.data);
         }
     }
+    // console.log(selectedPopularFacilities)
     const alreadyFacilityItemIds = isHotelPopularFacilites?.data?.map(item => item.name);
     return (
         <div className="aminities mb-2 p-5">
@@ -162,7 +161,7 @@ const PopulerAmminity = () => {
                             <div key={i} className="flex  text-sm flex-col items-center justify-start gap-2 bg-white p-3 ">
                                 <label onClick={() => handlePopularFacilityAdd(item)} className="cursor-pointer label gap-4">
                                     <span className="text-sm text-center text-black">{item.name}</span>
-                                    <input type="checkbox" defaultChecked={isFacilityInRoom}  className="checkbox checkbox-success checkbox-xs" />
+                                    <input type="checkbox" defaultChecked={isFacilityInRoom} className="checkbox checkbox-success checkbox-xs" />
                                 </label>
                             </div>
                         )
@@ -170,7 +169,7 @@ const PopulerAmminity = () => {
                 }
             </div>
             <div className="button-tag flex items-center justify-center mt-5">
-                <button  onClick={handlePopularFacilitiesSave} className='btn bg-blue-500 hover:bg-blue-700 text-white btn-sm border-none'>Save Now</button>
+                <button onClick={handlePopularFacilitiesSave} className='btn bg-blue-500 hover:bg-blue-700 text-white btn-sm border-none'>Save Now</button>
             </div>
         </div>
     )

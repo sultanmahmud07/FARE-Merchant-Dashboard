@@ -6,7 +6,7 @@ import BASEURL from "../../../../Constants";
 import Loader from "../../Shared/Loader/Loader";
 
 const BookingComplete = () => {
-    const hotelId = localStorage.getItem("hotelId")
+    const hotelId = localStorage.getItem("hotel_g_id")
     //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
     const { data: bookings = [], refetch, isLoading } = useQuery({
         queryKey: ['bookings'],

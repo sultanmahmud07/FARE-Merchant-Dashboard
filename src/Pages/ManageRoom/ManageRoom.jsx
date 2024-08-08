@@ -122,7 +122,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
         }
         //====== call image update funtion ==========
         if (selectedImages.length > 0) {
-            NewRoomImageUpload(selectedImages)
+           await NewRoomImageUpload(selectedImages)
         }
         try {
             const response = await axios.patch(`${BASEURL}/partner/update-room/${roomId._id}`, roomData, {
@@ -216,6 +216,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     //  <<<<  This code for room Image Update function here  >>>>
     //====================================================================
     const NewRoomImageUpload = async (selectedImages) => {
+        setIsUpdate(true)
         if (selectedImages) {
             selectedImages.forEach((base64String) => {
                 formData.append('images', base64String); // Append base64 string of images
@@ -229,8 +230,11 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                     Authorization: localStorage.getItem("token")
                 }
             });
-            toast.success(`${response.data.message}`)
-            console.log(response.data);
+            console.log(response?.data);
+            if (response?.data?.success) {
+                toast.success(`${response.data.message}`)
+                ModifyCatergoryDataFetch(sendCategory?._id)
+            }
             setIsUpdate(false)
             return response.data;
         } catch (error) {
@@ -287,7 +291,6 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
     // if(isLoading) {
     //     return <Loader></Loader>
     //   }
-    // console.log("hello:", selectedFacilities)
     return (
         <div>
             <div className="">

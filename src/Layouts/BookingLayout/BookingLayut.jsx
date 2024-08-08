@@ -12,10 +12,10 @@ const BookingLayout = () => {
             title: 'Recent',
             route: ""
         },
-        {
-            title: 'Pending',
-            route: "/pending"
-        },
+        // {
+        //     title: 'Pending',
+        //     route: "/pending"
+        // },
         {
             title: 'Confirm',
             route: "/confirme"
@@ -28,10 +28,10 @@ const BookingLayout = () => {
             title: 'Complete',
             route: "/complete"
         },
-        {
-            title: 'Cancel',
-            route: "/cancel"
-        },
+        // {
+        //     title: 'Cancel',
+        //     route: "/cancel"
+        // },
         // {
         //     title: 'All',
         //     route: "/all"
@@ -57,7 +57,7 @@ const BookingLayout = () => {
                                 <input onChange={(e) => setSearchValue(e.target.value)} type="text" placeholder="Search booking data" className="input p-3 shadow input-xs w-full pr-16" />
                             </div>
                         </div>
-                        <div className="flex items-center justify-between shadow-lg">
+                        <div className="flex items-center justify-end gap-4 shadow-lg">
                             {
                                 bookingData.map((category, i) => {
                                     return (

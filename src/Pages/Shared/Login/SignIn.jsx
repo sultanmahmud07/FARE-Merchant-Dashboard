@@ -67,7 +67,7 @@ const SignIn = () => {
             return response.data;
         }
         catch (error) {
-            toast.error(`${error.response.data.message}`, {
+            toast.error(`${error?.response?.data?.message}`, {
                 position: "top-center",
                 autoClose: 5000,
                 hideProgressBar: false,
@@ -78,9 +78,9 @@ const SignIn = () => {
                 theme: "light",
             });
 
-            console.log(error.response.data)
+            console.log(error?.response?.data)
             setLoginLoading(false)
-            throw new Error(error.response.data.message);
+            throw new Error(error?.response?.data?.message);
         }
 
 

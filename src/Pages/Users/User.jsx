@@ -8,7 +8,7 @@ import BASEURL from '../../../Constants';
 import Loader from '../Shared/Loader/Loader';
 
 const User = () => {
-    const hotelId = localStorage.getItem("hotelId")
+    const hotelId = localStorage.getItem("hotel_g_id")
     //==========================================================================
     //       <<<<  Partner Blog Details Data Recived function here  >>>>
     //==========================================================================
@@ -35,7 +35,7 @@ const User = () => {
     return (
         <div className=' pb-5 rounded-md'>
             <div className="bg-white px-5 p-2 flex items-center rounded-md">
-                <h2 className="text-gray-600 text-xl font-bold w-1/4">Our Client</h2>
+                <h2 className="text-gray-600 text-xl font-bold w-1/4">Our Guest</h2>
                 <div className="flex items-center justify-center w-full ">
                     <div className="relative h-[24px]">
                         <input type="text" placeholder="search" className="input p-3 shadow input-xs w-full pr-16" />
@@ -80,7 +80,7 @@ const User = () => {
              </div>
          </div>
          :
-         <p className='flex items-center justify-center h-96 w-full text-3xl font-bold text-gray-300'>No guests available !</p>
+         <p className='flex items-center justify-center h-96 w-full text-3xl bg-white mt-2 font-bold text-gray-300'>No guests available !</p>
            }
         </div>
     )

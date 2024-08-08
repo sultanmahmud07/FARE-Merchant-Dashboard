@@ -8,7 +8,7 @@ import toast from "react-hot-toast";
 
 
 const CheckIn = () => {
-    const hotelId = localStorage.getItem("hotelId")
+    const hotelId = localStorage.getItem("hotel_g_id")
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
             queryKey: ['bookings'],
@@ -27,10 +27,10 @@ const CheckIn = () => {
         })
         const handleChckOutBooking = async (bookingData) => {
             const data = {
-                booking_status: 4
+                bookingStatus: "completed"
             }
             try {
-                const response = await axios.patch(`${BASEURL}/partner/partner-bookings-update/${bookingData?.booking_id}`, data,
+                const response = await axios.patch(`${BASEURL}/partner/booking-update/${bookingData?.bookingId}`, data,
                     {
                         headers: {
                             Authorization:  localStorage.getItem("token")
@@ -52,7 +52,7 @@ const CheckIn = () => {
         if (isLoading) {
             return <Loader></Loader>
         }
-        console.log(bookings)
+        // console.log(bookings)
     return(
         <div>
                        <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.data?.length }</span></h3>   

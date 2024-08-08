@@ -37,7 +37,7 @@ const Information = () => {
           headers: {
             Accept: 'application/json',
             'Content-Type': 'application/json',
-            Authorization:  localStorage.getItem("token")
+            Authorization: localStorage.getItem("token")
           }
         }
       )
@@ -46,33 +46,33 @@ const Information = () => {
   })
 
   useEffect(() => {
-   if(selectedImage){
-    handleUpdateLogo()
-   }
+    if (selectedImage) {
+      handleUpdateLogo()
+    }
   }, [selectedImage])
-    // <<<<<<<<< Property Logo Data Updated here >>>>>>>>>>
-    const handleUpdateLogo = async () => {
-     // const formData = new FormData();
-     if (selectedImage) {
+  // <<<<<<<<< Property Logo Data Updated here >>>>>>>>>>
+  const handleUpdateLogo = async () => {
+    // const formData = new FormData();
+    if (selectedImage) {
       formData.append('images', selectedImage);
-     
+
     }
-      try {
-        const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, formData, {
-          headers: {
-            Authorization:  localStorage.getItem("token")
-          }
-        });
-        refetch()
-        toast.success(`${response.data.message}`)
-        console.log(response.data);
-        return response.data;
-      } catch (error) {
-        console.log(error.response.data);
-        toast.error(`${error.response.data.message}`)
-        throw new Error(error.response.data.message);
-      }
+    try {
+      const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, formData, {
+        headers: {
+          Authorization: localStorage.getItem("token")
+        }
+      });
+      refetch()
+      toast.success(`${response.data.message}`)
+      console.log(response.data);
+      return response.data;
+    } catch (error) {
+      console.log(error.response.data);
+      toast.error(`${error.response.data.message}`)
+      throw new Error(error.response.data.message);
     }
+  }
   // <<<<<<<<< Property informations Data Updated here >>>>>>>>>>
   const handleUpdateInfo = async (event) => {
     event.preventDefault()
@@ -104,7 +104,7 @@ const Information = () => {
     try {
       const response = await axios.patch(`${BASEURL}/partner/update-hotel-info/${hotelId}`, formData, {
         headers: {
-          Authorization:  localStorage.getItem("token")
+          Authorization: localStorage.getItem("token")
         }
       });
       refetch()
@@ -123,8 +123,8 @@ const Information = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  // console.log("propertyInfo:",propertyInfo?.data)
-  const {name, address,admin_commission, category, logo, price, construction_year, contact, createdAt, description, email, total_floor, total_room} = propertyInfo?.data;
+  const { name, address, admin_commission, category, logo, price, construction_year, contact, createdAt, description, email, total_floor, total_room } = propertyInfo?.data;
+  // console.log("propertyInfo:",propertyInfo?.data?.logo)
   return (
     <div className=' shadow-md pt-4'>
 
@@ -147,43 +147,43 @@ const Information = () => {
               </div>
               {/* Hotel Logo update  */}
               <div className="flex justify-end">
-                 {/* This code for Profile image select  */}
-                 <div className="w-60  h-44 flex items-center justify-center">
-                      <input
-                        type="file"
-                        id="image"
-                        name="image"
-                        accept="image/*"
-                        className="hidden input-fild w-full bg-white"
-                        onChange={handleImageChange}
-                      />
-                      <div className="flex items-center justify-start relative flex-col gap-1 w-full h-full rounded-md">
-                        {previewImage &&
-                          <img
-                            src={previewImage}
-                            alt="Selected Image"
-                            className="w-full h-full shadow "
-                          />}
-                        {previewImage ? (
-                          <div className='change-container  cursor-pointer flex items-center justify-center absolute top-0 left-0 w-full h-full' onClick={() => document.getElementById('image').click()}>
-                            <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
-                          </div>
-                        ) : (
-                          <div className="pre_image relative h-full">
-                            <div className='change-container  cursor-pointer flex items-center justify-center absolute top-0 left-0 w-full h-full' onClick={() => document.getElementById('image').click()}>
-                              <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
-                            </div>
-                            {
-                              logo
-                                ?
-                                <img className="w-full h-full shadow " src={logo} alt="profile-img" />
-                                :
-                                <img className="w-full h-full shadow " src="https://assets.hongkiat.com/uploads/psd-text-svg/logo-example.jpg" alt="logo-img" />
-                            }
-                          </div>
-                        )}
+                {/* This code for Profile image select  */}
+                <div className="w-60  h-44 flex items-center justify-center">
+                  <input
+                    type="file"
+                    id="image"
+                    name="image"
+                    accept="image/*"
+                    className="hidden input-fild w-full bg-white"
+                    onChange={handleImageChange}
+                  />
+                  <div className="flex items-center justify-start relative flex-col gap-1 w-full h-full rounded-md">
+                    {previewImage &&
+                      <img
+                        src={previewImage}
+                        alt="Selected Image"
+                        className="w-full h-full shadow "
+                      />}
+                    {previewImage ? (
+                      <div className='change-container  cursor-pointer flex items-center justify-center absolute top-0 left-0 w-full h-full' onClick={() => document.getElementById('image').click()}>
+                        <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
                       </div>
-                    </div>
+                    ) : (
+                      <div className="pre_image relative h-full">
+                        <div className='change-container  cursor-pointer flex items-center justify-center absolute top-0 left-0 w-full h-full' onClick={() => document.getElementById('image').click()}>
+                          <span className="change-image font-bold text-3xl text-gray-200"><LuEdit /></span>
+                        </div>
+                        {
+                          logo
+                            ?
+                            <img className="w-full h-full shadow " src={logo} alt="profile-img" />
+                            :
+                            <img className="w-full h-full shadow " src="https://assets.hongkiat.com/uploads/psd-text-svg/logo-example.jpg" alt="logo-img" />
+                        }
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
             <div className="divider">And</div>

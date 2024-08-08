@@ -6,7 +6,7 @@ import BASEURL from "../../../../Constants";
 import Loader from "../../Shared/Loader/Loader";
 
 const Cancle = () => {
-    const hotelId = localStorage.getItem("hotelId")
+    const hotelId = localStorage.getItem("hotel_g_id")
         //    <<<<<<<<< Admin Pending Booking Data Recived >>>>>>>>>>
         const { data: bookings = [], refetch, isLoading } = useQuery({
             queryKey: ['bookings'],
@@ -27,7 +27,7 @@ const Cancle = () => {
         if (isLoading) {
             return <Loader></Loader>
         }
-        console.log(bookings)
+        // console.log(bookings)
     return(
         <div>
                        <h3 className="text-gray-600 font-bold my-2"> Total Bookings: <span className="text-green-500">{bookings?.data?.length }</span></h3>   

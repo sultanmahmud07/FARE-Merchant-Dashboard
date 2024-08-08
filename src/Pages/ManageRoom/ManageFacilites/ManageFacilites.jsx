@@ -6,25 +6,24 @@ import { useEffect } from "react";
 import Swal from "sweetalert2";
 
 const ManageFacilites = ({ room, room_facility, handleResetFacilities, facilitiesData, selectedFacilities, setSelectedFacilities }) => {
-    // const [selectedFacilities, setSelectedFacilities] = useState([...room_facility]);
-    // console.log(room)
     //=====================================================
     //       This code for selected new facilities   
     //======================================================
-    const handleFacilityAdd = (item) => {
-        const { name, facility_title } = item;
-        // console.log(item)
+    const handleFacilityAdd = ({item, facilityTitle}) => {
+        const { name, roomFacility_id } = item;
+
+        // console.log(facilityTitle)
 
         // Check if the selected item already exists in selectedFacilities
         const isItemAlreadySelected = selectedFacilities.some(
             (facility) =>
-                facility.facility_item == name && facility.facility_title == facility_title
+                facility.facility_item == name && facility.roomFacility_id == roomFacility_id
         );
 
         if (!isItemAlreadySelected) {
             const newSelectedFacilities = [
                 ...selectedFacilities,
-                { facility_item: name, facility_title: facility_title },
+                { facility_item: name, facility_title: facilityTitle, room_id: room?._id },
             ];
             setSelectedFacilities(newSelectedFacilities);
         }
@@ -32,7 +31,7 @@ const ManageFacilites = ({ room, room_facility, handleResetFacilities, facilitie
     // =====================================================
     //    <<<<< This code for Hotel Facilites Save  >>>>>
     // =====================================================
-    const handleFacilitesSave = async () => {
+    const handleFacilitiesSave = async () => {
         try {
             const response = await axios.post(`${BASEURL}/partner/add-room-facility/${room?._id}`, selectedFacilities,
                 {
@@ -70,7 +69,8 @@ const ManageFacilites = ({ room, room_facility, handleResetFacilities, facilitie
     }
     const facilityItemIds = room_facility.map(item => item.facility_item);
 
-    // console.log("Now Selected Data", selectedFacilities)
+    console.log("New Selected F:", selectedFacilities)
+    console.log("Old Facilities:", room?.roomFacilities)
     return (
         <div className="bg-white shadow-xl rounded-xl">
             <h5 className="add_h_d_heater font-bold bg-[#EDF2F9] py-3 p-5 flex justify-between items-center  text-lg"><span>Add Room Facilities</span> <span className="text-xl text-blue-400 cursor-pointer" onClick={() => handleResetFacilities()}><LuDatabaseBackup /></span></h5>
@@ -89,11 +89,11 @@ const ManageFacilites = ({ room, room_facility, handleResetFacilities, facilitie
                                                 return (
                                                     <div key={i} className="form-control w-full">
                                                         <label onClick={() => {
-                                                            handleFacilityAdd(item);
-                                                        }} className="cursor-pointer justify-start gap-3 label">
-                                                            <input type="checkbox" defaultChecked={isFacilityInRoom} className="toggle toggle-xs toggle-primary" />
+                                                            handleFacilityAdd({item, facilityTitle:facilite.facility_title});
+                                                        }} className="cursor-pointer justify-start gap-2 label">
+                                                           <input type="checkbox" defaultChecked={isFacilityInRoom} className="checkbox checkbox-primary checkbox-xs" />
                                                             <span className="label-text">{item.name}</span>
-                                                        </label>
+                                                         </label>
                                                     </div>
                                                 )
                                             })
@@ -105,7 +105,7 @@ const ManageFacilites = ({ room, room_facility, handleResetFacilities, facilitie
                     }
 
                     <div className="button-tag flex items-end">
-                        <button onClick={handleFacilitesSave} className='btn  bg-blue-500 hover:bg-blue-700 text-white btn-xs border-none'>Save Now</button>
+                        <button onClick={handleFacilitiesSave} className='btn  bg-blue-500 hover:bg-blue-700 text-white btn-xs border-none'>Save Now</button>
                     </div>
                 </div>
             }

@@ -64,7 +64,7 @@ const SideNavBar = () => {
             icon: promotion,
         },
         {
-            name: 'Our Client',
+            name: 'Our Guest',
             path: '/user',
             icon: user,
         },

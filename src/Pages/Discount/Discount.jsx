@@ -173,7 +173,7 @@ const Discount = () => {
         </div> */}
             </div>
             <div className=' flex flex-col gap-2  mt-2'>
-                {userData.filter((menu => {
+                {/* {userData.filter((menu => {
                     if (searchTerm == "") {
                         return menu
                     } else if (menu.title.toLowerCase().includes(searchTerm.toLowerCase()) || menu.user_name.toLowerCase().includes(searchTerm.toLowerCase()) || menu.status.toLowerCase().includes(searchTerm.toLowerCase())) {
@@ -184,7 +184,8 @@ const Discount = () => {
                     index={i}
                     data={data} >
                 </DiscountCard>)
-                }
+                } */}
+                <p className='flex items-center justify-center h-96 w-full text-3xl bg-white font-bold text-gray-300'>No coupon available !</p>
             </div>
         </div>
     )

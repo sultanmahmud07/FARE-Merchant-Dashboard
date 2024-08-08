@@ -4,6 +4,7 @@ import { toast } from 'react-hot-toast';
 import Swal from 'sweetalert2'
 import { useQuery } from '@tanstack/react-query';
 import BASEURL from '../../../../Constants';
+import Loader from '../../Shared/Loader/Loader';
 
 const RoomPolicyAddGlobal = () => {
     const [roomPolicy, setRoomPolicy] = useState([]);
@@ -103,6 +104,9 @@ const RoomPolicyAddGlobal = () => {
         setRoomPolicy(hotelRoomPolicy?.data[0]?.policy)
     },[hotelRoomPolicy])
     console.log(hotelRoomPolicy)
+    if(isLoading){
+        return <Loader></Loader>
+    }
     return (
         <div className='bg-white p-8 rounded-md shadow-md mt-3'>
             <h4 className='my-2 text-black font-bold text-xl mb-5 uppercase'>Create policy for your all rooms.</h4>

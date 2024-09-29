@@ -344,7 +344,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                         </label>
                                         <select name="foods" defaultValue={food_package} className="select font-normal w-full select-sm input-bordered max-w-xs">
                                             <option>Breakfast Included</option>
-                                            <option>Dinner Included</option>
+                                            <option>Without Breakfast</option>
 
                                         </select>
                                     </div>
@@ -424,7 +424,7 @@ const ManageRoom = ({ roomInfo, categoryData, roomId, sendCategory, ModifyCaterg
                                 <div className="grid grid-cols-2 gap-4 py-5 shadow-md rounded-md p-2 mt-2 ">
                                     <div className="form-control w-full">
                                         <label className="label">
-                                            <span className="label-text">Aduls</span>
+                                            <span className="label-text">Adult</span>
                                         </label>
                                         <input name="aduls" defaultValue={adult} type="text" placeholder="Type here" className="input input-sm   input-bordered w-full" />
                                     </div>

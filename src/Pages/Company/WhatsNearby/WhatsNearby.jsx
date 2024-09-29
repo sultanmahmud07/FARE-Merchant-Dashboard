@@ -13,6 +13,7 @@ import { AiOutlineCloseCircle } from 'react-icons/ai';
 import { MdAutoDelete } from 'react-icons/md';
 import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal';
 import BASEURL from '../../../../Constants';
+import MapLocation from '../MapLocation/MapLocation';
 // import 'react-toastify/dist/ReactToastify.css';
 
 const WhatsNearby = () => {
@@ -251,7 +252,7 @@ const WhatsNearby = () => {
 //   if (isLoading) {
 //     return <Loader></Loader>
 //   }
-  console.log("HOtelNearby:",nearbyData)
+  // console.log("HOtelNearby:",nearbyData)
   const data = [
     {
         name: "Location",
@@ -271,7 +272,8 @@ const WhatsNearby = () => {
     },
   ]
   return (
-    <div className="  mt-1">
+    <div className=" mt-1">
+      <MapLocation></MapLocation>
     {
       !openNewBox ?
         <label onClick={handlerAddFacilityOpen} htmlFor="my-modal-3" className="p-2 inline-block text-gray-400 font-semibold text-2xl cursor-pointer rounded-md shadow-xl m-2"><IoIosAddCircleOutline /></label>

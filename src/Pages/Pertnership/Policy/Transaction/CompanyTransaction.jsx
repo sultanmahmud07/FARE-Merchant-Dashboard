@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import TransactionPending from './TransactionPending/TransactionPending';
+
 
 
 const CompanyTransaction = () => {
@@ -8,120 +8,120 @@ const CompanyTransaction = () => {
   const handleTabChange = (tabNumber) => {
     setActiveTab(tabNumber);
   };
-  const CompanyTransctionData = [
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
+  // const CompanyTransctionData = [
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Recevie",
+  //     details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Details"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Payment",
+  //     details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Recevie",
+  //     details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Payment"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Payment",
+  //     details: "Payment"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Recevie",
+  //     details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Payment"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Recevie",
+  //     details: "Payment"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Recevie",
-      details: "Details"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Recevie",
+  //     details: "Details"
 
-    },
-    {
-      user_name: "Jack Dawson",
-      user_email: "jack@gmail.com",
-      user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
-      user_id: "25014287",
-      date: "01 March 2023",
-      time: "At 7:21 PM",
-      invoice_id: "OP01214784",
-      amount: 250,
-      mathod: "Bkash",
-      status: "Payment",
-      details: "Payment"
+  //   },
+  //   {
+  //     user_name: "Jack Dawson",
+  //     user_email: "jack@gmail.com",
+  //     user_photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MXx8dXNlcnxlbnwwfHwwfHx8MA%3D%3D&w=1000&q=80",
+  //     user_id: "25014287",
+  //     date: "01 March 2023",
+  //     time: "At 7:21 PM",
+  //     invoice_id: "OP01214784",
+  //     amount: 250,
+  //     mathod: "Bkash",
+  //     status: "Payment",
+  //     details: "Payment"
 
-    },
-  ]
+  //   },
+  // ]
 
 
 

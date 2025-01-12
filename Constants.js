@@ -1,6 +1,4 @@
-// const BASEURL = "https://data.fare.com.bd"   
-const BASEURL = "https://api.fareglobal.com"             //Fare Demo Database
-// const BASEURL = "http://office.iithost.com:5000"        //Local connect
-// const BASEURL ="http://192.168.196.182:5000"                      //wi-fi connect
+// const BASEURL = "https://api.fareglobal.com"             //Fare Demo Database
+const BASEURL ="http://192.168.0.131:5000"                      //wi-fi connect
 
 export default BASEURL

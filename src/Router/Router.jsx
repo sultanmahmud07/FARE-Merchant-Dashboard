@@ -59,6 +59,7 @@ import PropertyNewPolicy from "../Pages/Company/PropertyPolicy/PropertyNewPolicy
 import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocument";
 import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
 import RoomPolicyAddGlobal from "../Pages/Company/RoomPolicy/RoomPolicyGlobal";
+import Coupon from "../Pages/Coupon/Coupon";
 
   
   
@@ -128,7 +129,7 @@ import RoomPolicyAddGlobal from "../Pages/Company/RoomPolicy/RoomPolicyGlobal";
         },
         {
           path: "/coupon",
-          element: <Discount></Discount>
+          element: <Coupon></Coupon>
         },
         {
           path: "/ticket",

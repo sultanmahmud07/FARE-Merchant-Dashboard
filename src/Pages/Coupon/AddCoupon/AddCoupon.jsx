@@ -15,15 +15,16 @@ import BASEURL from '../../../../Constants';
 const AddCoupon = () => {
   const [status, setStatus] = useState(true);
   const [CouponFor, setCouponFor] = useState("All Guest");
-  const [searchUser, setSearchUser] = useState("");  
+  const [searchUser, setSearchUser] = useState("");
   const [selectUser, setSelectUser] = useState([]);
   const [startDate, setStartDate] = useState(new Date());
   const [endDate, setEndDate] = useState(new Date());
   const [coupon, setCoupon] = useState('');
+  const [isDisplay, setIsDisplay] = useState(true);
   const hotelId = localStorage.getItem("hotelId")
 
   // <<<<<<<<< All Hotel Data Received >>>>>>>>>>
-  const { data: allUsers = [],  isLoading } = useQuery({
+  const { data: allUsers = [], isLoading } = useQuery({
     queryKey: ['allUsers'],
     queryFn: async () => {
       const response = await axios.get(`${BASEURL}/partner/users`,
@@ -52,7 +53,7 @@ const AddCoupon = () => {
     // Capitalize the coupon
     generatedCoupon = generatedCoupon.toUpperCase();
     setCoupon(generatedCoupon);
-  
+
   };
 
   const handleAddCoupon = async (event) => {
@@ -66,26 +67,27 @@ const AddCoupon = () => {
     const code = form.coupon_code.value;
     const limit = form.limit.value;
     const description = form.description.value;
-  const dateObject = new Date(startDate);
-  const dateObject2 = new Date(endDate);
+    const dateObject = new Date(startDate);
+    const dateObject2 = new Date(endDate);
 
-  // Format the date
-  const formattedDate = `${dateObject.getDate().toString().padStart(2, '0')}/${(dateObject.getMonth() + 1).toString().padStart(2, '0')}/${dateObject.getFullYear()}`
-  const formattedDate2 = `${dateObject2.getDate().toString().padStart(2, '0')}/${(dateObject2.getMonth() + 1).toString().padStart(2, '0')}/${dateObject2.getFullYear()}`
+    // Format the date
+    const formattedDate = `${dateObject.getDate().toString().padStart(2, '0')}/${(dateObject.getMonth() + 1).toString().padStart(2, '0')}/${dateObject.getFullYear()}`
+    const formattedDate2 = `${dateObject2.getDate().toString().padStart(2, '0')}/${(dateObject2.getMonth() + 1).toString().padStart(2, '0')}/${dateObject2.getFullYear()}`
 
     const data = {
-      name:title,
-      type:type,
-      discType:typeOfValue,
-      discAmount:amount,
-      code:code,
+      name: title,
+      type: type,
+      discType: typeOfValue,
+      discAmount: amount,
+      code: code,
       limit: limit,
       hotelId: hotelId,
       startDate: formattedDate,
       endDate: formattedDate2,
       customUser: [],
+      isDisplay: isDisplay,
       status: status ? "active" : "inactive",
-      note:description
+      note: description
 
     }
     console.log(data)
@@ -107,7 +109,7 @@ const AddCoupon = () => {
         // If there are no error messages, display success message
         toast.success(`${response.data.message}`);
       }
-      
+
       console.log(response);
       // setIsLoading(false)
       return response.data;
@@ -120,11 +122,11 @@ const AddCoupon = () => {
 
 
 
-  
+
   if (isLoading) {
     return <Loader></Loader>
   }
-  // console.log("user:", allUsers)
+  // console.log("user:", isDisplay)
   return (
     <div className='bg-white mt-2 rounded'>
       <form onSubmit={handleAddCoupon} className=''>
@@ -184,19 +186,19 @@ const AddCoupon = () => {
                 <input
                   name='coupon_code' defaultValue={coupon} type="text" placeholder="coupon code" className="input input-sm   input-bordered w-full" />
               </div>
-             
+
             </div>
             <div className="form-control w-full">
-                <label className="label">
-                  <span className="label-text">description (option)</span>
-                </label>
-                <textarea name='description' className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
-              </div>
+              <label className="label">
+                <span className="label-text">description (option)</span>
+              </label>
+              <textarea name='description' className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
+            </div>
           </div>
           <div className="shadow-md bg-white  p-4 rounded-md relative">
             <h2 className='text-xl font-semibold text-gray-700 py-2'>More Details:</h2>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3 ">
-             <div className="form-control w-full">
+              <div className="form-control w-full">
                 <label className="label">
                   <span className="label-text">Discount For</span>
                 </label>
@@ -265,9 +267,22 @@ const AddCoupon = () => {
             </div>
 
             <div className="form-control mt-6">
-              <label className="cursor-pointer justify-start items-center gap-5 label">
+              
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+            <label className="cursor-pointer justify-start items-center gap-5 label">
                 <span className="label-text">Status:</span>
                 <input onClick={() => setStatus(!status)} type="checkbox" className="toggle toggle-sm toggle-success" defaultChecked={status} />
+              </label>
+              <label className="label justify-start gap-4  font-semibold cursor-pointer items-center">
+                <span className="label-text text-sm">Is Display</span>
+                <input
+                  checked={isDisplay}
+                  type="checkbox"
+                  className="checkbox border-2 w-5 h-5 me-3 checkbox-success"
+                  onClick={() => setIsDisplay(!isDisplay)}
+                />
+
               </label>
             </div>
             <div className=" w-full mt-8">

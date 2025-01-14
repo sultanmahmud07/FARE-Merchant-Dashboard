@@ -10,7 +10,7 @@ const ShowAllCoupon = ({searchTerm}) => {
     const [noData, setNoData] = useState("")
     const hotelId = localStorage.getItem("hotelId")
      // <<<<<<<<< All Hotel Data Recived >>>>>>>>>>
-  const { data: coupons = [],  isLoading } = useQuery({
+  const { data: coupons = [],  isLoading, refetch } = useQuery({
     queryKey: ['coupons'],
     queryFn: async () => {
       const response = await axios.get(`${BASEURL}/partner/coupons/${hotelId}`,
@@ -29,7 +29,7 @@ const ShowAllCoupon = ({searchTerm}) => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  console.log(coupons)
+//   console.log(coupons)
     return (
         <div className=''>
             <div className="grid grid-cols-2 lg:grid-cols-5 w-full bg-[#EDF2F9] px-5 shadow-md py-2 mt-2">
@@ -66,6 +66,7 @@ const ShowAllCoupon = ({searchTerm}) => {
                 })).map((data, i) => <CouponCard
                     key={i}
                     index={i}
+                    refetch={refetch} 
                     data={data} >
                 </CouponCard>)
                 }

@@ -60,6 +60,7 @@ import ImportentDocument from "../Pages/Company/ImportentDocument/ImportentDocum
 import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
 import RoomPolicyAddGlobal from "../Pages/Company/RoomPolicy/RoomPolicyGlobal";
 import Coupon from "../Pages/Coupon/Coupon";
+import CouponDetails from "../Pages/Coupon/CouponDetails/CouponDetails";
 
   
   
@@ -130,6 +131,10 @@ import Coupon from "../Pages/Coupon/Coupon";
         {
           path: "/coupon",
           element: <Coupon></Coupon>
+        },
+        {
+          path: "/coupon/detail/:id",
+          element: <CouponDetails></CouponDetails>
         },
         {
           path: "/ticket",

@@ -61,6 +61,7 @@ import HotelFAQ from "../Pages/Company/HotelFAQ/HotelFAQ";
 import RoomPolicyAddGlobal from "../Pages/Company/RoomPolicy/RoomPolicyGlobal";
 import Coupon from "../Pages/Coupon/Coupon";
 import CouponDetails from "../Pages/Coupon/CouponDetails/CouponDetails";
+import EditCoupon from "../Pages/Coupon/EditCoupon/EditCoupon";
 
   
   
@@ -131,6 +132,10 @@ import CouponDetails from "../Pages/Coupon/CouponDetails/CouponDetails";
         {
           path: "/coupon",
           element: <Coupon></Coupon>
+        },
+        {
+          path: "/coupon/edit/:id",
+          element: <EditCoupon></EditCoupon>
         },
         {
           path: "/coupon/detail/:id",

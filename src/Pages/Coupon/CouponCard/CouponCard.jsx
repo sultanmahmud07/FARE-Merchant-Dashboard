@@ -7,6 +7,7 @@ import ConfirmationModal from '../../Shared/ConfirmationModal/ConfirmationModal'
 import BASEURL from '../../../../Constants';
 import axios from 'axios';
 import toast from 'react-hot-toast';
+import { FaEdit } from "react-icons/fa";
 
 const CouponCard = ({ data , index, loader, refetch,}) => {
     const { _id,  code, endDate, name, limit, discType, startDate, status, discAmount } = data;
@@ -93,6 +94,7 @@ const CouponCard = ({ data , index, loader, refetch,}) => {
               <Link to={`/coupon/detail/${_id}`}> <span className='text-gray-500 text-xs font-semibold hover:text-blue-500'>{code}</span></Link>
             </div>
             <div className="flex items-center justify-around">
+            <Link to={`/coupon/edit/${_id}`}> <span className='font-bold hover:text-blue-500'><FaEdit /></span></Link>
             <Link to={`/coupon/detail/${_id}`}> <span className='font-bold hover:text-blue-500'><HiOutlineEye /></span></Link>
                 <label onClick={() => setDeleteLocation(data)} htmlFor="confirmation-modal" className='text-xl cursor-pointer  text-gray-400 hover:text-red-400'><MdDeleteSweep /></label>
                 {

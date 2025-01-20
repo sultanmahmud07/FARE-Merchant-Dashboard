@@ -116,7 +116,7 @@ const CouponCard = ({ data , index, loader, refetch,}) => {
 
                         :
 
-                        <input onClick={() => handleActiveCoupon(status, _id)} type="checkbox" className="toggle toggle-sm toggle-success" checked={status == "active"} />
+                        <input onClick={() => handleActiveCoupon(status, _id)} type="checkbox" className="toggle toggle-sm toggle-success" defaultChecked={status == "active"} />
                 }
 
             </div>

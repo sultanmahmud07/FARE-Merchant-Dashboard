@@ -57,7 +57,6 @@ const ShowAllCoupon = ({searchTerm}) => {
             </div>
             <div className=' flex flex-col gap-2 mt-2'>
                 {coupons?.data?.filter((menu => {
-                    console.log(menu)
                     if (searchTerm == "") {
                         return menu
                     } else if (menu.title.toLowerCase().includes(searchTerm.toLowerCase()) || menu?.user_id?.name.toLowerCase().includes(searchTerm.toLowerCase()) ) {

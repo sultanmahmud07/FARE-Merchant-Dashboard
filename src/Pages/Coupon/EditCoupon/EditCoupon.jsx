@@ -21,7 +21,7 @@ const EditCoupon = () => {
   const hotelId = localStorage.getItem("hotelId")
   const { id } = useParams()
 
-  const { data: defaultCoupon = [], isLoading } = useQuery({
+  const { data: defaultCoupon = [], refetch, isLoading } = useQuery({
     queryKey: ['bookingDetails'],
     queryFn: async () => {
       try {
@@ -39,6 +39,30 @@ const EditCoupon = () => {
       }
     },
   });
+  // Update state when data changes
+  useEffect(() => {
+    if (defaultCoupon?.data) {
+      setCoupon(defaultCoupon.data.code || "");
+      setCouponFor(defaultCoupon.data.CouponFor || "All Guest");
+      setStatus(defaultCoupon.data.status === "active");
+      setIsDisplay(defaultCoupon.data.isDisplay);
+  
+      // Parse the date string from "dd/MM/yyyy" to a valid Date object
+      const parseDate = (dateStr) => {
+        const [day, month, year] = dateStr.split('/');
+        return new Date(`${year}-${month}-${day}`);
+      };
+  
+      const startDateValue = parseDate(defaultCoupon.data.startDate);
+      const endDateValue = parseDate(defaultCoupon.data.endDate);
+  
+      setStartDate(isNaN(startDateValue.getTime()) ? new Date() : startDateValue);
+      setEndDate(isNaN(endDateValue.getTime()) ? new Date() : endDateValue);
+    }
+  }, [defaultCoupon]);
+  
+  
+  
 
   const generateCoupon = () => {
     const length = 8; // You can adjust the length of the coupon as needed
@@ -91,7 +115,7 @@ const EditCoupon = () => {
 
     }
     try {
-      const response = await axios.post(`${BASEURL}/partner/update-coupon/${id}`, data, {
+      const response = await axios.patch(`${BASEURL}/partner/update-coupon/${id}`, data, {
         headers: {
           Accept: 'application/json',
           'Content-Type': 'application/json',
@@ -109,6 +133,7 @@ const EditCoupon = () => {
       }
 
       console.log(response);
+      refetch()
       // setIsLoading(false)
       return response.data;
     } catch (error) {
@@ -122,19 +147,9 @@ const EditCoupon = () => {
   if (isLoading) {
     return <Loader></Loader>
   }
-  // Use useEffect to set state values once defaultCoupon data is fetched
-  useEffect(() => {
-    if (defaultCoupon?.data) {
-      setStatus(defaultCoupon?.data?.status === "active");
-      setCoupon(defaultCoupon?.data?.code || "");
-      setCouponFor(defaultCoupon.data.CouponFor || "All Guest");
-      setIsDisplay(defaultCoupon?.data?.isDisplay || true);
-      // setStartDate(new Date(defaultCoupon.data.startDate || new Date()));
-      // setEndDate(new Date(defaultCoupon.data.endDate || new Date()));
-    }
-  }, [defaultCoupon]);
-
-  // console.log("coupon:", defaultCoupon?.data)
+  console.log("Start Date from API:", isDisplay);
+  console.log("End Date from API:", defaultCoupon.data.isDisplay);
+  
   return (
     <div className=''>
       <div className="bg-white shadow-md rounded-md  px-5 p-3 flex justify-between gap-5 items-center">
@@ -236,9 +251,15 @@ const EditCoupon = () => {
                 <span className="label-text">Expire Date</span>
               </label>
               <div className="flex items-center justify-between">
-                <div className="w-full"><DatePicker className='w-full ' selected={startDate} onChange={(date) => setStartDate(date)} /></div>
+                <div className="w-full">
+                  <DatePicker
+                   className='w-full ' 
+                    dateFormat="dd/MM/yyyy"
+                   selected={startDate} 
+                   onChange={(date) => setStartDate(date)} 
+                   /></div>
                 <div className="w-28 flex items-center justify-center">To</div>
-                <div className="w-full"><DatePicker className='w-full' selected={endDate} onChange={(date) => setEndDate(date)} /></div>
+                <div className="w-full"><DatePicker className='w-full' selected={endDate}  dateFormat="dd/MM/yyyy" onChange={(date) => setEndDate(date)} /></div>
               </div>
             </div>
 
@@ -248,7 +269,7 @@ const EditCoupon = () => {
             <div className="grid grid-cols-2 gap-2">
               <label className="cursor-pointer justify-start items-center gap-5 label">
                 <span className="label-text">Status:</span>
-                <input onClick={() => setStatus(!status)} type="checkbox" className="toggle toggle-sm toggle-success" defaultChecked={status} />
+                <input defaultChecked={defaultCoupon?.data?.status == "active"} onClick={() => setStatus(!status)} type="checkbox" className="toggle toggle-sm toggle-success" />
               </label>
               <label className="label justify-start gap-4  font-semibold cursor-pointer items-center">
                 <span className="label-text text-sm">Is Display</span>
@@ -262,7 +283,7 @@ const EditCoupon = () => {
               </label>
             </div>
             <div className=" w-full mt-8">
-              <input disabled className="bg-blue-400  w-full hover:bg-blue-600 transition cursor-pointer text-white font-bold rounded-md shadow-md px-6 py-2" type="submit" value="Update Now"></input>
+              <input className="bg-blue-400  w-full hover:bg-blue-600 transition cursor-pointer text-white font-bold rounded-md shadow-md px-6 py-2" type="submit" value="Update Now"></input>
               <Link to={"/coupon"} className="border mt-3 border-red-500  w-full hover:bg-red-100 transition cursor-pointer text-red-500 font-bold rounded-md shadow-md px-6 py-2 block text-center">Back</Link>
             </div>
           </div>

@@ -260,17 +260,29 @@ const AddCoupon = () => {
                 <span className="label-text">Expire Date</span>
               </label>
               <div className="flex items-center justify-between">
-                <div className="w-full"><DatePicker className='w-full ' selected={startDate} onChange={(date) => setStartDate(date)} /></div>
+                <div className="w-full">
+                  <DatePicker
+                    className='w-full '
+                     dateFormat="dd/MM/yyyy"
+                    selected={startDate}
+                    onChange={(date) => setStartDate(date)}
+                  /></div>
                 <div className="w-28 flex items-center justify-center">To</div>
-                <div className="w-full"><DatePicker className='w-full' selected={endDate} onChange={(date) => setEndDate(date)} /></div>
+                <div className="w-full">
+                  <DatePicker
+                   className='w-full'
+                    dateFormat="dd/MM/yyyy"
+                    selected={endDate}
+                     onChange={(date) => setEndDate(date)} 
+                     /></div>
               </div>
             </div>
 
             <div className="form-control mt-6">
-              
+
             </div>
             <div className="grid grid-cols-2 gap-2">
-            <label className="cursor-pointer justify-start items-center gap-5 label">
+              <label className="cursor-pointer justify-start items-center gap-5 label">
                 <span className="label-text">Status:</span>
                 <input onClick={() => setStatus(!status)} type="checkbox" className="toggle toggle-sm toggle-success" defaultChecked={status} />
               </label>

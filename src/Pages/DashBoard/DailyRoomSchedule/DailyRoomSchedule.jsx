@@ -137,13 +137,13 @@ const DailyRoomSchedule = () => {
                                 {
                                     categoryRoomData?.data?.map((category, i) => {
                                         return (
-                                            <div className="car">
+                                            <div key={i} className="car">
                                                 <span className='w-40 cursor-pointer text-lg capitalize hover:text-blue-500 transition font-semibold '>{i + 1}. {category.categoryName} ({category?.rooms.length})</span>
                                                 <div className="room_container">
                                                     {
                                                         category?.rooms.map((room, i) => {
                                                             return (
-                                                                <div className="flex flex-col  ml-10">
+                                                                <div key={i} className="flex flex-col  ml-10">
                                                                     <div className="flex gap-1">
                                                                         <span className='cursor-pointer capitalize mb-2 px-4 w-full bg-[#368f8b85] hover:bg-blue-300 rounded text-white  transition  font-semibold '>{room.title} </span>
                                                                         <label

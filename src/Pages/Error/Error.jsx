@@ -5,7 +5,7 @@ import './Error.css';
 const Error = () => {
   const error = useRouteError();
   const navigate = useNavigate();
-  const [countdown, setCountdown] = useState(5); // Initialize countdown to 5 seconds
+  const [countdown, setCountdown] = useState(50); // Initialize countdown to 5 seconds
 
   useEffect(() => {
     // Create an interval to decrement the countdown every second

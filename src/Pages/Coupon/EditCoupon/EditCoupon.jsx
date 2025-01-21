@@ -226,7 +226,7 @@ const EditCoupon = () => {
             </div>
             <div className="form-control w-full">
               <label className="label">
-                <span className="label-text">Spacial note (option)</span>
+                <span className="label-text">Spacial note (trams/conditions)</span>
               </label>
               <textarea defaultValue={defaultCoupon?.data?.note} name='description' className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
             </div>

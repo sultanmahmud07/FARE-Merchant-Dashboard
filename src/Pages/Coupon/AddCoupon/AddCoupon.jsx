@@ -190,7 +190,7 @@ const AddCoupon = () => {
             </div>
             <div className="form-control w-full">
               <label className="label">
-                <span className="label-text">description (option)</span>
+                <span className="label-text">Spacial note (option)</span>
               </label>
               <textarea name='description' className="textarea textarea-bordered w-full textarea-xs" placeholder="Description"></textarea>
             </div>

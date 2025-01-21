@@ -95,7 +95,7 @@ const CouponCard = ({ data , index, loader, refetch,}) => {
             </div>
             <div className="flex items-center justify-around">
             <Link to={`/coupon/edit/${_id}`}> <span className='font-bold hover:text-blue-500'><FaEdit /></span></Link>
-            <Link to={`/coupon/detail/${_id}`}> <span className='font-bold hover:text-blue-500'><HiOutlineEye /></span></Link>
+            <Link to={`/coupon/edit/${_id}`}> <span className='font-bold hover:text-blue-500'><HiOutlineEye /></span></Link>
                 <label onClick={() => setDeleteLocation(data)} htmlFor="confirmation-modal" className='text-xl cursor-pointer  text-gray-400 hover:text-red-400'><MdDeleteSweep /></label>
                 {
                     status == "active" ? <span className='text-xs font-semibold text-green-500'>Active</span> : <span className='text-xs font-semibold text-red-500'>Inactive</span>
